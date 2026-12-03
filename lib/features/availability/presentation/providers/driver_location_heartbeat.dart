@@ -20,19 +20,20 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
 
   Future<void> push(Position pos) async {
     final now = DateTime.now();
-    if (lastSent != null && now.difference(lastSent!) < const Duration(seconds: 7)) {
+    if (lastSent != null &&
+        now.difference(lastSent!) < const Duration(seconds: 7)) {
       return;
     }
     lastSent = now;
     try {
       await ref.read(dioProvider).patch<Map<String, dynamic>>(
-        ApiConstants.driverLocation,
-        data: {
-          'latitude': pos.latitude,
-          'longitude': pos.longitude,
-        },
-        options: Options(validateStatus: (s) => s != null && s < 500),
-      );
+            ApiConstants.driverLocation,
+            data: {
+              'latitude': pos.latitude,
+              'longitude': pos.longitude,
+            },
+            options: Options(validateStatus: (s) => s != null && s < 500),
+          );
     } catch (_) {
       // Best-effort; next tick retries.
     }
@@ -78,13 +79,17 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
     } catch (_) {}
   }
 
-  ref.listen<bool>(onlineStatusProvider, (prev, next) {
-    if (next) {
-      start();
-    } else {
-      stop();
-    }
-  }, fireImmediately: true);
+  ref.listen<bool>(
+    onlineStatusProvider,
+    (prev, next) {
+      if (next) {
+        start();
+      } else {
+        stop();
+      }
+    },
+    fireImmediately: true,
+  );
 
   ref.onDispose(stop);
 });

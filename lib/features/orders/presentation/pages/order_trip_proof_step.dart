@@ -31,8 +31,11 @@ class _ProofStep extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        const Icon(Icons.photo_camera_rounded,
-            color: AppColors.primary, size: 36),
+        const Icon(
+          Icons.photo_camera_rounded,
+          color: AppColors.primary,
+          size: 36,
+        ),
         const SizedBox(height: 8),
         const Text(
           'Upload Delivery Proof',
@@ -57,8 +60,11 @@ class _ProofStep extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.add_photo_alternate_outlined,
-                      color: AppColors.primary, size: 32),
+                  const Icon(
+                    Icons.add_photo_alternate_outlined,
+                    color: AppColors.primary,
+                    size: 32,
+                  ),
                   const SizedBox(height: 6),
                   const Text(
                     'Tap to take a photo',

@@ -99,9 +99,7 @@ class _OfferStepState extends State<_OfferStep> {
                   ),
                   Expanded(
                     child: Text(
-                      o.pickupMinutes == null
-                          ? '—'
-                          : '${o.pickupMinutes} min',
+                      o.pickupMinutes == null ? '—' : '${o.pickupMinutes} min',
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w900),
                     ),
@@ -145,8 +143,11 @@ class _OfferStepState extends State<_OfferStep> {
           ),
           child: const Row(
             children: [
-              Icon(Icons.monetization_on_outlined,
-                  color: AppColors.primaryDeep, size: 18),
+              Icon(
+                Icons.monetization_on_outlined,
+                color: AppColors.primaryDeep,
+                size: 18,
+              ),
               SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -162,8 +163,11 @@ class _OfferStepState extends State<_OfferStep> {
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Icon(Icons.inventory_2_outlined,
-                size: 18, color: AppColors.primaryDeep),
+            const Icon(
+              Icons.inventory_2_outlined,
+              size: 18,
+              color: AppColors.primaryDeep,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -225,8 +229,7 @@ class _OfferStepState extends State<_OfferStep> {
             Expanded(
               child: PrimaryButton(
                 label: 'Accept delivery',
-                onPressed:
-                    (!_agreed || widget.busy) ? null : widget.onAccept,
+                onPressed: (!_agreed || widget.busy) ? null : widget.onAccept,
                 isLoading: widget.busy,
               ),
             ),

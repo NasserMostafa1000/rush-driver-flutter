@@ -24,8 +24,11 @@ class _CompleteStep extends StatelessWidget {
             color: AppColors.primary,
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.check_rounded,
-              color: AppColors.white, size: 40),
+          child: const Icon(
+            Icons.check_rounded,
+            color: AppColors.white,
+            size: 40,
+          ),
         ),
         const SizedBox(height: 14),
         Text(

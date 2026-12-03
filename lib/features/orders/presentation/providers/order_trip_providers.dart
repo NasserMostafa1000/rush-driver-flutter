@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../../domain/entities/driver_order.dart';
 import '../../../earnings/presentation/providers/driver_earnings_providers.dart';
+import '../../domain/entities/driver_order.dart';
 import 'driver_orders_list_providers.dart';
 import 'driver_orders_providers.dart';
 
@@ -224,5 +224,4 @@ final orderTripProvider = StateNotifierProvider.autoDispose.family<
   (ref, arg) => OrderTripController(ref, arg.orderId, arg.fromOffer),
 );
 
-bool proofFileExists(String? path) =>
-    path != null && File(path).existsSync();
+bool proofFileExists(String? path) => path != null && File(path).existsSync();

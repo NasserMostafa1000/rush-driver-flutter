@@ -107,7 +107,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                               .reject();
                           if (err != null) {
                             await _snack(err);
-                          } else if (mounted) {
+                          } else if (context.mounted) {
                             context.go(RoutePaths.home);
                           }
                         },
@@ -197,9 +197,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
       TripStep.offer => 'Order #${trip.order.id}',
       TripStep.toPickup => 'Head to pickup',
       TripStep.confirmPickup => 'Confirm pickup',
-      TripStep.toDropoff ||
-      TripStep.uploadProof =>
-        'Deliver #${trip.order.id}',
+      TripStep.toDropoff || TripStep.uploadProof => 'Deliver #${trip.order.id}',
       TripStep.confirmOtp => 'Confirm the order',
       TripStep.complete => 'Delivery complete',
     };

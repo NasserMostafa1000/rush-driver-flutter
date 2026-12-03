@@ -24,13 +24,17 @@ final driverOffersRealtimeProvider = Provider<void>((ref) {
     onResume: () => ref.read(homeOrdersProvider.notifier).refresh(),
   );
 
-  ref.listen<bool>(onlineStatusProvider, (prev, next) {
-    if (next) {
-      link.start();
-    } else {
-      link.stop();
-    }
-  }, fireImmediately: true);
+  ref.listen<bool>(
+    onlineStatusProvider,
+    (prev, next) {
+      if (next) {
+        link.start();
+      } else {
+        link.stop();
+      }
+    },
+    fireImmediately: true,
+  );
 
   ref.onDispose(() {
     lifecycle.dispose();
@@ -114,7 +118,9 @@ class _OfferSocket {
     if (frame is! Map) return;
     final event = (frame['event'] ?? '').toString();
     if (event == 'pusher:ping') {
-      socket.add(jsonEncode({'event': 'pusher:pong', 'data': {}}));
+      socket.add(
+        jsonEncode({'event': 'pusher:pong', 'data': <String, dynamic>{}}),
+      );
       return;
     }
     if (event == 'pusher:connection_established') {
@@ -123,10 +129,12 @@ class _OfferSocket {
       if (socketId.isEmpty) return;
       final auth = await _authorize(socketId, channel);
       if (auth == null || socket != _socket) return;
-      socket.add(jsonEncode({
-        'event': 'pusher:subscribe',
-        'data': {'channel': channel, 'auth': auth},
-      }));
+      socket.add(
+        jsonEncode({
+          'event': 'pusher:subscribe',
+          'data': {'channel': channel, 'auth': auth},
+        }),
+      );
       return;
     }
     if (event == 'driver.order.offer') {

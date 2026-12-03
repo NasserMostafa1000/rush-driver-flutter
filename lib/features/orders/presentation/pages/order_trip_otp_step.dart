@@ -78,10 +78,10 @@ class _OtpStep extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        Text.rich(
+        const Text.rich(
           TextSpan(
             text: "Didn't receive the code? ",
-            style: const TextStyle(color: AppColors.grey500),
+            style: TextStyle(color: AppColors.grey500),
             children: [
               TextSpan(
                 text: 'Resend OTP',
