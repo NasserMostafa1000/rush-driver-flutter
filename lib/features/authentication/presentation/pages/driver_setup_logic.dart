@@ -44,7 +44,7 @@ abstract class _DriverSetupLogic extends ConsumerState<DriverSetupPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final user = ref.read(currentUserProvider);
       if (user == null || !mounted) return;
-      // Create Account registers a provisional 'Rush Captain' user; never
+      // Accounts without a name are stored as 'Rush Captain'; never
       // show that placeholder (or an empty email) as pre-filled data.
       final name = user.name.trim();
       final email = user.email?.trim() ?? '';

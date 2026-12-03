@@ -29,7 +29,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _phone = TextEditingController();
   AuthProvider? _socialLoading;
-  bool _creatingAccount = false;
   bool _checkingPhone = false;
   String? _error;
 
@@ -71,8 +70,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   String get _postAuthRoute {
     final setupDone = ref.read(sharedPreferencesProvider).getBool(
-          StorageKeys.driverSetupCompleted,
-        ) ??
+              StorageKeys.driverSetupCompleted,
+            ) ??
         false;
     return setupDone ? RoutePaths.home : RoutePaths.driverSetup;
   }
@@ -124,37 +123,8 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
-  /// Create Account: open 3-step setup immediately (login phone field not used).
-  Future<void> _startCreateAccount() async {
-    if (_creatingAccount) return;
-    final language =
-        Localizations.maybeLocaleOf(context)?.languageCode ?? 'en';
-    setState(() {
-      _error = null;
-      _creatingAccount = true;
-    });
-    final prefs = ref.read(sharedPreferencesProvider);
-    await prefs.remove(StorageKeys.driverSetupCompleted);
-
-    // Provisional session so setup can upload docs; real phone comes in setup.
-    final stamp = DateTime.now().millisecondsSinceEpoch.toString();
-    final provisionalPhone = '+9715${stamp.substring(stamp.length - 8)}';
-    final result = await ref.read(authRepositoryProvider).register(
-          provider: AuthProvider.phone,
-          name: 'Rush Captain',
-          phone: provisionalPhone,
-          preferredLanguage: language,
-        );
-    if (!mounted) return;
-    setState(() => _creatingAccount = false);
-    result.fold(
-      (failure) => setState(() => _error = failure.message),
-      (session) {
-        ref.read(authControllerProvider.notifier).signIn(session);
-        context.go(RoutePaths.driverSetup);
-      },
-    );
-  }
+  /// Create Account: verify the phone by SMS first, then continue to setup.
+  void _startCreateAccount() => context.push(RoutePaths.register);
 
   @override
   Widget build(BuildContext context) {
@@ -201,8 +171,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           size: 24,
                         ),
                       ),
-                      onPressed: () =>
-                          _continueWithSocial(AuthProvider.google),
+                      onPressed: () => _continueWithSocial(AuthProvider.google),
                     ),
                     const SizedBox(height: 12),
                     SocialButton(
@@ -216,8 +185,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         errorBuilder: (_, __, ___) =>
                             const Icon(Icons.apple, size: 24),
                       ),
-                      onPressed: () =>
-                          _continueWithSocial(AuthProvider.apple),
+                      onPressed: () => _continueWithSocial(AuthProvider.apple),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 14),
@@ -238,35 +206,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                     const SizedBox(height: 20),
                     Center(
                       child: TextButton(
-                        onPressed:
-                            _creatingAccount ? null : _startCreateAccount,
-                        child: _creatingAccount
-                            ? const SizedBox(
-                                width: 22,
-                                height: 22,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.2,
-                                ),
-                              )
-                            : Text.rich(
-                                TextSpan(
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.grey700,
-                                  ),
-                                  children: [
-                                    TextSpan(text: '${l10n.newToRush} '),
-                                    TextSpan(
-                                      text: l10n.createAccount,
-                                      style: const TextStyle(
-                                        color: AppColors.primary,
-                                        fontWeight: FontWeight.w800,
-                                      ),
-                                    ),
-                                  ],
+                        onPressed: _startCreateAccount,
+                        child: Text.rich(
+                          TextSpan(
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.grey700,
+                            ),
+                            children: [
+                              TextSpan(text: '${l10n.newToRush} '),
+                              TextSpan(
+                                text: l10n.createAccount,
+                                style: const TextStyle(
+                                  color: AppColors.primary,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
