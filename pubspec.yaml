@@ -64,7 +64,6 @@ flutter:
   assets:
     - assets/images/
     - assets/images/branding/
-    - assets/images/order_flow/
     - assets/icons/
     - assets/icons/auth/
     - assets/icons/services/
