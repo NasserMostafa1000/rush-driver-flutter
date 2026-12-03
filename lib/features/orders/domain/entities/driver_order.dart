@@ -1,0 +1,121 @@
+import 'package:equatable/equatable.dart';
+
+/// One pickup→dropoff leg (request delivery can have many).
+class DriverOrderStop extends Equatable {
+  const DriverOrderStop({
+    required this.id,
+    required this.pickupAddress,
+    required this.dropoffAddress,
+    this.pickupLat,
+    this.pickupLng,
+    this.dropoffLat,
+    this.dropoffLng,
+    this.senderName,
+    this.senderPhone,
+    this.receiverName,
+    this.receiverPhone,
+    this.storeName,
+    this.transportation,
+    this.dropoffNotes,
+  });
+
+  final int id;
+  final String pickupAddress;
+  final String dropoffAddress;
+  final double? pickupLat;
+  final double? pickupLng;
+  final double? dropoffLat;
+  final double? dropoffLng;
+  final String? senderName;
+  final String? senderPhone;
+  final String? receiverName;
+  final String? receiverPhone;
+  final String? storeName;
+  final String? transportation;
+  final String? dropoffNotes;
+
+  bool get isCar => transportation == 'car';
+
+  @override
+  List<Object?> get props => [id, pickupAddress, dropoffAddress];
+}
+
+class DriverOrder extends Equatable {
+  const DriverOrder({
+    required this.id,
+    required this.status,
+    required this.details,
+    this.serviceName,
+    this.distanceKm,
+    this.earning,
+    this.pickupMinutes,
+    this.deliveryMinutes,
+    this.offerExpiresAt,
+    this.orderedAt,
+    this.cancellationReason,
+  });
+
+  final String id;
+  final String status;
+  final String? serviceName;
+  final double? distanceKm;
+  final double? earning;
+  final int? pickupMinutes;
+  final int? deliveryMinutes;
+  final DateTime? offerExpiresAt;
+  final DateTime? orderedAt;
+  final String? cancellationReason;
+  final List<DriverOrderStop> details;
+
+  bool get isOffer => status == 'awaiting_driver';
+  bool get isActive =>
+      status == 'driver_assigned' || status == 'picked_up';
+  bool get isCompleted => status == 'delivered';
+  bool get isCancelled => status == 'cancelled';
+
+  /// Car request-delivery: one shared pickup, many receivers/drop-offs.
+  bool get hasMultipleDropoffs => details.length > 1;
+
+  bool get isCarOrder =>
+      details.any((d) => d.isCar) ||
+      details.every((d) => d.transportation == null);
+
+  DriverOrderStop? get pickupStop => details.isEmpty ? null : details.first;
+
+  /// Single pickup label (store / address) — same origin for all receivers.
+  String get pickupLabel {
+    final s = pickupStop;
+    if (s == null) return '—';
+    final store = s.storeName?.trim();
+    if (store != null && store.isNotEmpty) return store;
+    return s.pickupAddress;
+  }
+
+  String get pickupAddressLine => pickupStop?.pickupAddress ?? '—';
+
+  int get receiverCount => details.length;
+
+  List<String> get receiverLabels => details
+      .map(
+        (d) => (d.receiverName?.trim().isNotEmpty ?? false)
+            ? d.receiverName!.trim()
+            : d.dropoffAddress.split(',').first.trim(),
+      )
+      .toList(growable: false);
+
+  String get routeSummary {
+    final pick = pickupLabel.split('·').first.trim();
+    if (receiverCount > 1) {
+      return '$pick · $receiverCount receivers';
+    }
+    final drop = details.isEmpty
+        ? '—'
+        : (details.first.receiverName?.trim().isNotEmpty ?? false)
+            ? details.first.receiverName!.trim()
+            : details.first.dropoffAddress.split(',').first.trim();
+    return '$pick · $drop';
+  }
+
+  @override
+  List<Object?> get props => [id, status, details, orderedAt];
+}

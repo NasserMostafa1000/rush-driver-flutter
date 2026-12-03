@@ -1,0 +1,30 @@
+import 'generated/app_localizations.dart';
+
+/// Maps known API error codes (and their English fallbacks) to the active locale.
+String localizeApiMessage(AppLocalizations l10n, String raw) {
+  return switch (raw) {
+    'driver_not_verified' ||
+    'Driver must be approved before going online.' ||
+    'Driver must be approved.' =>
+      l10n.errDriverNotVerified,
+    'vehicle_required' || 'Add a vehicle before going online.' =>
+      l10n.errVehicleRequired,
+    'location_required' || 'Location is required to go online.' =>
+      l10n.errLocationRequired,
+    'driver_offline' || 'Go online to receive and accept orders.' =>
+      l10n.errDriverOffline,
+    _ => raw,
+  };
+}
+
+/// Prefer a known error code so the UI can localize it. Otherwise keep the message.
+String apiFailureText({String? code, required String message}) {
+  return switch (code) {
+    'driver_not_verified' ||
+    'vehicle_required' ||
+    'location_required' ||
+    'driver_offline' =>
+      code!,
+    _ => message,
+  };
+}

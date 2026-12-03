@@ -1,0 +1,261 @@
+part of 'order_trip_page.dart';
+
+class _OfferStep extends StatefulWidget {
+  const _OfferStep({
+    required this.trip,
+    required this.onAccept,
+    required this.onDecline,
+    required this.busy,
+  });
+
+  final OrderTripState trip;
+  final VoidCallback onAccept;
+  final VoidCallback onDecline;
+  final bool busy;
+
+  @override
+  State<_OfferStep> createState() => _OfferStepState();
+}
+
+class _OfferStepState extends State<_OfferStep> {
+  bool _agreed = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final o = widget.trip.order;
+    final expires = o.offerExpiresAt;
+    final left = expires?.difference(DateTime.now());
+    final timer = left == null
+        ? null
+        : '${left.inMinutes.clamp(0, 99).toString().padLeft(2, '0')}:'
+            '${(left.inSeconds % 60).toString().padLeft(2, '0')}';
+    final bagLabel = o.receiverCount > 1
+        ? '${o.receiverCount} packages · Prepaid'
+        : '1 sealed food bag · Prepaid';
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (timer != null)
+          Container(
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              color: AppColors.primarySoft,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              'New delivery offer  ·  Expires in $timer',
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontWeight: FontWeight.w800,
+                color: AppColors.primaryDeep,
+              ),
+            ),
+          ),
+        _TripMap(order: o, phase: TripStep.offer),
+        const SizedBox(height: 14),
+        _Card(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _AddrRow(
+                icon: Icons.storefront_rounded,
+                title: o.pickupLabel,
+                subtitle: o.pickupAddressLine,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                o.receiverCount > 1
+                    ? 'RECEIVERS · ${o.receiverCount}'
+                    : 'DROP-OFF',
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5,
+                  color: AppColors.primaryDeep.withValues(alpha: 0.75),
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (var i = 0; i < o.details.length; i++) ...[
+                _AddrRow(
+                  icon: Icons.location_on_rounded,
+                  title: o.details[i].receiverName ?? 'Receiver ${i + 1}',
+                  subtitle: o.details[i].dropoffAddress,
+                ),
+                if (i < o.details.length - 1) const SizedBox(height: 10),
+              ],
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      o.distanceKm == null
+                          ? '—'
+                          : '${o.distanceKm!.toStringAsFixed(1)} km',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(
+                      o.pickupMinutes == null
+                          ? '—'
+                          : '${o.pickupMinutes} min',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontWeight: FontWeight.w900),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: AppColors.primarySoft,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Net driver earnings',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              Text(
+                o.earning == null ? '—' : Formatters.money(o.earning!),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  color: AppColors.primaryDeep,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withValues(alpha: 0.12),
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: const Row(
+            children: [
+              Icon(Icons.monetization_on_outlined,
+                  color: AppColors.primaryDeep, size: 18),
+              SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Loyalty Point',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              ),
+              _PtsBadge(),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.inventory_2_outlined,
+                size: 18, color: AppColors.primaryDeep),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    bagLabel,
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                  const Text(
+                    'No cash collection · Keep upright',
+                    style: TextStyle(color: AppColors.grey500, fontSize: 12),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        CheckboxListTile(
+          value: _agreed,
+          onChanged: (v) => setState(() => _agreed = v ?? false),
+          contentPadding: EdgeInsets.zero,
+          activeColor: AppColors.primary,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: const Text.rich(
+            TextSpan(
+              text: 'I agree to the Driver ',
+              style: TextStyle(fontSize: 12, color: AppColors.grey700),
+              children: [
+                TextSpan(
+                  text: 'Terms & Conditions',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                TextSpan(text: ', Privacy Policy, and Disclaimer.'),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: widget.busy ? null : widget.onDecline,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                ),
+                child: const Text('Decline'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: PrimaryButton(
+                label: 'Accept delivery',
+                onPressed:
+                    (!_agreed || widget.busy) ? null : widget.onAccept,
+                isLoading: widget.busy,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _PtsBadge extends StatelessWidget {
+  const _PtsBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: AppColors.primaryDark,
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: const Text(
+        '+50 pts',
+        style: TextStyle(
+          color: AppColors.white,
+          fontWeight: FontWeight.w800,
+          fontSize: 12,
+        ),
+      ),
+    );
+  }
+}

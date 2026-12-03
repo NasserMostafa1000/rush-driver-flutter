@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Match Flutter AppColors.lightBackground / darkBackground -->
+    <color name="app_background">#FFFAFBF7</color>
+    <color name="app_background_dark">#FF0E120A</color>
+    <color name="ic_launcher_background">#FFF7F7F5</color>
+</resources>

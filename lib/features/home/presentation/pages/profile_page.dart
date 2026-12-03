@@ -1,0 +1,232 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/name_helpers.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
+import '../../../../core/localization/locale_provider.dart';
+import '../../../../core/routing/route_paths.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../providers/driver_profile_card_provider.dart';
+import '../providers/driver_profile_detail_provider.dart';
+import '../providers/home_providers.dart';
+import '../providers/notifications_provider.dart';
+import '../widgets/screen_header_actions.dart';
+
+part 'profile_page_sections.dart';
+
+/// Bottom-nav Profile — matches Figma "Your profile".
+class ProfilePage extends ConsumerWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+    final l10n = context.l10nFor(locale);
+    final user = ref.watch(currentUserProvider);
+    final card = ref.watch(driverProfileCardProvider);
+    final detail = ref.watch(driverProfileDetailProvider);
+    final photoUrl = detail.valueOrNull?.personalPhotoUrl ?? user?.profileImageUrl;
+    final notifications = ref.watch(notificationsProvider);
+    final fullName = (user?.name ?? 'Captain').trim();
+    final first = NameHelpers.firstName(fullName);
+    final initials = _initials(fullName);
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final unread = notifications.valueOrNull?.unreadCount ?? 0;
+
+    return ColoredBox(
+      color: AppColors.lightBackground,
+      child: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(driverProfileCardProvider);
+          ref.invalidate(driverProfileDetailProvider);
+          await ref.read(driverProfileDetailProvider.future);
+        },
+        child: ListView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.profileTitle,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w900,
+                      fontSize: 28,
+                      color: AppColors.primaryDeep,
+                    ),
+                  ),
+                ),
+                const ScreenHeaderActions(),
+              ],
+            ),
+            const SizedBox(height: 14),
+            _ProfileHero(
+              initials: initials,
+              photoUrl: photoUrl,
+              name: fullName.isEmpty ? first : fullName,
+              area: card.valueOrNull?.serviceArea ?? '—',
+              verified: card.valueOrNull?.verified ?? false,
+              verifiedLabel: l10n.profileVerifiedDriver,
+              ratingLabel: l10n.profileDriverRating,
+              rating: card.valueOrNull?.rating,
+              ratingsCountLabel: card.valueOrNull?.ratingsCount == null
+                  ? null
+                  : l10n.profileRatingsCount(card.valueOrNull!.ratingsCount!),
+            ),
+            const SizedBox(height: 12),
+            _SectionCard(
+              children: [
+                _NavTile(
+                  icon: Icons.two_wheeler_rounded,
+                  title: card.valueOrNull?.vehicleTitle ?? l10n.profileVehicle,
+                  subtitle: _vehicleSubtitle(l10n, card.valueOrNull) ??
+                      l10n.profileAddVehicleDetails,
+                  onTap: () => context.push(RoutePaths.editVehicle),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.edit_outlined,
+                  title: l10n.profileEditProfile,
+                  subtitle: l10n.profileEditProfileSubtitle,
+                  onTap: () => context.push(RoutePaths.editProfile),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.tune_rounded,
+                  title: l10n.profileEditVehicle,
+                  subtitle: l10n.profileEditVehicleSubtitle,
+                  onTap: () => context.push(RoutePaths.editVehicle),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _SectionCard(
+              children: [
+                _NavTile(
+                  icon: Icons.description_outlined,
+                  title: l10n.profileDocuments,
+                  trailing: card.valueOrNull?.verified == true
+                      ? _MiniBadge(label: l10n.profileVerified)
+                      : null,
+                  onTap: () => context.push(RoutePaths.editProfile),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.stars_rounded,
+                  title: l10n.loyaltyPointTitle,
+                  subtitle: l10n.loyaltyProfileSubtitle,
+                  onTap: () => context.push(RoutePaths.loyaltyPoints),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.star_outline_rounded,
+                  title: l10n.profileRatingsFeedback,
+                  onTap: () => context.push(RoutePaths.ratingsFeedback),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.notifications_none_rounded,
+                  title: l10n.profileNotifications,
+                  trailing: unread > 0
+                      ? _MiniBadge(label: l10n.profileUnreadNew(unread))
+                      : null,
+                  onTap: () => context.push(RoutePaths.notifications),
+                ),
+                const Divider(height: 1, color: AppColors.grey200),
+                _NavTile(
+                  icon: Icons.headset_mic_outlined,
+                  title: l10n.profileHelpSupport,
+                  onTap: () => context.push(RoutePaths.helpSupport),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _SectionCard(
+              children: [
+                _NavTile(
+                  icon: Icons.language_rounded,
+                  title: l10n.preferredLanguage,
+                  subtitle: locale.languageCode == 'ar'
+                      ? l10n.arabicDirectionHint
+                      : l10n.englishDirectionHint,
+                  onTap: () => _toggleLanguage(context, ref),
+                ),
+              ],
+            ),
+            const SizedBox(height: 18),
+            OutlinedButton.icon(
+              onPressed: () async {
+                await ref.read(authControllerProvider.notifier).signOut();
+                if (!context.mounted) return;
+                context.go(RoutePaths.login);
+              },
+              icon: const Icon(Icons.logout_rounded),
+              label: Text(l10n.logout),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.primaryDeep,
+                side: const BorderSide(color: AppColors.grey300),
+                minimumSize: const Size.fromHeight(52),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(28),
+                ),
+                textStyle: const TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              l10n.profileAppVersion('2.4.0'),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppColors.grey500,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  String? _vehicleSubtitle(AppLocalizations l10n, DriverProfileCard? card) {
+    if (card == null) return null;
+    final parts = <String>[];
+    final kind = card.transportation?.trim().toLowerCase();
+    if (kind == 'motorcycle') {
+      parts.add(l10n.vehicleKindMotorcycle);
+    } else if (kind == 'car') {
+      parts.add(l10n.vehicleKindCar);
+    }
+    final color = card.vehicleColor?.trim();
+    if (color != null && color.isNotEmpty) parts.add(color);
+    final plate = card.plateTail?.trim();
+    if (plate != null && plate.isNotEmpty) {
+      parts.add(l10n.profilePlateLabel(plate));
+    }
+    return parts.isEmpty ? null : parts.join(' · ');
+  }
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    if (parts.isEmpty || parts.first.isEmpty) return 'R';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return (parts.first[0] + parts.last[0]).toUpperCase();
+  }
+
+  Future<void> _toggleLanguage(BuildContext context, WidgetRef ref) async {
+    final err = await ref.read(appLanguageControllerProvider).toggle();
+    if (!context.mounted) return;
+    if (err != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+      return;
+    }
+    final locale = ref.read(localeProvider);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10nFor(locale).languageChanged)),
+    );
+  }
+}

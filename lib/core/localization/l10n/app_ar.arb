@@ -1,0 +1,454 @@
+{
+  "@@locale": "ar",
+  "appTitle": "راش درايفر",
+  "appTagline": "تطبيق السائق لمنصة راش للتوصيل",
+  "skeletonHint": "هيكل المشروع فقط — الميزات لاحقًا.",
+  "welcomeTo": "مرحبًا بك في ",
+  "welcomeBrand": "راش",
+  "welcomeCaptain": "كابتن",
+  "welcomeBody": "وصّل الطلبات، اربح أكثر، واعمل وفق جدولك الخاص.",
+  "featureFlexible": "عمل مرن",
+  "featureEarnings": "أرباح أعلى",
+  "featureNearby": "طلبات قريبة",
+  "getStarted": "ابدأ الآن",
+  "alreadyHaveAccount": "لدي حساب بالفعل",
+  "skip": "تخطّي",
+  "continueLabel": "متابعة",
+  "onbReceiveEyebrow": "اتصل بالإنترنت. استقبل الطلبات.",
+  "onbReceiveWord": "استقبل",
+  "onbDeliverWord": "وصّل.",
+  "onbReceiveTitle": "استقبل. وصّل.",
+  "onbReceiveBody": "احصل على طلبات توصيل قريبة منك وأكملها بسهولة.",
+  "onbEarnEyebrow": "وصّل. اربح. انمُ.",
+  "onbEarnTitle": "تتبّع. اربح. كرّر.",
+  "onbEarnBody": "تتبّع توصيلاتك، راقب أرباحك، وانمُ مع كل رحلة.",
+  "startDelivering": "ابدأ التوصيل",
+  "fieldRequired": "هذا الحقل مطلوب",
+  "welcomeBack": "سعداء بعودتك",
+  "signInEyebrow": "شريكك اليومي للتوصيل",
+  "signInSubtitle": "سجّل الدخول برقم الهاتف أو Google أو Apple لبدء التوصيل.",
+  "signIn": "تسجيل الدخول",
+  "createAccount": "إنشاء حساب",
+  "createAccountSubtitle": "أنشئ حساب كابتن راش في خطوات بسيطة.",
+  "newToRush": "جديد على راش؟",
+  "fullName": "الاسم الكامل",
+  "mobileNumber": "رقم الجوال",
+  "phoneHint": "+971 5X XXX XXXX",
+  "continueWithGoogle": "المتابعة عبر Google",
+  "continueWithApple": "المتابعة عبر Apple",
+  "orDivider": "أو",
+  "verifyNumber": "تحقق من رقمك",
+  "otpEnterCode": "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه عبر الرسائل.",
+  "otpChangeNumber": "تغيير",
+  "otpValidFor": "الرمز صالح لمدة 5 دقائق.",
+  "otpDidntReceive": "لم يصلك الرمز؟ تحقق من الشبكة والرقم.",
+  "otpNeverShare": "لا تشارك رمز التحقق مع أي شخص.",
+  "otpDemoHint": "رمز تجريبي: 123456",
+  "resendCode": "إعادة إرسال الرمز",
+  "resendIn": "إعادة الإرسال خلال {seconds}",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "verify": "تحقق",
+  "invalidPhone": "أدخل رقم جوال إماراتي صالح",
+  "accountNotFound": "لا يوجد حساب بهذا الرقم. أنشئ حساباً أولاً.",
+  "invalidOtp": "الرمز غير صحيح",
+  "emailAddress": "البريد الإلكتروني",
+  "city": "المدينة",
+  "uploadPhoto": "رفع صورة",
+  "motorcycle": "دراجة نارية",
+  "car": "سيارة",
+  "setupTitle": "إعداد ملفك",
+  "setupYourProfile": "ملفك الشخصي",
+  "setupStepOf": "الخطوة {step} من {total}",
+  "@setupStepOf": {
+    "placeholders": {
+      "step": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "setupNiceToMeet": "سعيد بلقائك، {name}",
+  "@setupNiceToMeet": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "setupFewDetails": "بعض التفاصيل قبل أول توصيلة.",
+  "setupAddPhoto": "أضف صورة شخصية",
+  "setupPhotoHint": "صورة واضحة للوجه · JPG أو PNG",
+  "setupNameMatchHint": "يجب أن يطابق اسمك هويتك. يمكنك تحديث منطقة الخدمة لاحقًا.",
+  "setupContinueDocuments": "المتابعة إلى المستندات",
+  "setupCompleteTitle": "أكمل ملفك",
+  "setupCompleteBody": "هذه التفاصيل تساعدنا على التحقق من حسابك وتقديم الخدمة المناسبة.",
+  "setupPersonalPhoto": "صورتك الشخصية",
+  "setupLicence": "رخصة القيادة",
+  "setupFrontLicence": "وجه الرخصة",
+  "setupYourVehicle": "مركبتك",
+  "setupVehicleNumber": "رقم المركبة",
+  "setupVehicleNumberHint": "أدخل رقم المركبة",
+  "setupVehiclePhoto": "مركبتك",
+  "setupVehicleImage": "صورة المركبة",
+  "setupPickVehicle": "اختر دراجة نارية أو سيارة",
+  "setupEnterPlate": "أدخل رقم المركبة",
+  "setupVerifyPrefix": "تحقق من ",
+  "setupVerifyHighlight": "هويتك",
+  "setupVerifyBody": "نحتاج تأكيد هويتك للحفاظ على أمان حسابك.",
+  "setupNationalId": "رقم الهوية الوطنية",
+  "setupNationalIdHint": "أدخل رقم الهوية الوطنية",
+  "setupIdCardPhoto": "صورة بطاقة الهوية",
+  "setupFrontId": "وجه الهوية",
+  "setupBackId": "ظهر الهوية",
+  "setupFaceAndPhoto": "الوجه والصورة الشخصية",
+  "setupScanFace": "امسح وجهك",
+  "setupLookCamera": "انظر إلى الكاميرا",
+  "setupUploadPersonal": "رفع صورة شخصية",
+  "setupPendingApprovalTitle": "في انتظار القبول",
+  "setupPendingApprovalBody": "تم إكمال تسجيلك وهو قيد المراجعة الآن. سيتم إرسال إشعار لك عند قبول حسابك.",
+  "setupPendingApprovalGotIt": "حسناً",
+  "setupEnterNationalId": "أدخل رقم الهوية الوطنية",
+  "setupUploadingDocsWait": "جاري رفع صور الهوية… انتظر لحظات",
+  "navHome": "الرئيسية",
+  "navOrders": "الطلبات",
+  "navEarnings": "الأرباح",
+  "navProfile": "الملف",
+  "homeLetsGetMoving": "يلا نتحرك",
+  "homeGreeting": "{period}، {name}.",
+  "@homeGreeting": {
+    "placeholders": {
+      "period": { "type": "String" },
+      "name": { "type": "String" }
+    }
+  },
+  "homeGreetingHint": "فرصتلك الجاية قريبة منك.",
+  "homeMorning": "صباح الخير",
+  "homeAfternoon": "مساء النور",
+  "homeEvening": "مساء الخير",
+  "homeYoureOnline": "أنت أونلاين",
+  "homeYoureOffline": "أنت أوفلاين",
+  "homeOnlineHint": "جاهز لاستقبال العروض.",
+  "homeOfflineHint": "فعّل الأونلاين عشان توصلك عروض التوصيل.",
+  "homeMapPlaceholder": "مدينة نصر، القاهرة",
+  "homeNewOffer": "عرض توصيل جديد",
+  "homeExpiresIn": "ينتهي خلال {time}",
+  "@homeExpiresIn": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "homePickup": "الاستلام",
+  "homeDropOff": "التسليم {n}",
+  "@homeDropOff": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "homeTotalDistance": "المسافة الكلية",
+  "homePickupTime": "وقت الاستلام",
+  "homeYoullEarn": "هتربح",
+  "homeDecline": "رفض",
+  "homeAccept": "قبول",
+  "homeNoOffers": "مفيش عروض دلوقتي",
+  "homeNoOffersHint": "خلّيك أونلاين — العروض الجديدة هتظهر هنا.",
+  "homeComingSoon": "قريبًا",
+  "homeLanguage": "اللغة",
+  "homeSupport": "الدعم",
+  "homeNotifications": "الإشعارات",
+  "homeOnlineBlocked": "كمّل التحقق وأضف مركبة قبل ما تروح أونلاين.",
+  "preferredLanguage": "اللغة المفضلة",
+  "preferredLanguageHint": "لغة التطبيق والإشعارات.",
+  "english": "English",
+  "arabic": "العربية",
+  "englishDirectionHint": "الإنجليزية · من اليسار لليمين",
+  "arabicDirectionHint": "العربية · من اليمين لليسار",
+  "logout": "تسجيل الخروج",
+  "homeActiveOrder": "توصيل نشط",
+  "homeFrom": "من",
+  "homeTo": "إلى",
+  "homeSender": "المرسل",
+  "homeReceiver": "المستلم",
+  "earningsTitle": "أرباحك",
+  "earningsRetry": "إعادة المحاولة",
+  "earningsTrips": "{count} رحلات",
+  "@earningsTrips": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "earningsPerDay": "{currency} لليوم · {period}",
+  "@earningsPerDay": {
+    "placeholders": {
+      "currency": { "type": "String" },
+      "period": { "type": "String" }
+    }
+  },
+  "earningsAvailable": "{amount} متاح",
+  "@earningsAvailable": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "earningsWithdrawSummary": "{net} صافي – {withdrawn} تم سحبه. {pending}",
+  "@earningsWithdrawSummary": {
+    "placeholders": {
+      "net": { "type": "String" },
+      "withdrawn": { "type": "String" },
+      "pending": { "type": "String" }
+    }
+  },
+  "earningsNoPending": "لا يوجد رصيد افتتاحي أو سحوبات معلّقة.",
+  "earningsPendingAmount": "{amount} معلّق.",
+  "@earningsPendingAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "earningsRequestWithdrawal": "طلب سحب",
+  "earningsNoBalance": "مفيش رصيد متاح للسحب.",
+  "earningsWithdrawRequested": "تم إرسال طلب السحب.",
+  "earningsNoData": "مفيش أرباح في الفترة دي",
+  "earningsPeriodToday": "اليوم",
+  "earningsPeriodWeek": "آخر 7 أيام",
+  "earningsPeriodMonth": "هذا الشهر",
+  "languageChanged": "تم تحديث اللغة",
+  "loyaltyPointTitle": "نقاط الولاء",
+  "loyaltyProfileSubtitle": "النقاط والمكافآت والدعوات",
+  "loyaltyYourPoints": "نقاطك",
+  "loyaltyPointsUnit": "نقطة",
+  "loyaltyTierBronze": "سائق برونزي",
+  "loyaltyTierSilver": "سائق فضي",
+  "loyaltyTierGold": "سائق ذهبي",
+  "loyaltyTierPlatinum": "سائق بلاتيني",
+  "loyaltyTierBronzeShort": "برونزي",
+  "loyaltyTierSilverShort": "فضي",
+  "loyaltyTierGoldShort": "ذهبي",
+  "loyaltyTierPlatinumShort": "بلاتيني",
+  "loyaltyYourLevel": "مستواك: {level}",
+  "@loyaltyYourLevel": {
+    "placeholders": {
+      "level": { "type": "String" }
+    }
+  },
+  "loyaltyPointsToNext": "{points} نقطة للوصول إلى {tier}",
+  "@loyaltyPointsToNext": {
+    "placeholders": {
+      "points": { "type": "String" },
+      "tier": { "type": "String" }
+    }
+  },
+  "loyaltyMaxLevel": "أنت في أعلى مستوى",
+  "loyaltyRewardAed10": "مكافأة 10 درهم",
+  "loyaltyRewardAed20": "مكافأة 20 درهم",
+  "loyaltyInviteTitle": "ادعُ سائقاً",
+  "loyaltyInviteBody": "ادعُ سائقاً آخر للانضمام إلى RUSH واحصل على مكافأة نقدية",
+  "loyaltyInviteCondition": "تحصل على المكافأة بعد {trips} رحلات مكتملة من السائق المدعو",
+  "@loyaltyInviteCondition": {
+    "placeholders": {
+      "trips": { "type": "String" }
+    }
+  },
+  "loyaltyInviteCopied": "تم نسخ كود الدعوة",
+  "loyaltyRedeemTitle": "استبدل نقاطك",
+  "loyaltySeeAllRewards": "كل المكافآت >",
+  "loyaltyPtsCost": "{points} نقطة",
+  "@loyaltyPtsCost": {
+    "placeholders": {
+      "points": { "type": "String" }
+    }
+  },
+  "loyaltyRedeem": "استبدال",
+  "loyaltyHistoryTitle": "سجل النقاط",
+  "loyaltyViewAll": "عرض الكل >",
+  "loyaltyHistoryEmpty": "نشاط النقاط هيظهر هنا",
+  "comingSoon": "قريباً",
+  "profileTitle": "ملفك الشخصي",
+  "profileVehicle": "المركبة",
+  "profileAddVehicleDetails": "أضف بيانات مركبتك",
+  "profileEditProfile": "تعديل الملف",
+  "profileEditProfileSubtitle": "البيانات الشخصية وبيانات الطوارئ",
+  "profileEditVehicle": "تعديل المركبة",
+  "profileEditVehicleSubtitle": "الموديل واللوحة والمستندات",
+  "profileDocuments": "المستندات",
+  "profileVerified": "موثّق",
+  "profileVerifiedDriver": "سائق موثّق",
+  "profileRatingsFeedback": "التقييمات والملاحظات",
+  "profileNotifications": "الإشعارات",
+  "profileHelpSupport": "المساعدة والدعم",
+  "profileUnreadNew": "{count} جديد",
+  "@profileUnreadNew": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "profileDriverRating": "تقييم السائق",
+  "profileRatingsCount": "{count} تقييم",
+  "@profileRatingsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "profileAppVersion": "RUSH Driver · الإصدار {version}",
+  "@profileAppVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "vehicleKindMotorcycle": "دراجة نارية",
+  "vehicleKindCar": "سيارة",
+  "profilePlateLabel": "لوحة {plate}",
+  "@profilePlateLabel": {
+    "placeholders": {
+      "plate": { "type": "String" }
+    }
+  },
+  "ordersTitle": "طلباتك",
+  "ordersScopeActive": "نشطة",
+  "ordersScopeCompleted": "مكتملة",
+  "ordersScopeCancelled": "ملغاة",
+  "ordersRetry": "إعادة المحاولة",
+  "ordersFilter": "تصفية",
+  "ordersNoCompleted": "مفيش طلبات مكتملة لسه.",
+  "ordersTimesUaeNote": "كل الأوقات بتوقيت الإمارات · صافي بعد العمولة",
+  "ordersRecentCancellations": "إلغاءات حديثة",
+  "ordersLast30Days": "آخر 30 يوم",
+  "ordersNoCancelled": "مفيش طلبات ملغاة في الفترة دي.",
+  "ordersCancellationHelp": "محتاج مساعدة في إلغاء؟ تواصل مع الدعم",
+  "ordersNoActive": "مفيش توصيلة نشطة",
+  "ordersActiveCount": "{count} {label} نشطة",
+  "@ordersActiveCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "label": { "type": "String" }
+    }
+  },
+  "ordersDeliverySingular": "توصيلة",
+  "ordersDeliveryPlural": "توصيلات",
+  "ordersNoActiveNow": "مفيش توصيلة نشطة دلوقتي.",
+  "ordersTodayLabel": "اليوم · {day} {month}",
+  "@ordersTodayLabel": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "month": { "type": "String" }
+    }
+  },
+  "ordersToCustomer": "إلى العميل",
+  "ordersToPickup": "إلى الاستلام",
+  "ordersReceiverN": "المستلم {n}",
+  "@ordersReceiverN": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "ordersAccepted": "تم القبول",
+  "ordersRushDelivery": "توصيل Rush",
+  "ordersPickedUp": "تم الاستلام",
+  "ordersPickupPending": "بانتظار الاستلام",
+  "ordersPackagesCount": "{count} طرود",
+  "@ordersPackagesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersOneSealedBag": "كيس طعام محكم واحد",
+  "ordersOnTheWay": "في الطريق",
+  "ordersOnTheWayTo": "في الطريق إلى {name}",
+  "@ordersOnTheWayTo": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ordersLiveTracking": "تتبع مباشر",
+  "ordersEtaMin": "الوصول المتوقع · {min} د",
+  "@ordersEtaMin": {
+    "placeholders": {
+      "min": { "type": "String" }
+    }
+  },
+  "ordersNetEarnings": "صافي الأرباح",
+  "ordersTracking": "التتبع",
+  "ordersOneAtATime": "توصيلة واحدة في كل مرة. خلّص الطلب قبل قبول طلب جديد.",
+  "ordersDelivered": "تم التسليم",
+  "ordersReceiversCount": "{count} مستلمين",
+  "@ordersReceiversCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersCancelled": "ملغي",
+  "ordersCancelledBeforePickup": "أُلغي قبل الاستلام",
+  "ordersCancelledNoPayout": "تم إلغاء الطلب. لم يتم تحصيل أي عناصر ولم يُطبَّق أي دفع.",
+  "ordersCancelledReasonNoPayout": "{reason} لم يُطبَّق أي دفع.",
+  "@ordersCancelledReasonNoPayout": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "ordersCompletedToday": "مكتمل اليوم",
+  "ordersTodayNetEarnings": "صافي أرباح اليوم",
+  "monthJan": "يناير",
+  "monthFeb": "فبراير",
+  "monthMar": "مارس",
+  "monthApr": "أبريل",
+  "monthMay": "مايو",
+  "monthJun": "يونيو",
+  "monthJul": "يوليو",
+  "monthAug": "أغسطس",
+  "monthSep": "سبتمبر",
+  "monthOct": "أكتوبر",
+  "monthNov": "نوفمبر",
+  "monthDec": "ديسمبر",
+  "monthJanShort": "ينا",
+  "monthFebShort": "فبر",
+  "monthMarShort": "مار",
+  "monthAprShort": "أبر",
+  "monthMayShort": "مايو",
+  "monthJunShort": "يون",
+  "monthJulShort": "يول",
+  "monthAugShort": "أغس",
+  "monthSepShort": "سبت",
+  "monthOctShort": "أكت",
+  "monthNovShort": "نوف",
+  "monthDecShort": "ديس",
+  "ordersLiveMap": "الخريطة المباشرة",
+  "ordersDropOffsCount": "{count} نقاط تسليم",
+  "@ordersDropOffsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersDistanceKm": "{km} كم",
+  "@ordersDistanceKm": {
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "homeNearbyOffers": "{count} عروض قريبة",
+  "@homeNearbyOffers": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "errDriverNotVerified": "لازم يتوافق على حسابك قبل ما تقدر تروح أونلاين.",
+  "errVehicleRequired": "أضف مركبة قبل ما تروح أونلاين.",
+  "errLocationRequired": "الموقع مطلوب عشان تروح أونلاين.",
+  "errDriverOffline": "روح أونلاين عشان تستقبل وتقبل الطلبات.",
+  "notificationsTitle": "الإشعارات",
+  "notificationsUnread": "{count} غير مقروء",
+  "@notificationsUnread": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "notificationsMarkAllRead": "تعليم الكل كمقروء",
+  "notificationsToday": "اليوم",
+  "notificationsEarlier": "سابقًا",
+  "notificationsEmpty": "مفيش إشعارات لحد دلوقتي",
+  "notificationsUpToDate": "أنت محدّث. التنبيهات الجديدة هتظهر هنا.",
+  "notifCategoryOrders": "الطلبات",
+  "notifCategoryEarnings": "الأرباح",
+  "notifCategoryDocuments": "المستندات",
+  "notifCategoryService": "تحديث الخدمة"
+}

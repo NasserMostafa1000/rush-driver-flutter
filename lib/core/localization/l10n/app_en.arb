@@ -1,0 +1,454 @@
+{
+  "@@locale": "en",
+  "appTitle": "Rush Driver",
+  "appTagline": "Driver app for Rush delivery",
+  "skeletonHint": "Architecture skeleton only — features coming next.",
+  "welcomeTo": "Welcome to ",
+  "welcomeBrand": "RUSH",
+  "welcomeCaptain": "captain",
+  "welcomeBody": "Deliver orders, earn more, and work on your own schedule.",
+  "featureFlexible": "Flexible Work",
+  "featureEarnings": "Higher Earnings",
+  "featureNearby": "Nearby Orders",
+  "getStarted": "Get Started",
+  "alreadyHaveAccount": "I already have an account",
+  "skip": "Skip",
+  "continueLabel": "Continue",
+  "onbReceiveEyebrow": "GO ONLINE. GET ORDERS.",
+  "onbReceiveWord": "Receive",
+  "onbDeliverWord": "Deliver.",
+  "onbReceiveTitle": "Receive. Deliver.",
+  "onbReceiveBody": "Get delivery requests near you and complete them easily.",
+  "onbEarnEyebrow": "DELIVER. EARN. GROW.",
+  "onbEarnTitle": "Track. Earn. Repeat.",
+  "onbEarnBody": "Track your deliveries, check your earnings, and grow with every trip.",
+  "startDelivering": "Start Delivering",
+  "fieldRequired": "This field is required",
+  "welcomeBack": "Good to see you again",
+  "signInEyebrow": "YOUR EVERYDAY DELIVERY PARTNER",
+  "signInSubtitle": "Sign in with your phone, Google, or Apple to start delivering.",
+  "signIn": "Sign in",
+  "createAccount": "Create an account",
+  "createAccountSubtitle": "Create your RUSH captain account in a few simple steps.",
+  "newToRush": "New to RUSH?",
+  "fullName": "Full name",
+  "mobileNumber": "Mobile number",
+  "phoneHint": "+971 5X XXX XXXX",
+  "continueWithGoogle": "Continue with Google",
+  "continueWithApple": "Continue with Apple",
+  "orDivider": "or",
+  "verifyNumber": "Verify your number",
+  "otpEnterCode": "Enter the 6-digit code we sent by SMS.",
+  "otpChangeNumber": "Change",
+  "otpValidFor": "The code is valid for 5 minutes.",
+  "otpDidntReceive": "Didn't receive it? Check your signal and number.",
+  "otpNeverShare": "Never share your verification code with anyone.",
+  "otpDemoHint": "Demo code: 123456",
+  "resendCode": "Resend code",
+  "resendIn": "Resend code in {seconds}",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "verify": "Verify",
+  "invalidPhone": "Enter a valid UAE mobile number",
+  "accountNotFound": "No account found for this number. Create an account first.",
+  "invalidOtp": "The code is incorrect",
+  "emailAddress": "Email address",
+  "city": "City",
+  "uploadPhoto": "Upload Photo",
+  "motorcycle": "Motorcycle",
+  "car": "Car",
+  "setupTitle": "Set up your profile",
+  "setupYourProfile": "Your profile",
+  "setupStepOf": "STEP {step} OF {total}",
+  "@setupStepOf": {
+    "placeholders": {
+      "step": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "setupNiceToMeet": "Nice to meet you, {name}",
+  "@setupNiceToMeet": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "setupFewDetails": "A few details before your first delivery.",
+  "setupAddPhoto": "Add a profile photo",
+  "setupPhotoHint": "Clear face photo · JPG or PNG",
+  "setupNameMatchHint": "Your name should match your ID. You can update your service area later.",
+  "setupContinueDocuments": "Continue to documents",
+  "setupCompleteTitle": "Complete Your Profile",
+  "setupCompleteBody": "These details help us verify your account and provide the right services.",
+  "setupPersonalPhoto": "Your Personal Photo",
+  "setupLicence": "Your licence",
+  "setupFrontLicence": "Front of License",
+  "setupYourVehicle": "Your vehicle",
+  "setupVehicleNumber": "Vehicle number",
+  "setupVehicleNumberHint": "Enter your vehicle number",
+  "setupVehiclePhoto": "Your vehicle",
+  "setupVehicleImage": "Image of vehicle",
+  "setupPickVehicle": "Select motorcycle or car",
+  "setupEnterPlate": "Enter your vehicle number",
+  "setupVerifyPrefix": "Verify Your ",
+  "setupVerifyHighlight": "Identity",
+  "setupVerifyBody": "We need to confirm your identity to keep your account safe and secure.",
+  "setupNationalId": "National ID Number",
+  "setupNationalIdHint": "Enter your national ID number",
+  "setupIdCardPhoto": "ID Card Photo",
+  "setupFrontId": "Front of ID Card",
+  "setupBackId": "Back of ID card",
+  "setupFaceAndPhoto": "Face & personal photo",
+  "setupScanFace": "Scan your face",
+  "setupLookCamera": "Look at the camera",
+  "setupUploadPersonal": "Upload personal Photo",
+  "setupPendingApprovalTitle": "Waiting for approval",
+  "setupPendingApprovalBody": "Your registration is complete and under review. We will send you a notification once you are approved.",
+  "setupPendingApprovalGotIt": "Got it",
+  "setupEnterNationalId": "Enter your national ID number",
+  "setupUploadingDocsWait": "Uploading ID photos… please wait",
+  "navHome": "Home",
+  "navOrders": "Orders",
+  "navEarnings": "Earnings",
+  "navProfile": "Profile",
+  "homeLetsGetMoving": "LET'S GET MOVING",
+  "homeGreeting": "{period}, {name}.",
+  "@homeGreeting": {
+    "placeholders": {
+      "period": { "type": "String" },
+      "name": { "type": "String" }
+    }
+  },
+  "homeGreetingHint": "Your next opportunity is around the corner.",
+  "homeMorning": "Morning",
+  "homeAfternoon": "Afternoon",
+  "homeEvening": "Evening",
+  "homeYoureOnline": "You're online",
+  "homeYoureOffline": "You're offline",
+  "homeOnlineHint": "Ready to receive offers.",
+  "homeOfflineHint": "Go online to receive delivery offers.",
+  "homeMapPlaceholder": "Nasr City, Cairo",
+  "homeNewOffer": "New delivery offer",
+  "homeExpiresIn": "Expires in {time}",
+  "@homeExpiresIn": {
+    "placeholders": {
+      "time": { "type": "String" }
+    }
+  },
+  "homePickup": "PICKUP",
+  "homeDropOff": "DROP-OFF {n}",
+  "@homeDropOff": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "homeTotalDistance": "Total distance",
+  "homePickupTime": "Pickup time",
+  "homeYoullEarn": "You'll earn",
+  "homeDecline": "Decline",
+  "homeAccept": "Accept",
+  "homeNoOffers": "No offers right now",
+  "homeNoOffersHint": "Stay online — new deliveries will appear here.",
+  "homeComingSoon": "Coming soon",
+  "homeLanguage": "Language",
+  "homeSupport": "Support",
+  "homeNotifications": "Notifications",
+  "homeOnlineBlocked": "Complete verification and add a vehicle before going online.",
+  "preferredLanguage": "Preferred language",
+  "preferredLanguageHint": "App language and notifications.",
+  "english": "English",
+  "arabic": "العربية",
+  "englishDirectionHint": "English · Left to right",
+  "arabicDirectionHint": "Arabic · Right to left",
+  "logout": "Log out",
+  "homeActiveOrder": "Active delivery",
+  "homeFrom": "From",
+  "homeTo": "To",
+  "homeSender": "Sender",
+  "homeReceiver": "Receiver",
+  "earningsTitle": "Your earnings",
+  "earningsRetry": "Retry",
+  "earningsTrips": "{count} trips",
+  "@earningsTrips": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "earningsPerDay": "{currency} per day · {period}",
+  "@earningsPerDay": {
+    "placeholders": {
+      "currency": { "type": "String" },
+      "period": { "type": "String" }
+    }
+  },
+  "earningsAvailable": "{amount} available",
+  "@earningsAvailable": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "earningsWithdrawSummary": "{net} net – {withdrawn} already withdrawn. {pending}",
+  "@earningsWithdrawSummary": {
+    "placeholders": {
+      "net": { "type": "String" },
+      "withdrawn": { "type": "String" },
+      "pending": { "type": "String" }
+    }
+  },
+  "earningsNoPending": "No opening balance or pending withdrawals.",
+  "earningsPendingAmount": "{amount} pending.",
+  "@earningsPendingAmount": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "earningsRequestWithdrawal": "Request withdrawal",
+  "earningsNoBalance": "No available balance to withdraw.",
+  "earningsWithdrawRequested": "Withdrawal requested.",
+  "earningsNoData": "No earnings in this period",
+  "earningsPeriodToday": "Today",
+  "earningsPeriodWeek": "Last 7 days",
+  "earningsPeriodMonth": "This month",
+  "languageChanged": "Language updated",
+  "loyaltyPointTitle": "Loyalty Point",
+  "loyaltyProfileSubtitle": "Points, rewards and invites",
+  "loyaltyYourPoints": "Your Point",
+  "loyaltyPointsUnit": "points",
+  "loyaltyTierBronze": "Bronze Driver",
+  "loyaltyTierSilver": "Silver Driver",
+  "loyaltyTierGold": "Gold Driver",
+  "loyaltyTierPlatinum": "Platinum Driver",
+  "loyaltyTierBronzeShort": "Bronze",
+  "loyaltyTierSilverShort": "Silver",
+  "loyaltyTierGoldShort": "Gold",
+  "loyaltyTierPlatinumShort": "Platinum",
+  "loyaltyYourLevel": "Your Level: {level}",
+  "@loyaltyYourLevel": {
+    "placeholders": {
+      "level": { "type": "String" }
+    }
+  },
+  "loyaltyPointsToNext": "{points} points to {tier}",
+  "@loyaltyPointsToNext": {
+    "placeholders": {
+      "points": { "type": "String" },
+      "tier": { "type": "String" }
+    }
+  },
+  "loyaltyMaxLevel": "You're at the top tier",
+  "loyaltyRewardAed10": "AED 10 Reward",
+  "loyaltyRewardAed20": "AED 20 Reward",
+  "loyaltyInviteTitle": "Invite a driver",
+  "loyaltyInviteBody": "Invite another driver to join RUSH & get a cash reward",
+  "loyaltyInviteCondition": "get your reward after {trips} completed trips by the invited driver",
+  "@loyaltyInviteCondition": {
+    "placeholders": {
+      "trips": { "type": "String" }
+    }
+  },
+  "loyaltyInviteCopied": "Invite code copied",
+  "loyaltyRedeemTitle": "Redeem Your Points",
+  "loyaltySeeAllRewards": "See All Rewards >",
+  "loyaltyPtsCost": "{points} pts",
+  "@loyaltyPtsCost": {
+    "placeholders": {
+      "points": { "type": "String" }
+    }
+  },
+  "loyaltyRedeem": "Redeem",
+  "loyaltyHistoryTitle": "Points History",
+  "loyaltyViewAll": "View All >",
+  "loyaltyHistoryEmpty": "Points activity will show up here",
+  "comingSoon": "Coming soon",
+  "profileTitle": "Your profile",
+  "profileVehicle": "Vehicle",
+  "profileAddVehicleDetails": "Add your vehicle details",
+  "profileEditProfile": "Edit profile",
+  "profileEditProfileSubtitle": "Personal and emergency details",
+  "profileEditVehicle": "Edit vehicle",
+  "profileEditVehicleSubtitle": "Model, plate and documents",
+  "profileDocuments": "Documents",
+  "profileVerified": "Verified",
+  "profileVerifiedDriver": "Verified driver",
+  "profileRatingsFeedback": "Ratings & feedback",
+  "profileNotifications": "Notifications",
+  "profileHelpSupport": "Help & support",
+  "profileUnreadNew": "{count} new",
+  "@profileUnreadNew": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "profileDriverRating": "Driver rating",
+  "profileRatingsCount": "{count} ratings",
+  "@profileRatingsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "profileAppVersion": "RUSH Driver · Version {version}",
+  "@profileAppVersion": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "vehicleKindMotorcycle": "Motorcycle",
+  "vehicleKindCar": "Car",
+  "profilePlateLabel": "Plate {plate}",
+  "@profilePlateLabel": {
+    "placeholders": {
+      "plate": { "type": "String" }
+    }
+  },
+  "ordersTitle": "Your orders",
+  "ordersScopeActive": "Active",
+  "ordersScopeCompleted": "Completed",
+  "ordersScopeCancelled": "Cancelled",
+  "ordersRetry": "Retry",
+  "ordersFilter": "Filter",
+  "ordersNoCompleted": "No completed orders yet.",
+  "ordersTimesUaeNote": "All times in UAE · Net amounts after commission",
+  "ordersRecentCancellations": "RECENT CANCELLATIONS",
+  "ordersLast30Days": "Last 30 days",
+  "ordersNoCancelled": "No cancelled orders in this period.",
+  "ordersCancellationHelp": "Need help with a cancellation? Contact support",
+  "ordersNoActive": "No active delivery",
+  "ordersActiveCount": "{count} active {label}",
+  "@ordersActiveCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "label": { "type": "String" }
+    }
+  },
+  "ordersDeliverySingular": "delivery",
+  "ordersDeliveryPlural": "deliveries",
+  "ordersNoActiveNow": "No active delivery right now.",
+  "ordersTodayLabel": "TODAY · {day} {month}",
+  "@ordersTodayLabel": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "month": { "type": "String" }
+    }
+  },
+  "ordersToCustomer": "To customer",
+  "ordersToPickup": "To pickup",
+  "ordersReceiverN": "Receiver {n}",
+  "@ordersReceiverN": {
+    "placeholders": {
+      "n": { "type": "int" }
+    }
+  },
+  "ordersAccepted": "Accepted",
+  "ordersRushDelivery": "Rush delivery",
+  "ordersPickedUp": "Picked up",
+  "ordersPickupPending": "Pickup pending",
+  "ordersPackagesCount": "{count} packages",
+  "@ordersPackagesCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersOneSealedBag": "1 sealed food bag",
+  "ordersOnTheWay": "On the way",
+  "ordersOnTheWayTo": "On the way to {name}",
+  "@ordersOnTheWayTo": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "ordersLiveTracking": "Live tracking",
+  "ordersEtaMin": "Estimated arrival · {min} min",
+  "@ordersEtaMin": {
+    "placeholders": {
+      "min": { "type": "String" }
+    }
+  },
+  "ordersNetEarnings": "Net earnings",
+  "ordersTracking": "Tracking",
+  "ordersOneAtATime": "One delivery at a time. Finish this order before accepting another.",
+  "ordersDelivered": "Delivered",
+  "ordersReceiversCount": "{count} receivers",
+  "@ordersReceiversCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersCancelled": "Cancelled",
+  "ordersCancelledBeforePickup": "Cancelled before pickup",
+  "ordersCancelledNoPayout": "Order cancelled. No items collected and no payout was applied.",
+  "ordersCancelledReasonNoPayout": "{reason} No payout was applied.",
+  "@ordersCancelledReasonNoPayout": {
+    "placeholders": {
+      "reason": { "type": "String" }
+    }
+  },
+  "ordersCompletedToday": "Completed today",
+  "ordersTodayNetEarnings": "Today's net earnings",
+  "monthJan": "JAN",
+  "monthFeb": "FEB",
+  "monthMar": "MAR",
+  "monthApr": "APR",
+  "monthMay": "MAY",
+  "monthJun": "JUN",
+  "monthJul": "JUL",
+  "monthAug": "AUG",
+  "monthSep": "SEP",
+  "monthOct": "OCT",
+  "monthNov": "NOV",
+  "monthDec": "DEC",
+  "monthJanShort": "Jan",
+  "monthFebShort": "Feb",
+  "monthMarShort": "Mar",
+  "monthAprShort": "Apr",
+  "monthMayShort": "May",
+  "monthJunShort": "Jun",
+  "monthJulShort": "Jul",
+  "monthAugShort": "Aug",
+  "monthSepShort": "Sep",
+  "monthOctShort": "Oct",
+  "monthNovShort": "Nov",
+  "monthDecShort": "Dec",
+  "ordersLiveMap": "Live map",
+  "ordersDropOffsCount": "{count} drop-offs",
+  "@ordersDropOffsCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "ordersDistanceKm": "{km} km",
+  "@ordersDistanceKm": {
+    "placeholders": {
+      "km": { "type": "String" }
+    }
+  },
+  "homeNearbyOffers": "{count} nearby offers",
+  "@homeNearbyOffers": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "errDriverNotVerified": "Your account must be approved before you can go online.",
+  "errVehicleRequired": "Add a vehicle before going online.",
+  "errLocationRequired": "Location is required to go online.",
+  "errDriverOffline": "Go online to receive and accept orders.",
+  "notificationsTitle": "Notifications",
+  "notificationsUnread": "{count} unread",
+  "@notificationsUnread": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "notificationsMarkAllRead": "Mark all read",
+  "notificationsToday": "TODAY",
+  "notificationsEarlier": "EARLIER",
+  "notificationsEmpty": "No notifications yet",
+  "notificationsUpToDate": "You're up to date. New alerts will appear here.",
+  "notifCategoryOrders": "Orders",
+  "notifCategoryEarnings": "Earnings",
+  "notifCategoryDocuments": "Documents",
+  "notifCategoryService": "Service update"
+}

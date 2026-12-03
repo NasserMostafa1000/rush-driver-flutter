@@ -1,0 +1,92 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/config/app_config.dart';
+import 'core/localization/generated/app_localizations.dart';
+import 'core/localization/locale_provider.dart';
+import 'core/routing/app_router.dart';
+import 'core/services/push_notification_service.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_provider.dart';
+import 'features/authentication/presentation/providers/auth_providers.dart';
+import 'features/orders/presentation/providers/driver_offers_realtime.dart';
+
+/// Root application widget — Rush Driver.
+class RushDriverApp extends ConsumerStatefulWidget {
+  const RushDriverApp({super.key});
+
+  @override
+  ConsumerState<RushDriverApp> createState() => _RushDriverAppState();
+}
+
+class _RushDriverAppState extends ConsumerState<RushDriverApp> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final push = ref.read(pushNotificationServiceProvider);
+      await push.start();
+      if (ref.read(authControllerProvider).isAuthenticated) {
+        await push.registerCurrentToken();
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    ref.listen(authControllerProvider, (previous, next) {
+      if (next.isAuthenticated && previous?.isAuthenticated != true) {
+        ref.read(pushNotificationServiceProvider).registerCurrentToken();
+      }
+    });
+
+    ref.watch(driverOffersRealtimeProvider);
+    final router = ref.watch(appRouterProvider);
+    final themeMode = ref.watch(themeModeProvider);
+    final locale = ref.watch(localeProvider);
+
+    return MaterialApp.router(
+      // Remount when language changes so shell/tabs/bottom-nav pick new l10n.
+      key: ValueKey('rush-driver-${locale.languageCode}'),
+      title: AppConfig.displayName,
+      debugShowCheckedModeBanner: AppConfig.showDebugBanner,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: themeMode,
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (locales, supported) {
+        final code = locale.languageCode;
+        for (final l in supported) {
+          if (l.languageCode == code) return l;
+        }
+        return const Locale('en');
+      },
+      localeResolutionCallback: (device, supported) {
+        final code = locale.languageCode;
+        for (final l in supported) {
+          if (l.languageCode == code) return l;
+        }
+        return const Locale('en');
+      },
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      routerConfig: router,
+      builder: (context, child) {
+        final brightness = Theme.of(context).brightness;
+        final overlay = AppTheme.systemUiFor(brightness);
+        SystemChrome.setSystemUIOverlayStyle(overlay);
+        return AnnotatedRegion<SystemUiOverlayStyle>(
+          value: overlay,
+          child: child ?? const SizedBox.shrink(),
+        );
+      },
+    );
+  }
+}
