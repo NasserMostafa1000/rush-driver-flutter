@@ -11,6 +11,7 @@ String localizeApiMessage(AppLocalizations l10n, String raw) {
       l10n.errVehicleRequired,
     'location_required' || 'Location is required to go online.' =>
       l10n.errLocationRequired,
+    'driver_busy' || 'Finish your current order first.' => l10n.errDriverBusy,
     'driver_offline' || 'Go online to receive and accept orders.' =>
       l10n.errDriverOffline,
     _ => raw,
@@ -23,6 +24,7 @@ String apiFailureText({String? code, required String message}) {
     'driver_not_verified' ||
     'vehicle_required' ||
     'location_required' ||
+    'driver_busy' ||
     'driver_offline' =>
       code!,
     _ => message,

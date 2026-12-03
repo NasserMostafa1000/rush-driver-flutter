@@ -67,14 +67,20 @@
   "setupStepOf": "STEP {step} OF {total}",
   "@setupStepOf": {
     "placeholders": {
-      "step": { "type": "int" },
-      "total": { "type": "int" }
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "setupNiceToMeet": "Nice to meet you, {name}",
   "@setupNiceToMeet": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "setupFewDetails": "A few details before your first delivery.",
@@ -119,8 +125,12 @@
   "homeGreeting": "{period}, {name}.",
   "@homeGreeting": {
     "placeholders": {
-      "period": { "type": "String" },
-      "name": { "type": "String" }
+      "period": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeGreetingHint": "Your next opportunity is around the corner.",
@@ -136,14 +146,18 @@
   "homeExpiresIn": "Expires in {time}",
   "@homeExpiresIn": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "homePickup": "PICKUP",
   "homeDropOff": "DROP-OFF {n}",
   "@homeDropOff": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "homeTotalDistance": "Total distance",
@@ -175,35 +189,51 @@
   "earningsTrips": "{count} trips",
   "@earningsTrips": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "earningsPerDay": "{currency} per day · {period}",
   "@earningsPerDay": {
     "placeholders": {
-      "currency": { "type": "String" },
-      "period": { "type": "String" }
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
     }
   },
   "earningsAvailable": "{amount} available",
   "@earningsAvailable": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "earningsWithdrawSummary": "{net} net – {withdrawn} already withdrawn. {pending}",
   "@earningsWithdrawSummary": {
     "placeholders": {
-      "net": { "type": "String" },
-      "withdrawn": { "type": "String" },
-      "pending": { "type": "String" }
+      "net": {
+        "type": "String"
+      },
+      "withdrawn": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      }
     }
   },
   "earningsNoPending": "No opening balance or pending withdrawals.",
   "earningsPendingAmount": "{amount} pending.",
   "@earningsPendingAmount": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "earningsRequestWithdrawal": "Request withdrawal",
@@ -229,14 +259,20 @@
   "loyaltyYourLevel": "Your Level: {level}",
   "@loyaltyYourLevel": {
     "placeholders": {
-      "level": { "type": "String" }
+      "level": {
+        "type": "String"
+      }
     }
   },
   "loyaltyPointsToNext": "{points} points to {tier}",
   "@loyaltyPointsToNext": {
     "placeholders": {
-      "points": { "type": "String" },
-      "tier": { "type": "String" }
+      "points": {
+        "type": "String"
+      },
+      "tier": {
+        "type": "String"
+      }
     }
   },
   "loyaltyMaxLevel": "You're at the top tier",
@@ -247,7 +283,9 @@
   "loyaltyInviteCondition": "get your reward after {trips} completed trips by the invited driver",
   "@loyaltyInviteCondition": {
     "placeholders": {
-      "trips": { "type": "String" }
+      "trips": {
+        "type": "String"
+      }
     }
   },
   "loyaltyInviteCopied": "Invite code copied",
@@ -256,7 +294,9 @@
   "loyaltyPtsCost": "{points} pts",
   "@loyaltyPtsCost": {
     "placeholders": {
-      "points": { "type": "String" }
+      "points": {
+        "type": "String"
+      }
     }
   },
   "loyaltyRedeem": "Redeem",
@@ -280,20 +320,26 @@
   "profileUnreadNew": "{count} new",
   "@profileUnreadNew": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "profileDriverRating": "Driver rating",
   "profileRatingsCount": "{count} ratings",
   "@profileRatingsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "profileAppVersion": "RUSH Driver · Version {version}",
   "@profileAppVersion": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "vehicleKindMotorcycle": "Motorcycle",
@@ -301,7 +347,9 @@
   "profilePlateLabel": "Plate {plate}",
   "@profilePlateLabel": {
     "placeholders": {
-      "plate": { "type": "String" }
+      "plate": {
+        "type": "String"
+      }
     }
   },
   "ordersTitle": "Your orders",
@@ -320,8 +368,12 @@
   "ordersActiveCount": "{count} active {label}",
   "@ordersActiveCount": {
     "placeholders": {
-      "count": { "type": "int" },
-      "label": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
     }
   },
   "ordersDeliverySingular": "delivery",
@@ -330,8 +382,12 @@
   "ordersTodayLabel": "TODAY · {day} {month}",
   "@ordersTodayLabel": {
     "placeholders": {
-      "day": { "type": "int" },
-      "month": { "type": "String" }
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
     }
   },
   "ordersToCustomer": "To customer",
@@ -339,7 +395,9 @@
   "ordersReceiverN": "Receiver {n}",
   "@ordersReceiverN": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "ordersAccepted": "Accepted",
@@ -349,7 +407,9 @@
   "ordersPackagesCount": "{count} packages",
   "@ordersPackagesCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersOneSealedBag": "1 sealed food bag",
@@ -357,14 +417,18 @@
   "ordersOnTheWayTo": "On the way to {name}",
   "@ordersOnTheWayTo": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "ordersLiveTracking": "Live tracking",
   "ordersEtaMin": "Estimated arrival · {min} min",
   "@ordersEtaMin": {
     "placeholders": {
-      "min": { "type": "String" }
+      "min": {
+        "type": "String"
+      }
     }
   },
   "ordersNetEarnings": "Net earnings",
@@ -374,7 +438,9 @@
   "ordersReceiversCount": "{count} receivers",
   "@ordersReceiversCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersCancelled": "Cancelled",
@@ -383,7 +449,9 @@
   "ordersCancelledReasonNoPayout": "{reason} No payout was applied.",
   "@ordersCancelledReasonNoPayout": {
     "placeholders": {
-      "reason": { "type": "String" }
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "ordersCompletedToday": "Completed today",
@@ -416,19 +484,25 @@
   "ordersDropOffsCount": "{count} drop-offs",
   "@ordersDropOffsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersDistanceKm": "{km} km",
   "@ordersDistanceKm": {
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   },
   "homeNearbyOffers": "{count} nearby offers",
   "@homeNearbyOffers": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "errDriverNotVerified": "Your account must be approved before you can go online.",
@@ -439,7 +513,9 @@
   "notificationsUnread": "{count} unread",
   "@notificationsUnread": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "notificationsMarkAllRead": "Mark all read",
@@ -450,5 +526,7 @@
   "notifCategoryOrders": "Orders",
   "notifCategoryEarnings": "Earnings",
   "notifCategoryDocuments": "Documents",
-  "notifCategoryService": "Service update"
+  "notifCategoryService": "Service update",
+  "homeBusyHint": "You're on an order. New orders resume when you finish it.",
+  "errDriverBusy": "Finish your current order first."
 }

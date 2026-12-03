@@ -1813,6 +1813,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service update'**
   String get notifCategoryService;
+
+  /// No description provided for @homeBusyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re on an order. New orders resume when you finish it.'**
+  String get homeBusyHint;
+
+  /// No description provided for @errDriverBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your current order first.'**
+  String get errDriverBusy;
 }
 
 class _AppLocalizationsDelegate

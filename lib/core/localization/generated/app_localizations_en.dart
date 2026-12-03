@@ -948,4 +948,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifCategoryService => 'Service update';
+
+  @override
+  String get homeBusyHint =>
+      'You\'re on an order. New orders resume when you finish it.';
+
+  @override
+  String get errDriverBusy => 'Finish your current order first.';
 }

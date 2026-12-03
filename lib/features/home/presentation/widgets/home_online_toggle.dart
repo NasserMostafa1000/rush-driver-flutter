@@ -34,8 +34,11 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final online = ref.watch(onlineStatusProvider);
-    final offerCount = ref.watch(homeOrdersProvider).offerCount;
+    final orders = ref.watch(homeOrdersProvider);
+    final offerCount = orders.offerCount;
+    // Offline for new orders while on one; returns online when it ends.
+    final onOrder = orders.active != null;
+    final online = ref.watch(onlineStatusProvider) && !onOrder;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
@@ -81,7 +84,7 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
                       ? (offerCount > 0
                           ? l10n.homeNearbyOffers(offerCount)
                           : l10n.homeOnlineHint)
-                      : l10n.homeOfflineHint,
+                      : (onOrder ? l10n.homeBusyHint : l10n.homeOfflineHint),
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.grey500,
@@ -121,7 +124,7 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
             Switch.adaptive(
               value: online,
               activeColor: AppColors.primary,
-              onChanged: _onChanged,
+              onChanged: onOrder ? null : _onChanged,
             ),
         ],
       ),

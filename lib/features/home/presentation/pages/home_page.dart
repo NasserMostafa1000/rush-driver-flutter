@@ -22,7 +22,8 @@ class HomePage extends ConsumerWidget {
     final l10n = context.l10n;
     final online = ref.watch(onlineStatusProvider);
     final orders = ref.watch(homeOrdersProvider);
-    // Keep GPS heartbeats alive while online (customer live tracking).
+    // Keep GPS heartbeats alive while online, including during an order when
+    // the driver is shown as offline (customer live tracking).
     ref.watch(driverLocationHeartbeatProvider);
 
     return ColoredBox(
@@ -42,6 +43,13 @@ class HomePage extends ConsumerWidget {
                 child: _Hint(
                   title: l10n.homeYoureOffline,
                   body: l10n.homeOfflineHint,
+                ),
+              )
+            else if (orders.active != null)
+              SliverToBoxAdapter(
+                child: _Hint(
+                  title: l10n.homeYoureOffline,
+                  body: l10n.homeBusyHint,
                 ),
               )
             else if (orders.loading)

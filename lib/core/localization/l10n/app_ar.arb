@@ -67,14 +67,20 @@
   "setupStepOf": "الخطوة {step} من {total}",
   "@setupStepOf": {
     "placeholders": {
-      "step": { "type": "int" },
-      "total": { "type": "int" }
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "setupNiceToMeet": "سعيد بلقائك، {name}",
   "@setupNiceToMeet": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "setupFewDetails": "بعض التفاصيل قبل أول توصيلة.",
@@ -119,8 +125,12 @@
   "homeGreeting": "{period}، {name}.",
   "@homeGreeting": {
     "placeholders": {
-      "period": { "type": "String" },
-      "name": { "type": "String" }
+      "period": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeGreetingHint": "فرصتلك الجاية قريبة منك.",
@@ -136,14 +146,18 @@
   "homeExpiresIn": "ينتهي خلال {time}",
   "@homeExpiresIn": {
     "placeholders": {
-      "time": { "type": "String" }
+      "time": {
+        "type": "String"
+      }
     }
   },
   "homePickup": "الاستلام",
   "homeDropOff": "التسليم {n}",
   "@homeDropOff": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "homeTotalDistance": "المسافة الكلية",
@@ -175,35 +189,51 @@
   "earningsTrips": "{count} رحلات",
   "@earningsTrips": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "earningsPerDay": "{currency} لليوم · {period}",
   "@earningsPerDay": {
     "placeholders": {
-      "currency": { "type": "String" },
-      "period": { "type": "String" }
+      "currency": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
     }
   },
   "earningsAvailable": "{amount} متاح",
   "@earningsAvailable": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "earningsWithdrawSummary": "{net} صافي – {withdrawn} تم سحبه. {pending}",
   "@earningsWithdrawSummary": {
     "placeholders": {
-      "net": { "type": "String" },
-      "withdrawn": { "type": "String" },
-      "pending": { "type": "String" }
+      "net": {
+        "type": "String"
+      },
+      "withdrawn": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      }
     }
   },
   "earningsNoPending": "لا يوجد رصيد افتتاحي أو سحوبات معلّقة.",
   "earningsPendingAmount": "{amount} معلّق.",
   "@earningsPendingAmount": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "earningsRequestWithdrawal": "طلب سحب",
@@ -229,14 +259,20 @@
   "loyaltyYourLevel": "مستواك: {level}",
   "@loyaltyYourLevel": {
     "placeholders": {
-      "level": { "type": "String" }
+      "level": {
+        "type": "String"
+      }
     }
   },
   "loyaltyPointsToNext": "{points} نقطة للوصول إلى {tier}",
   "@loyaltyPointsToNext": {
     "placeholders": {
-      "points": { "type": "String" },
-      "tier": { "type": "String" }
+      "points": {
+        "type": "String"
+      },
+      "tier": {
+        "type": "String"
+      }
     }
   },
   "loyaltyMaxLevel": "أنت في أعلى مستوى",
@@ -247,7 +283,9 @@
   "loyaltyInviteCondition": "تحصل على المكافأة بعد {trips} رحلات مكتملة من السائق المدعو",
   "@loyaltyInviteCondition": {
     "placeholders": {
-      "trips": { "type": "String" }
+      "trips": {
+        "type": "String"
+      }
     }
   },
   "loyaltyInviteCopied": "تم نسخ كود الدعوة",
@@ -256,7 +294,9 @@
   "loyaltyPtsCost": "{points} نقطة",
   "@loyaltyPtsCost": {
     "placeholders": {
-      "points": { "type": "String" }
+      "points": {
+        "type": "String"
+      }
     }
   },
   "loyaltyRedeem": "استبدال",
@@ -280,20 +320,26 @@
   "profileUnreadNew": "{count} جديد",
   "@profileUnreadNew": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "profileDriverRating": "تقييم السائق",
   "profileRatingsCount": "{count} تقييم",
   "@profileRatingsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "profileAppVersion": "RUSH Driver · الإصدار {version}",
   "@profileAppVersion": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "vehicleKindMotorcycle": "دراجة نارية",
@@ -301,7 +347,9 @@
   "profilePlateLabel": "لوحة {plate}",
   "@profilePlateLabel": {
     "placeholders": {
-      "plate": { "type": "String" }
+      "plate": {
+        "type": "String"
+      }
     }
   },
   "ordersTitle": "طلباتك",
@@ -320,8 +368,12 @@
   "ordersActiveCount": "{count} {label} نشطة",
   "@ordersActiveCount": {
     "placeholders": {
-      "count": { "type": "int" },
-      "label": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "label": {
+        "type": "String"
+      }
     }
   },
   "ordersDeliverySingular": "توصيلة",
@@ -330,8 +382,12 @@
   "ordersTodayLabel": "اليوم · {day} {month}",
   "@ordersTodayLabel": {
     "placeholders": {
-      "day": { "type": "int" },
-      "month": { "type": "String" }
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      }
     }
   },
   "ordersToCustomer": "إلى العميل",
@@ -339,7 +395,9 @@
   "ordersReceiverN": "المستلم {n}",
   "@ordersReceiverN": {
     "placeholders": {
-      "n": { "type": "int" }
+      "n": {
+        "type": "int"
+      }
     }
   },
   "ordersAccepted": "تم القبول",
@@ -349,7 +407,9 @@
   "ordersPackagesCount": "{count} طرود",
   "@ordersPackagesCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersOneSealedBag": "كيس طعام محكم واحد",
@@ -357,14 +417,18 @@
   "ordersOnTheWayTo": "في الطريق إلى {name}",
   "@ordersOnTheWayTo": {
     "placeholders": {
-      "name": { "type": "String" }
+      "name": {
+        "type": "String"
+      }
     }
   },
   "ordersLiveTracking": "تتبع مباشر",
   "ordersEtaMin": "الوصول المتوقع · {min} د",
   "@ordersEtaMin": {
     "placeholders": {
-      "min": { "type": "String" }
+      "min": {
+        "type": "String"
+      }
     }
   },
   "ordersNetEarnings": "صافي الأرباح",
@@ -374,7 +438,9 @@
   "ordersReceiversCount": "{count} مستلمين",
   "@ordersReceiversCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersCancelled": "ملغي",
@@ -383,7 +449,9 @@
   "ordersCancelledReasonNoPayout": "{reason} لم يُطبَّق أي دفع.",
   "@ordersCancelledReasonNoPayout": {
     "placeholders": {
-      "reason": { "type": "String" }
+      "reason": {
+        "type": "String"
+      }
     }
   },
   "ordersCompletedToday": "مكتمل اليوم",
@@ -416,19 +484,25 @@
   "ordersDropOffsCount": "{count} نقاط تسليم",
   "@ordersDropOffsCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "ordersDistanceKm": "{km} كم",
   "@ordersDistanceKm": {
     "placeholders": {
-      "km": { "type": "String" }
+      "km": {
+        "type": "String"
+      }
     }
   },
   "homeNearbyOffers": "{count} عروض قريبة",
   "@homeNearbyOffers": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "errDriverNotVerified": "لازم يتوافق على حسابك قبل ما تقدر تروح أونلاين.",
@@ -439,7 +513,9 @@
   "notificationsUnread": "{count} غير مقروء",
   "@notificationsUnread": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "notificationsMarkAllRead": "تعليم الكل كمقروء",
@@ -450,5 +526,7 @@
   "notifCategoryOrders": "الطلبات",
   "notifCategoryEarnings": "الأرباح",
   "notifCategoryDocuments": "المستندات",
-  "notifCategoryService": "تحديث الخدمة"
+  "notifCategoryService": "تحديث الخدمة",
+  "homeBusyHint": "أنت في طلب الآن. هترجع تستقبل طلبات لما تخلّصه.",
+  "errDriverBusy": "خلّص طلبك الحالي الأول."
 }

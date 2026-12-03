@@ -937,4 +937,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifCategoryService => 'تحديث الخدمة';
+
+  @override
+  String get homeBusyHint => 'أنت في طلب الآن. هترجع تستقبل طلبات لما تخلّصه.';
+
+  @override
+  String get errDriverBusy => 'خلّص طلبك الحالي الأول.';
 }
