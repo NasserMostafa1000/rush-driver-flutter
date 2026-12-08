@@ -6,16 +6,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/constants/asset_paths.dart';
+import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/helpers/name_helpers.dart';
+import '../../../../core/localization/api_messages.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_map.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../domain/entities/driver_order.dart';
+import '../../domain/entities/trip_stop.dart';
+import '../providers/driver_orders_providers.dart';
 import '../providers/order_trip_providers.dart';
 import '../widgets/trip_progress_bar.dart';
 
@@ -62,12 +67,22 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
 
   Future<void> _snack(String? err) async {
     if (err == null || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(localizeApiMessage(context.l10n, err))),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final trip = ref.watch(orderTripProvider(_arg));
+    // Taken by another driver, cancelled or expired while on this screen.
+    ref.listen(endedOfferProvider, (_, ended) {
+      if (!ended.contains(widget.orderId)) return;
+      final step = ref.read(orderTripProvider(_arg))?.step;
+      if (step != null && step != TripStep.offer) return;
+      _snack('order_unavailable');
+      context.go(RoutePaths.home);
+    });
     if (trip == null) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -83,8 +98,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
               title: _title(trip),
               onBack: () => context.pop(),
               progress: trip.step,
-              dropoffs: trip.order.details.length,
-              dropoffIndex: trip.dropoffIndex,
+              stop: trip.stop,
             ),
             Expanded(
               child: ListView(
@@ -95,11 +109,11 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                         trip: trip,
                         busy: trip.busy,
                         onAccept: () async {
-                          await _snack(
-                            await ref
-                                .read(orderTripProvider(_arg).notifier)
-                                .accept(),
-                          );
+                          final err = await ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .accept();
+                          // An ended offer already closes the page with its message.
+                          if (err != 'order_unavailable') await _snack(err);
                         },
                         onDecline: () async {
                           final err = await ref
@@ -158,20 +172,21 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                         trip: trip,
                         controllers: _otp,
                         focusNodes: _otpFocus,
+                        onResend: () async => _snack(
+                          await ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .sendCode(),
+                        ),
                         onConfirm: () async {
                           final code = _otp.map((c) => c.text).join();
-                          final before = trip.dropoffIndex;
                           final err = await ref
                               .read(orderTripProvider(_arg).notifier)
                               .confirmDelivery(code);
                           await _snack(err);
-                          final after =
-                              ref.read(orderTripProvider(_arg))?.dropoffIndex;
-                          if (err == null && after != null && after != before) {
+                          if (err == null && mounted) {
                             for (final c in _otp) {
                               c.clear();
                             }
-                            _otpFocus.first.requestFocus();
                           }
                         },
                       ),

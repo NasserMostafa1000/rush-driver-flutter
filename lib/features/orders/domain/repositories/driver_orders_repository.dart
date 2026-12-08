@@ -17,18 +17,23 @@ abstract interface class DriverOrdersRepository {
   /// `GET /driver/orders?scope=`
   ResultFuture<List<DriverOrder>> list(DriverOrdersScope scope);
 
+  /// `GET /driver/orders/{id}`
+  ResultFuture<DriverOrder> get(String orderId);
+
   /// `POST /driver/orders/{id}/accept`
   ResultFuture<DriverOrder> accept(String orderId);
 
   /// `POST /driver/orders/{id}/reject`
   ResultFuture<void> reject(String orderId);
 
-  /// `POST /driver/orders/{id}/picked-up`
-  ResultFuture<DriverOrder> markPickedUp(String orderId);
+  /// `POST /driver/orders/{id}/picked-up` for one stop
+  ResultFuture<DriverOrder> markPickedUp(String orderId, String detailId);
 
-  /// `POST /driver/orders/{id}/delivered`
+  /// `POST /driver/orders/{id}/delivered` for one stop
   ResultFuture<DriverOrder> markDelivered({
     required String orderId,
+    required String detailId,
+    String? deliveryCode,
     String? proofPath,
   });
 }

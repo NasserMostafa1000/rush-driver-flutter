@@ -12,6 +12,14 @@ String localizeApiMessage(AppLocalizations l10n, String raw) {
     'location_required' || 'Location is required to go online.' =>
       l10n.errLocationRequired,
     'driver_busy' || 'Finish your current order first.' => l10n.errDriverBusy,
+    'delivery_code_invalid' ||
+    'delivery_code_required' =>
+      l10n.errDeliveryCodeInvalid,
+    'delivery_code_unavailable' => l10n.errDeliveryCodeUnavailable,
+    'app_update_required' => l10n.errAppUpdateRequired,
+    'order_unavailable' ||
+    'not_found' =>
+      l10n.errOrderUnavailable,
     'driver_offline' || 'Go online to receive and accept orders.' =>
       l10n.errDriverOffline,
     _ => raw,
@@ -25,6 +33,10 @@ String apiFailureText({String? code, required String message}) {
     'vehicle_required' ||
     'location_required' ||
     'driver_busy' ||
+    'delivery_code_invalid' ||
+    'delivery_code_required' ||
+    'app_update_required' ||
+    'order_unavailable' ||
     'driver_offline' =>
       code!,
     _ => message,

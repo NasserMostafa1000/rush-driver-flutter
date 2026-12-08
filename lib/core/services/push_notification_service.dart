@@ -24,6 +24,18 @@ const _prefsTokenKey = 'fcm_device_token';
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
+  await _dismissClosedOffer(FlutterLocalNotificationsPlugin(), message);
+}
+
+/// The offer ended: remove it from the tray. The server posts offers with this
+/// tag, and Android uses id 0 for tagged push notifications.
+Future<bool> _dismissClosedOffer(
+  FlutterLocalNotificationsPlugin local,
+  RemoteMessage message,
+) async {
+  if (message.data['type'] != 'order_offer_closed') return false;
+  await local.cancel(id: 0, tag: 'offer-${message.data['order_id']}');
+  return true;
 }
 
 /// Requests permission, shows foreground alerts, and syncs FCM tokens to Rush API.
@@ -59,7 +71,14 @@ class PushNotificationService {
       return;
     }
 
-    FirebaseMessaging.onMessage.listen((message) {
+    FirebaseMessaging.onMessage.listen((message) async {
+      if (await _dismissClosedOffer(_local, message)) {
+        _ref.invalidate(notificationsProvider);
+        _ref
+            .read(homeOrdersProvider.notifier)
+            .offerClosed('${message.data['order_id'] ?? ''}');
+        return;
+      }
       _showForeground(message);
       _ref.invalidate(notificationsProvider);
       _syncOrdersFromPush(message);
@@ -137,8 +156,9 @@ class PushNotificationService {
     if (notification == null) return;
 
     final body = notification.body ?? '';
+    final isOffer = message.data['type'] == 'new_order_offer';
     await _local.show(
-      id: notification.hashCode,
+      id: isOffer ? 0 : notification.hashCode,
       title: notification.title ?? 'Rush',
       body: body,
       notificationDetails: NotificationDetails(
@@ -146,6 +166,7 @@ class PushNotificationService {
           _androidChannelId,
           _androidChannelName,
           channelDescription: 'Rush order and account alerts',
+          tag: isOffer ? 'offer-${message.data['order_id']}' : null,
           importance: Importance.high,
           priority: Priority.high,
           icon: '@mipmap/ic_launcher',

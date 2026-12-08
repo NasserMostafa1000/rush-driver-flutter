@@ -137,6 +137,11 @@ class _OfferSocket {
       );
       return;
     }
+    if (event == 'driver.order.offer.closed') {
+      final id = (_decodeData(frame['data'])['order_id'] ?? '').toString();
+      ref.read(homeOrdersProvider.notifier).offerClosed(id);
+      return;
+    }
     if (event == 'driver.order.offer') {
       ref.read(homeOrdersProvider.notifier).refresh();
     }

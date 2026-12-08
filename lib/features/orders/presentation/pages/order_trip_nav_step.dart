@@ -13,13 +13,7 @@ class _NavStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final stop = toPickup
-        ? trip.order.details.first
-        : trip.currentDropoff;
-    final title = toPickup
-        ? (stop.storeName ?? stop.pickupAddress)
-        : (stop.receiverName ?? stop.dropoffAddress);
-    final subtitle = toPickup ? stop.pickupAddress : stop.dropoffAddress;
+    final stop = trip.stop;
     final eta = toPickup
         ? trip.order.pickupMinutes
         : trip.order.deliveryMinutes;
@@ -29,8 +23,7 @@ class _NavStep extends StatelessWidget {
       children: [
         _TripMap(
           order: trip.order,
-          phase: toPickup ? TripStep.toPickup : TripStep.toDropoff,
-          dropoffIndex: trip.dropoffIndex,
+          target: stop,
         ),
         const SizedBox(height: 14),
         _Card(
@@ -58,11 +51,10 @@ class _NavStep extends StatelessWidget {
                 icon: toPickup
                     ? Icons.storefront_rounded
                     : Icons.location_on_rounded,
-                title: title,
-                subtitle: subtitle,
+                title: stop.name,
+                subtitle: stop.address,
               ),
-              if (!toPickup &&
-                  (stop.dropoffNotes?.trim().isNotEmpty ?? false)) ...[
+              if (stop.notes?.trim().isNotEmpty ?? false) ...[
                 const SizedBox(height: 10),
                 Container(
                   width: double.infinity,
@@ -72,7 +64,7 @@ class _NavStep extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    stop.dropoffNotes!,
+                    stop.notes!,
                     style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       color: AppColors.primaryDeep,
@@ -91,10 +83,10 @@ class _NavStep extends StatelessWidget {
                   ),
                 ],
               ),
-              if (!toPickup && trip.order.hasMultipleDropoffs) ...[
+              if (stop.total > 1) ...[
                 const SizedBox(height: 8),
                 Text(
-                  'Drop-off ${trip.dropoffIndex + 1} of ${trip.order.receiverCount}',
+                  '${toPickup ? 'Pickup' : 'Drop-off'} ${stop.index} of ${stop.total}',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
@@ -107,7 +99,9 @@ class _NavStep extends StatelessWidget {
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      onPressed: () {},
+                      onPressed: stop.phone == null
+                          ? null
+                          : () => launchUrl(Uri(scheme: 'tel', path: stop.phone)),
                       icon: Icon(
                         toPickup ? Icons.call_outlined : Icons.phone_outlined,
                         size: 18,
@@ -122,11 +116,20 @@ class _NavStep extends StatelessWidget {
                       ),
                     ),
                   ),
-                  if (toPickup) ...[
+                  ...[
                     const SizedBox(width: 8),
                     Expanded(
                       child: OutlinedButton(
-                        onPressed: () {},
+                        onPressed: stop.lat == null
+                            ? null
+                            : () => launchUrl(
+                                  Uri.https('www.google.com', '/maps/dir/', {
+                                    'api': '1',
+                                    'destination': '${stop.lat},${stop.lng}',
+                                    'travelmode': 'driving',
+                                  }),
+                                  mode: LaunchMode.externalApplication,
+                                ),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.grey800,
                           side: const BorderSide(color: AppColors.grey300),
@@ -134,7 +137,7 @@ class _NavStep extends StatelessWidget {
                             borderRadius: BorderRadius.circular(22),
                           ),
                         ),
-                        child: const Text('Order details'),
+                        child: const Text('Navigate'),
                       ),
                     ),
                   ],
@@ -146,9 +149,7 @@ class _NavStep extends StatelessWidget {
         if (!toPickup) ...[
           const SizedBox(height: 8),
           Text(
-            trip.order.hasMultipleDropoffs
-                ? 'Pickup complete · ${trip.order.receiverCount} packages · Prepaid'
-                : 'Pickup complete · 1 sealed bag · Prepaid',
+            'Pickup complete · ${_paymentLabel(trip.order)}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.grey500, fontSize: 12),
           ),

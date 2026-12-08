@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/localization/api_messages.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../availability/presentation/providers/driver_location_heartbeat.dart';
@@ -71,7 +72,9 @@ class HomePage extends ConsumerWidget {
                     if (!context.mounted) return;
                     if (err != null) {
                       ScaffoldMessenger.of(context)
-                          .showSnackBar(SnackBar(content: Text(err)));
+                          .showSnackBar(
+                        SnackBar(content: Text(localizeApiMessage(l10n, err))),
+                      );
                       return;
                     }
                     final id = ref.read(homeOrdersProvider).active?.id;

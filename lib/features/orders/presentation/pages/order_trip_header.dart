@@ -5,15 +5,13 @@ class _Header extends StatelessWidget {
     required this.title,
     required this.onBack,
     required this.progress,
-    required this.dropoffs,
-    required this.dropoffIndex,
+    required this.stop,
   });
 
   final String title;
   final VoidCallback onBack;
   final TripStep progress;
-  final int dropoffs;
-  final int dropoffIndex;
+  final TripStop stop;
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +46,7 @@ class _Header extends StatelessWidget {
             const SizedBox(height: 8),
             TripProgressBar(
               step: progress,
-              dropoffCount: dropoffs,
-              dropoffIndex: dropoffIndex,
+              stop: stop,
             ),
           ],
         ],

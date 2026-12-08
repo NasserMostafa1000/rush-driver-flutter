@@ -2,6 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/utils/typedefs.dart';
 import '../../domain/entities/driver_order.dart';
+import '../../domain/entities/trip_stop.dart';
 import '../../domain/repositories/driver_orders_repository.dart';
 
 class MockDriverOrdersRepository implements DriverOrdersRepository {
@@ -20,7 +21,7 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
     offerExpiresAt: DateTime.now().add(const Duration(minutes: 2)),
     details: const [
       DriverOrderStop(
-        id: 1,
+        id: '1',
         pickupAddress: 'Dubai Marina Mall',
         dropoffAddress: 'Marina Plaza, Dubai Marina',
         senderName: 'Sara',
@@ -30,7 +31,7 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
         transportation: 'car',
       ),
       DriverOrderStop(
-        id: 2,
+        id: '2',
         pickupAddress: 'Dubai Marina Mall',
         dropoffAddress: 'Jumeirah Beach Residence',
         senderName: 'Sara',
@@ -40,7 +41,7 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
         transportation: 'car',
       ),
       DriverOrderStop(
-        id: 3,
+        id: '3',
         pickupAddress: 'Dubai Marina Mall',
         dropoffAddress: 'Al Reem Island, Abu Dhabi',
         senderName: 'Sara',
@@ -94,62 +95,70 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
     };
   }
 
-  @override
-  ResultFuture<DriverOrder> accept(String orderId) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    _active = DriverOrder(
+  /// Rebuilds the demo order with the first [done] stops completed.
+  DriverOrder _at(int done) {
+    final details = _demo.details;
+    final stops = [
+      TripStop(
+        isPickup: true,
+        index: 1,
+        total: 1,
+        detailIds: [for (final d in details) d.id],
+        name: details.first.pickupAddress,
+        address: details.first.pickupAddress,
+        done: done > 0,
+      ),
+      for (var i = 0; i < details.length; i++)
+        TripStop(
+          isPickup: false,
+          index: i + 1,
+          total: details.length,
+          detailIds: [details[i].id],
+          name: details[i].receiverName ?? details[i].dropoffAddress,
+          address: details[i].dropoffAddress,
+          done: done > i + 1,
+        ),
+    ];
+    return _active = DriverOrder(
       id: _demo.id,
-      status: 'driver_assigned',
+      status: done == 0
+          ? 'driver_assigned'
+          : (done == stops.length ? 'delivered' : 'picked_up'),
       serviceName: _demo.serviceName,
       distanceKm: _demo.distanceKm,
       earning: _demo.earning,
       pickupMinutes: _demo.pickupMinutes,
       deliveryMinutes: _demo.deliveryMinutes,
-      details: _demo.details,
+      details: details,
+      stops: stops,
     );
-    return Right(_active!);
   }
 
-  @override
-  ResultFuture<void> reject(String orderId) async {
-    await Future<void>.delayed(const Duration(milliseconds: 250));
-    return const Right(null);
-  }
+  int get _doneCount => _active?.stops.where((s) => s.done).length ?? 0;
 
   @override
-  ResultFuture<DriverOrder> markPickedUp(String orderId) async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    final base = _active ?? _demo;
-    _active = DriverOrder(
-      id: base.id,
-      status: 'picked_up',
-      serviceName: base.serviceName,
-      distanceKm: base.distanceKm,
-      earning: base.earning,
-      pickupMinutes: base.pickupMinutes,
-      deliveryMinutes: base.deliveryMinutes,
-      details: base.details,
-    );
-    return Right(_active!);
-  }
+  ResultFuture<DriverOrder> get(String orderId) async =>
+      Right(_active ?? _demo);
+
+  @override
+  ResultFuture<DriverOrder> accept(String orderId) async => Right(_at(0));
+
+  @override
+  ResultFuture<void> reject(String orderId) async => const Right(null);
+
+  @override
+  ResultFuture<DriverOrder> markPickedUp(
+    String orderId,
+    String detailId,
+  ) async =>
+      Right(_at(1));
 
   @override
   ResultFuture<DriverOrder> markDelivered({
     required String orderId,
+    required String detailId,
+    String? deliveryCode,
     String? proofPath,
-  }) async {
-    await Future<void>.delayed(const Duration(milliseconds: 400));
-    final base = _active ?? _demo;
-    _active = DriverOrder(
-      id: base.id,
-      status: 'delivered',
-      serviceName: base.serviceName,
-      distanceKm: base.distanceKm,
-      earning: base.earning,
-      pickupMinutes: base.pickupMinutes,
-      deliveryMinutes: base.deliveryMinutes,
-      details: base.details,
-    );
-    return Right(_active!);
-  }
+  }) async =>
+      Right(_at(_doneCount + 1));
 }

@@ -528,5 +528,11 @@
   "notifCategoryDocuments": "Documents",
   "notifCategoryService": "Service update",
   "homeBusyHint": "You're on an order. New orders resume when you finish it.",
-  "errDriverBusy": "Finish your current order first."
+  "errDriverBusy": "Finish your current order first.",
+  "errOrderUnavailable": "This order is no longer available.",
+  "gpsNotificationTitle": "Rush Driver is online",
+  "gpsNotificationText": "Sharing your location for orders and live tracking.",
+  "errDeliveryCodeInvalid": "Wrong delivery code. Ask the receiver again.",
+  "errDeliveryCodeUnavailable": "This drop-off has no receiver phone for the code.",
+  "errAppUpdateRequired": "Update Rush Driver to confirm deliveries."
 }

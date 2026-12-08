@@ -65,10 +65,13 @@
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>
+		<string>location</string>
 		<string>remote-notification</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>Rush needs camera access to capture driver ID and vehicle photos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Rush uses your location to offer nearby orders and to show customers where their delivery is.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Rush needs photo library access to upload driver documents.</string>
 	<key>UILaunchStoryboardName</key>

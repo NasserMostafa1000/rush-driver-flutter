@@ -6,12 +6,14 @@ class _OtpStep extends StatelessWidget {
     required this.controllers,
     required this.focusNodes,
     required this.onConfirm,
+    required this.onResend,
   });
 
   final OrderTripState trip;
   final List<TextEditingController> controllers;
   final List<FocusNode> focusNodes;
   final VoidCallback onConfirm;
+  final VoidCallback onResend;
 
   @override
   Widget build(BuildContext context) {
@@ -32,11 +34,23 @@ class _OtpStep extends StatelessWidget {
           style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
         ),
         const SizedBox(height: 6),
-        const Text(
-          'Enter the 6-digit code provided by the customer to confirm that the order has been successfully delivered.',
+        Text(
+          trip.codeSent
+              ? 'We sent a 6-digit code by SMS to ${trip.stop.name} (${_masked(trip.stop.phone)}). Ask them for it.'
+              : (trip.busy
+                  ? 'Sending the code to ${trip.stop.name}…'
+                  : 'The code could not be sent. Tap Resend.'),
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.grey500),
+          style: const TextStyle(color: AppColors.grey500),
         ),
+        if (trip.error != null) ...[
+          const SizedBox(height: 6),
+          Text(
+            trip.error!,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: AppColors.error, fontSize: 12),
+          ),
+        ],
         const SizedBox(height: 18),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -78,30 +92,36 @@ class _OtpStep extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 10),
-        const Text.rich(
-          TextSpan(
-            text: "Didn't receive the code? ",
-            style: TextStyle(color: AppColors.grey500),
-            children: [
-              TextSpan(
-                text: 'Resend OTP',
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              "Didn't receive the code?",
+              style: TextStyle(color: AppColors.grey500),
+            ),
+            TextButton(
+              onPressed: trip.busy ? null : onResend,
+              child: const Text(
+                'Resend',
+                style: TextStyle(fontWeight: FontWeight.w800),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         const SizedBox(height: 20),
         PrimaryButton(
-          label: trip.isLastDropoff
+          label: trip.isLastStop
               ? 'Confirm Delivery'
-              : 'Confirm drop-off ${trip.dropoffIndex + 1}',
-          onPressed: trip.busy ? null : onConfirm,
+              : 'Confirm drop-off ${trip.stop.index}',
+          onPressed: trip.busy || !trip.codeSent ? null : onConfirm,
           isLoading: trip.busy,
         ),
       ],
     );
   }
+}
+
+String _masked(String? phone) {
+  final digits = (phone ?? '').replaceAll(RegExp(r'\D'), '');
+  return digits.length < 4 ? '—' : '•••• ${digits.substring(digits.length - 4)}';
 }

@@ -30,6 +30,14 @@ class DriverOrdersRemoteDataSource {
     return _list(ApiResponse.requireOk(res)['orders']);
   }
 
+  Future<DriverOrder> get(String orderId) async {
+    final res = await _dio.get<Map<String, dynamic>>(
+      ApiConstants.driverOrder(orderId),
+    );
+    final data = ApiResponse.requireOk(res);
+    return DriverOrderModel.fromJson(Json.asMap(data['order'] ?? data));
+  }
+
   Future<DriverOrder> accept(String orderId) async {
     final res = await _dio.post<Map<String, dynamic>>(
       ApiConstants.driverOrderAccept(orderId),
@@ -45,9 +53,10 @@ class DriverOrdersRemoteDataSource {
     ApiResponse.requireOk(res);
   }
 
-  Future<DriverOrder> markPickedUp(String orderId) async {
+  Future<DriverOrder> markPickedUp(String orderId, String detailId) async {
     final res = await _dio.post<Map<String, dynamic>>(
       '${ApiConstants.driverOrder(orderId)}/picked-up',
+      data: {'detail_id': detailId},
     );
     final data = ApiResponse.requireOk(res);
     return DriverOrderModel.fromJson(Json.asMap(data['order'] ?? data));
@@ -55,11 +64,18 @@ class DriverOrdersRemoteDataSource {
 
   Future<DriverOrder> markDelivered({
     required String orderId,
+    required String detailId,
+    String? deliveryCode,
     String? proofPath,
   }) async {
-    Object? data;
+    Object? data = {
+      'detail_id': detailId,
+      if (deliveryCode != null) 'delivery_code': deliveryCode,
+    };
     if (proofPath != null) {
       data = FormData.fromMap({
+        'detail_id': detailId,
+        if (deliveryCode != null) 'delivery_code': deliveryCode,
         'proof_image': await MultipartFile.fromFile(
           proofPath,
           filename: proofPath.split(RegExp(r'[\\/]')).last,

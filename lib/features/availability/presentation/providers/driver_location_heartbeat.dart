@@ -1,27 +1,32 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../../core/config/env_config.dart';
 import '../../../../core/constants/api_constants.dart';
+import '../../../../core/localization/generated/app_localizations.dart';
+import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/network/dio_client.dart';
 import 'online_status_provider.dart';
 
-/// While the captain is online, push GPS every ~8s (server broadcasts ≤1/4s).
-/// Customers poll tracking; this keeps markers fresh without flooding.
+/// Sends precise GPS every ~5s while online or on a trip, also when the driver
+/// switches to a navigation app. Customers see it on the tracking map.
 final driverLocationHeartbeatProvider = Provider<void>((ref) {
   if (EnvConfig.useMock) return;
 
-  Timer? timer;
   StreamSubscription<Position>? sub;
+  Timer? retry;
   DateTime? lastSent;
+  var run = 0;
 
   Future<void> push(Position pos) async {
     final now = DateTime.now();
     if (lastSent != null &&
-        now.difference(lastSent!) < const Duration(seconds: 7)) {
+        now.difference(lastSent!) < const Duration(seconds: 4)) {
       return;
     }
     lastSent = now;
@@ -35,48 +40,45 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
             options: Options(validateStatus: (s) => s != null && s < 500),
           );
     } catch (_) {
-      // Best-effort; next tick retries.
+      // Best-effort; the next position retries.
     }
   }
 
   void stop() {
-    timer?.cancel();
-    timer = null;
+    run++;
+    retry?.cancel();
     sub?.cancel();
     sub = null;
   }
 
   Future<void> start() async {
     stop();
+    final current = run;
+    void retryLater() {
+      if (current != run) return;
+      retry?.cancel();
+      retry = Timer(const Duration(seconds: 10), start);
+    }
+
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
       }
+      if (current != run) return;
       if (permission == LocationPermission.denied ||
           permission == LocationPermission.deniedForever) {
         return;
       }
 
-      sub = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          distanceFilter: 25,
-        ),
-      ).listen(push);
-
-      timer = Timer.periodic(const Duration(seconds: 8), (_) async {
-        try {
-          final pos = await Geolocator.getCurrentPosition(
-            locationSettings: const LocationSettings(
-              accuracy: LocationAccuracy.medium,
-              timeLimit: Duration(seconds: 4),
-            ),
-          );
-          await push(pos);
-        } catch (_) {}
-      });
-    } catch (_) {}
+      final l10n = lookupAppLocalizations(
+        Locale(ref.read(localeProvider).languageCode),
+      );
+      sub = Geolocator.getPositionStream(locationSettings: _settings(l10n))
+          .listen(push, onError: (_) => retryLater(), onDone: retryLater);
+    } catch (_) {
+      retryLater();
+    }
   }
 
   ref.listen<bool>(
@@ -93,3 +95,27 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
 
   ref.onDispose(stop);
 });
+
+LocationSettings _settings(AppLocalizations l10n) {
+  if (defaultTargetPlatform == TargetPlatform.android) {
+    return AndroidSettings(
+      accuracy: LocationAccuracy.best,
+      intervalDuration: const Duration(seconds: 5),
+      // Foreground service: Android stops background GPS without it.
+      foregroundNotificationConfig: ForegroundNotificationConfig(
+        notificationTitle: l10n.gpsNotificationTitle,
+        notificationText: l10n.gpsNotificationText,
+        notificationChannelName: 'Rush location',
+        enableWakeLock: true,
+        setOngoing: true,
+      ),
+    );
+  }
+  return AppleSettings(
+    accuracy: LocationAccuracy.bestForNavigation,
+    activityType: ActivityType.automotiveNavigation,
+    pauseLocationUpdatesAutomatically: false,
+    showBackgroundLocationIndicator: true,
+    allowBackgroundLocationUpdates: true,
+  );
+}

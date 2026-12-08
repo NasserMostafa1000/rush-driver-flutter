@@ -943,4 +943,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errDriverBusy => 'خلّص طلبك الحالي الأول.';
+
+  @override
+  String get errOrderUnavailable => 'الطلب لم يعد متاحاً.';
+
+  @override
+  String get gpsNotificationTitle => 'راش درايفر يعمل';
+
+  @override
+  String get gpsNotificationText =>
+      'نشارك موقعك لاستقبال الطلبات وتتبع التوصيل.';
+
+  @override
+  String get errDeliveryCodeInvalid =>
+      'كود التسليم غير صحيح. اسأل المستلم مرة أخرى.';
+
+  @override
+  String get errDeliveryCodeUnavailable =>
+      'لا يوجد رقم هاتف للمستلم لإرسال الكود.';
+
+  @override
+  String get errAppUpdateRequired => 'حدّث تطبيق راش درايفر لتأكيد التسليم.';
 }

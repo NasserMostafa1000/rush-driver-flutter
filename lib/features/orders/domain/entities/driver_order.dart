@@ -1,5 +1,7 @@
 import 'package:equatable/equatable.dart';
 
+import 'trip_stop.dart';
+
 /// One pickup→dropoff leg (request delivery can have many).
 class DriverOrderStop extends Equatable {
   const DriverOrderStop({
@@ -19,7 +21,7 @@ class DriverOrderStop extends Equatable {
     this.dropoffNotes,
   });
 
-  final int id;
+  final String id;
   final String pickupAddress;
   final String dropoffAddress;
   final double? pickupLat;
@@ -53,6 +55,8 @@ class DriverOrder extends Equatable {
     this.offerExpiresAt,
     this.orderedAt,
     this.cancellationReason,
+    this.stops = const [],
+    this.cashToCollect,
   });
 
   final String id;
@@ -66,6 +70,25 @@ class DriverOrder extends Equatable {
   final DateTime? orderedAt;
   final String? cancellationReason;
   final List<DriverOrderStop> details;
+
+  /// Every pickup, then every drop-off.
+  final List<TripStop> stops;
+
+  /// Amount to take in cash, or null when the order is already paid.
+  final double? cashToCollect;
+
+  List<TripStop> get pickups =>
+      stops.where((s) => s.isPickup).toList(growable: false);
+  List<TripStop> get dropoffs =>
+      stops.where((s) => !s.isPickup).toList(growable: false);
+
+  /// Where to go now; null once everything is done.
+  TripStop? get nextStop {
+    for (final s in stops) {
+      if (!s.done) return s;
+    }
+    return null;
+  }
 
   bool get isOffer => status == 'awaiting_driver';
   bool get isActive =>
@@ -117,5 +140,5 @@ class DriverOrder extends Equatable {
   }
 
   @override
-  List<Object?> get props => [id, status, details, orderedAt];
+  List<Object?> get props => [id, status, details, stops, orderedAt];
 }

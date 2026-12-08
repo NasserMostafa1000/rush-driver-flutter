@@ -528,5 +528,11 @@
   "notifCategoryDocuments": "المستندات",
   "notifCategoryService": "تحديث الخدمة",
   "homeBusyHint": "أنت في طلب الآن. هترجع تستقبل طلبات لما تخلّصه.",
-  "errDriverBusy": "خلّص طلبك الحالي الأول."
+  "errDriverBusy": "خلّص طلبك الحالي الأول.",
+  "errOrderUnavailable": "الطلب لم يعد متاحاً.",
+  "gpsNotificationTitle": "راش درايفر يعمل",
+  "gpsNotificationText": "نشارك موقعك لاستقبال الطلبات وتتبع التوصيل.",
+  "errDeliveryCodeInvalid": "كود التسليم غير صحيح. اسأل المستلم مرة أخرى.",
+  "errDeliveryCodeUnavailable": "لا يوجد رقم هاتف للمستلم لإرسال الكود.",
+  "errAppUpdateRequired": "حدّث تطبيق راش درايفر لتأكيد التسليم."
 }

@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/env_config.dart';
+import '../../../../core/localization/api_messages.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../availability/presentation/providers/online_status_provider.dart';
 import '../../data/datasources/driver_orders_remote_data_source.dart';
@@ -57,59 +58,92 @@ class HomeOrdersState {
   }
 }
 
+/// Last offer that ended while a driver may be looking at it (taken by another
+/// driver, cancelled or expired). The offer page closes itself on it.
+/// A fresh list each time, so the same order can be reported twice.
+final endedOfferProvider = StateProvider<List<String>>((ref) => const []);
+
 class HomeOrdersController extends Notifier<HomeOrdersState> {
+  /// Only the newest refresh may write, so a slow reply cannot undo a newer one.
+  int _ticket = 0;
+
   @override
   HomeOrdersState build() {
-    ref.listen<bool>(onlineStatusProvider, (prev, next) {
-      if (next) {
-        refresh();
-      } else {
-        state = const HomeOrdersState();
-      }
-    });
-
-    if (ref.read(onlineStatusProvider)) {
-      Future.microtask(refresh);
-    }
+    ref.listen<bool>(onlineStatusProvider, (prev, next) => refresh());
+    Future.microtask(refresh);
     return const HomeOrdersState();
   }
 
   Future<void> refresh() async {
-    if (!ref.read(onlineStatusProvider)) return;
-    state = state.copyWith(loading: state.offer == null && state.active == null);
+    final ticket = ++_ticket;
+    final online = ref.read(onlineStatusProvider);
+    state = state.copyWith(
+      loading: online && state.offer == null && state.active == null,
+    );
     final repo = ref.read(driverOrdersRepositoryProvider);
+    final status = ref.read(onlineStatusProvider.notifier);
+
+    // The current trip loads even when the app thinks it is offline
+    // (for example after a reinstall); offers need the driver to be free.
     final activeRes = await repo.active();
+    if (ticket != _ticket) return;
+    final activeFailure = activeRes.fold((f) => f, (_) => null);
+    if (activeFailure != null) {
+      state = online
+          ? state.copyWith(loading: false, error: activeFailure.message)
+          : const HomeOrdersState();
+      return;
+    }
+    final active = activeRes
+        .getOrElse(() => const [])
+        .where((o) => o.isActive)
+        .toList(growable: false);
+    if (active.isNotEmpty) {
+      state = HomeOrdersState(active: active.first);
+      // Keeps the GPS updates of this trip running for the customer.
+      status.sync(true);
+      return;
+    }
+    if (!online) {
+      state = const HomeOrdersState();
+      return;
+    }
+
     final availableRes = await repo.available();
-    activeRes.fold(
-      (f) => state = state.copyWith(loading: false, error: f.message),
-      (activeList) {
-        availableRes.fold(
-          (f) => state = state.copyWith(loading: false, error: f.message),
-          (offers) {
-            // Home only surfaces Accept/Reject offers (awaiting_driver),
-            // never mid-trip / inactive / expired rows.
-            final actionable = offers
-                .where(
-                  (o) =>
-                      o.isOffer &&
-                      (o.offerExpiresAt == null ||
-                          o.offerExpiresAt!.isAfter(DateTime.now())),
-                )
-                .toList(growable: false);
-            final latestOffer =
-                actionable.isEmpty ? null : actionable.first;
-            final active =
-                activeList.where((o) => o.isActive).toList(growable: false);
-            state = HomeOrdersState(
-              // Kept for map / trip resume — not rendered as a full home card.
-              active: active.isEmpty ? null : active.first,
-              offer: active.isNotEmpty ? null : latestOffer,
-              offerCount: active.isNotEmpty ? 0 : actionable.length,
-            );
-          },
+    if (ticket != _ticket) return;
+    availableRes.fold(
+      (f) {
+        if (f.code == 'driver_offline') {
+          status.sync(false);
+          return;
+        }
+        state = state.copyWith(loading: false, error: f.message);
+      },
+      (offers) {
+        // Home only surfaces Accept/Reject offers (awaiting_driver),
+        // never mid-trip / inactive / expired rows.
+        final actionable = offers
+            .where(
+              (o) =>
+                  o.isOffer &&
+                  (o.offerExpiresAt == null ||
+                      o.offerExpiresAt!.isAfter(DateTime.now())),
+            )
+            .toList(growable: false);
+        state = HomeOrdersState(
+          offer: actionable.isEmpty ? null : actionable.first,
+          offerCount: actionable.length,
         );
       },
     );
+  }
+
+  /// Another driver took it, or it was cancelled or expired.
+  void offerClosed(String orderId) {
+    if (orderId.isEmpty) return;
+    if (state.offer?.id == orderId) state = state.copyWith(clearOffer: true);
+    ref.read(endedOfferProvider.notifier).state = [orderId];
+    refresh();
   }
 
   Future<String?> accept(String orderId) async {
@@ -118,10 +152,17 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
         await ref.read(driverOrdersRepositoryProvider).accept(orderId);
     return result.fold(
       (f) {
-        state = state.copyWith(acting: false, error: f.message);
-        return f.message;
+        final text = apiFailureText(code: f.code, message: f.message);
+        state = state.copyWith(acting: false);
+        if (f.code == 'order_unavailable' || f.code == 'not_found') {
+          offerClosed(orderId);
+        } else {
+          refresh();
+        }
+        return text;
       },
       (order) {
+        _ticket++;
         state = HomeOrdersState(active: order, offerCount: 0);
         invalidateDriverOrdersLists(ref);
         return null;

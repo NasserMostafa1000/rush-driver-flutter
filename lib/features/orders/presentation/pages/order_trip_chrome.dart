@@ -1,64 +1,43 @@
 part of 'order_trip_page.dart';
 
+String _paymentLabel(DriverOrder o) => o.cashToCollect == null
+    ? 'Prepaid · No cash to collect'
+    : 'Collect ${Formatters.money(o.cashToCollect!)} in cash';
+
+/// All stops, with the line running through the ones still to visit.
 class _TripMap extends StatelessWidget {
-  const _TripMap({
-    required this.order,
-    required this.phase,
-    this.dropoffIndex = 0,
-  });
+  const _TripMap({required this.order, required this.target});
 
   final DriverOrder order;
-  final TripStep phase;
-  final int dropoffIndex;
+  final TripStop target;
+
+  static LatLng? _point(TripStop s) =>
+      s.lat == null || s.lng == null ? null : LatLng(s.lat!, s.lng!);
 
   @override
   Widget build(BuildContext context) {
-    final first = order.details.isEmpty ? null : order.details.first;
-    final drop = order.details.isEmpty
-        ? null
-        : order.details[dropoffIndex.clamp(0, order.details.length - 1)];
-
-    final pickup = (first?.pickupLat != null && first?.pickupLng != null)
-        ? LatLng(first!.pickupLat!, first.pickupLng!)
-        : const LatLng(25.0805, 55.1403);
-    final dropPt = (drop?.dropoffLat != null && drop?.dropoffLng != null)
-        ? LatLng(drop!.dropoffLat!, drop.dropoffLng!)
-        : LatLng(pickup.latitude + 0.02, pickup.longitude + 0.02);
-
     final markers = <RushMapMarker>[
-      RushMapMarker(point: pickup, icon: Icons.storefront_rounded),
-      for (var i = 0; i < order.details.length; i++)
-        if (order.details[i].dropoffLat != null &&
-            order.details[i].dropoffLng != null)
+      for (final s in order.stops)
+        if (_point(s) != null)
           RushMapMarker(
-            point: LatLng(
-              order.details[i].dropoffLat!,
-              order.details[i].dropoffLng!,
-            ),
-            icon: Icons.location_on_rounded,
-            color: i == dropoffIndex
-                ? AppColors.primaryDark
-                : AppColors.primaryLight,
+            point: _point(s)!,
+            icon: s.isPickup
+                ? Icons.storefront_rounded
+                : Icons.location_on_rounded,
+            color: s == target ? AppColors.primaryDark : AppColors.primaryLight,
           ),
     ];
-
     final route = <LatLng>[
-      pickup,
-      for (final d in order.details)
-        if (d.dropoffLat != null && d.dropoffLng != null)
-          LatLng(d.dropoffLat!, d.dropoffLng!),
+      for (final s in order.stops)
+        if (!s.done && _point(s) != null) _point(s)!,
     ];
 
-    final badge = phase == TripStep.toDropoff
-        ? 'To ${drop?.dropoffAddress.split(',').first ?? 'drop-off'}'
-        : 'To ${first?.storeName ?? first?.pickupAddress.split(',').first ?? 'pickup'}';
-
     return RushMap(
-      center: phase == TripStep.toDropoff ? dropPt : pickup,
+      center: _point(target) ?? const LatLng(25.0805, 55.1403),
       height: 200,
       markers: markers,
-      route: route.length >= 2 ? route : [pickup, dropPt],
-      badge: badge,
+      route: route.length >= 2 ? route : const [],
+      badge: 'To ${target.name}',
     );
   }
 }

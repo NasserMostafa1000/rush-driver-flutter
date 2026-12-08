@@ -955,4 +955,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errDriverBusy => 'Finish your current order first.';
+
+  @override
+  String get errOrderUnavailable => 'This order is no longer available.';
+
+  @override
+  String get gpsNotificationTitle => 'Rush Driver is online';
+
+  @override
+  String get gpsNotificationText =>
+      'Sharing your location for orders and live tracking.';
+
+  @override
+  String get errDeliveryCodeInvalid =>
+      'Wrong delivery code. Ask the receiver again.';
+
+  @override
+  String get errDeliveryCodeUnavailable =>
+      'This drop-off has no receiver phone for the code.';
+
+  @override
+  String get errAppUpdateRequired =>
+      'Update Rush Driver to confirm deliveries.';
 }

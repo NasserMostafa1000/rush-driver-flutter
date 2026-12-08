@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
@@ -23,6 +24,13 @@ class OnlineStatusController extends Notifier<bool> {
   bool build() {
     return ref.read(sharedPreferencesProvider).getBool(StorageKeys.isOnline) ??
         false;
+  }
+
+  /// Adopt what the server already says, without another request.
+  void sync(bool online) {
+    if (state == online) return;
+    state = online;
+    ref.read(sharedPreferencesProvider).setBool(StorageKeys.isOnline, online);
   }
 
   Future<String?> setOnline(bool value) async {
@@ -54,7 +62,8 @@ class OnlineStatusController extends Notifier<bool> {
     );
   }
 
-  /// Emulator-safe: permission → current → last known → Dubai Marina fallback.
+  /// Permission → current → last known. Debug builds fall back to Dubai Marina;
+  /// a real driver is never placed somewhere they are not.
   Future<Position?> _resolvePosition() async {
     try {
       var permission = await Geolocator.checkPermission();
@@ -84,7 +93,8 @@ class OnlineStatusController extends Notifier<bool> {
     }
   }
 
-  Position _fallbackDubai() {
+  Position? _fallbackDubai() {
+    if (!kDebugMode) return null;
     // Keeps H3 matching working on emulators without GPS injection.
     return Position(
       latitude: 25.0805,

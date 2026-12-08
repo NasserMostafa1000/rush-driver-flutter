@@ -30,8 +30,8 @@ class _OfferStepState extends State<_OfferStep> {
         : '${left.inMinutes.clamp(0, 99).toString().padLeft(2, '0')}:'
             '${(left.inSeconds % 60).toString().padLeft(2, '0')}';
     final bagLabel = o.receiverCount > 1
-        ? '${o.receiverCount} packages · Prepaid'
-        : '1 sealed food bag · Prepaid';
+        ? '${o.receiverCount} packages · ${_paymentLabel(o)}'
+        : '1 package · ${_paymentLabel(o)}';
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -53,17 +53,21 @@ class _OfferStepState extends State<_OfferStep> {
               ),
             ),
           ),
-        _TripMap(order: o, phase: TripStep.offer),
+        _TripMap(order: o, target: widget.trip.stop),
         const SizedBox(height: 14),
         _Card(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _AddrRow(
-                icon: Icons.storefront_rounded,
-                title: o.pickupLabel,
-                subtitle: o.pickupAddressLine,
-              ),
+              for (final s in o.pickups)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: _AddrRow(
+                    icon: Icons.storefront_rounded,
+                    title: s.name,
+                    subtitle: s.address,
+                  ),
+                ),
               const SizedBox(height: 12),
               Text(
                 o.receiverCount > 1

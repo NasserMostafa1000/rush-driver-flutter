@@ -1,5 +1,6 @@
 import '../../../../core/utils/json_utils.dart';
 import '../../domain/entities/driver_order.dart';
+import '../../domain/entities/trip_stop.dart';
 
 abstract final class DriverOrderModel {
   static DriverOrder fromJson(Map<String, dynamic> json) {
@@ -10,7 +11,7 @@ abstract final class DriverOrderModel {
         final m = Json.asMap(item);
         details.add(
           DriverOrderStop(
-            id: Json.toInt(m['id']),
+            id: (m['id'] ?? '').toString(),
             pickupAddress: _address(
               m['pickup_address'],
               m['pickup_building_name'],
@@ -65,7 +66,35 @@ abstract final class DriverOrderModel {
       orderedAt: _parseDate(json['ordered_at'] ?? json['created_at']),
       cancellationReason: Json.toStringOrNull(json['cancellation_reason']),
       details: details,
+      stops: _stops(json['stops']),
+      cashToCollect: json['payment_method'] == 'cash'
+          ? Json.toDouble(json['total'])
+          : null,
     );
+  }
+
+  static List<TripStop> _stops(Object? raw) {
+    if (raw is! List) return const [];
+    return raw.map((item) {
+      final m = Json.asMap(item);
+      final address = Json.toStringOrNull(m['address']);
+      final name = Json.toStringOrNull(m['name']);
+      return TripStop(
+        isPickup: m['type'] == 'pickup',
+        index: Json.toInt(m['index']),
+        total: Json.toInt(m['total']),
+        detailIds: [
+          for (final id in (m['detail_ids'] as List? ?? const [])) '$id',
+        ],
+        name: name ?? address ?? '—',
+        address: address ?? '—',
+        phone: Json.toStringOrNull(m['phone']),
+        notes: Json.toStringOrNull(m['notes']),
+        lat: m['latitude'] == null ? null : Json.toDouble(m['latitude']),
+        lng: m['longitude'] == null ? null : Json.toDouble(m['longitude']),
+        done: m['done'] == true,
+      );
+    }).toList(growable: false);
   }
 
   static String _address(Object? street, Object? building, Object? store) {

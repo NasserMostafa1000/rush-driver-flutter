@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../domain/entities/trip_stop.dart';
 import '../providers/order_trip_providers.dart';
 
-/// Pickup → Deliver stepper (supports multi drop-off labels).
+/// Pickup → Deliver stepper (numbered when there are several stops).
 class TripProgressBar extends StatelessWidget {
   const TripProgressBar({
     super.key,
     required this.step,
-    this.dropoffCount = 1,
-    this.dropoffIndex = 0,
+    required this.stop,
   });
 
   final TripStep step;
-  final int dropoffCount;
-  final int dropoffIndex;
+  final TripStop stop;
+
+  String _label(String text, bool current) =>
+      current && stop.total > 1 ? '$text ${stop.index}/${stop.total}' : text;
 
   bool get _pickupDone =>
       step == TripStep.toDropoff ||
@@ -29,10 +31,6 @@ class TripProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deliverLabel = dropoffCount > 1
-        ? 'Deliver ${dropoffIndex + 1}/$dropoffCount'
-        : 'Deliver';
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -41,7 +39,7 @@ class TripProgressBar extends StatelessWidget {
             done: _pickupDone,
             active: !_pickupDone,
             icon: _pickupDone ? Icons.check_rounded : Icons.adjust_rounded,
-            label: 'Pickup',
+            label: _label('Pickup', stop.isPickup),
           ),
           Expanded(
             child: Container(
@@ -56,7 +54,7 @@ class TripProgressBar extends StatelessWidget {
             icon: step == TripStep.complete
                 ? Icons.check_rounded
                 : Icons.location_on_rounded,
-            label: deliverLabel,
+            label: _label('Deliver', !stop.isPickup),
           ),
         ],
       ),

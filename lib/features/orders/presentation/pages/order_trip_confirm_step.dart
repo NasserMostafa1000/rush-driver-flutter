@@ -14,16 +14,15 @@ class _ConfirmPickupStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final o = trip.order;
-    final next = o.details.first;
+    final stop = trip.stop;
+    final open = o.stops.where((s) => !s.done).toList(growable: false);
+    final next = open.length > 1 ? open[1] : stop;
+    final packages = stop.detailIds.length;
     final items = [
       ('Order number matches', '#${o.id} on the merchant receipt'),
       (
-        o.receiverCount > 1
-            ? '${o.receiverCount} packages collected'
-            : '1 sealed food bag collected',
-        o.receiverCount > 1
-            ? 'One pickup · ${o.receiverCount} receivers · keep upright'
-            : 'Seal intact · Items kept upright',
+        packages > 1 ? '$packages packages collected' : '1 package collected',
+        'Sealed · Items kept upright',
       ),
       ('I have collected the package', 'Ready for the customer delivery'),
     ];
@@ -32,7 +31,7 @@ class _ConfirmPickupStep extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'All set at ${o.pickupLabel}?',
+          'All set at ${stop.name}?',
           style: const TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 22,
@@ -41,8 +40,8 @@ class _ConfirmPickupStep extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          o.receiverCount > 1
-              ? 'One pickup — then deliver to ${o.receiverCount} receivers.'
+          stop.total > 1
+              ? 'Pickup ${stop.index} of ${stop.total}.'
               : 'Check your package before leaving.',
           style: const TextStyle(color: AppColors.grey500),
         ),
@@ -63,8 +62,8 @@ class _ConfirmPickupStep extends StatelessWidget {
               ),
               _AddrRow(
                 icon: Icons.storefront_rounded,
-                title: o.pickupLabel,
-                subtitle: o.pickupAddressLine,
+                title: stop.name,
+                subtitle: stop.address,
               ),
               const SizedBox(height: 8),
               Align(
@@ -76,9 +75,9 @@ class _ConfirmPickupStep extends StatelessWidget {
                     color: AppColors.primarySoft,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child: const Text(
-                    'Prepaid • No cash to collect',
-                    style: TextStyle(
+                  child: Text(
+                    _paymentLabel(o),
+                    style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 12,
                       color: AppColors.primaryDeep,
@@ -131,11 +130,11 @@ class _ConfirmPickupStep extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'Next: ${next.receiverName ?? next.dropoffAddress}',
+                'Next: ${next.name}',
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               Text(
-                next.dropoffAddress,
+                next.address,
                 style: const TextStyle(color: AppColors.grey500),
               ),
             ],
@@ -143,7 +142,7 @@ class _ConfirmPickupStep extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         PrimaryButton(
-          label: 'Continue to delivery',
+          label: next.isPickup ? 'Continue to next pickup' : 'Continue to delivery',
           onPressed: trip.busy ? null : onContinue,
           isLoading: trip.busy,
         ),

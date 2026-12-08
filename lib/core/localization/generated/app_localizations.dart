@@ -1825,6 +1825,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish your current order first.'**
   String get errDriverBusy;
+
+  /// No description provided for @errOrderUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This order is no longer available.'**
+  String get errOrderUnavailable;
+
+  /// No description provided for @gpsNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rush Driver is online'**
+  String get gpsNotificationTitle;
+
+  /// No description provided for @gpsNotificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing your location for orders and live tracking.'**
+  String get gpsNotificationText;
+
+  /// No description provided for @errDeliveryCodeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong delivery code. Ask the receiver again.'**
+  String get errDeliveryCodeInvalid;
+
+  /// No description provided for @errDeliveryCodeUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This drop-off has no receiver phone for the code.'**
+  String get errDeliveryCodeUnavailable;
+
+  /// No description provided for @errAppUpdateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Rush Driver to confirm deliveries.'**
+  String get errAppUpdateRequired;
 }
 
 class _AppLocalizationsDelegate
