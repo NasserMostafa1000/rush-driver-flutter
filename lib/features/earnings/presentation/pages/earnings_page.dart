@@ -6,7 +6,7 @@ import '../../../../core/helpers/formatters.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../home/presentation/widgets/screen_header_actions.dart';
+import '../../../home/presentation/widgets/app_screen_header.dart';
 import '../../domain/entities/driver_earnings.dart';
 import '../providers/driver_earnings_providers.dart';
 import '../widgets/earnings_bar_chart.dart';
@@ -48,25 +48,11 @@ class _EarningsPageState extends ConsumerState<EarningsPage> {
         },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(0, 8, 0, 110),
+          padding: const EdgeInsets.fromLTRB(0, 0, 0, 110),
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      l10n.earningsTitle,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 28,
-                        color: AppColors.primaryDeep,
-                      ),
-                    ),
-                  ),
-                  const ScreenHeaderActions(),
-                ],
-              ),
+            AppScreenHeader(
+              title: l10n.earningsTitle,
+              largeTitle: true,
             ),
             EarningsPeriodTabs(
               value: _period,

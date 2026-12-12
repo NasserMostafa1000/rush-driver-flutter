@@ -1832,6 +1832,24 @@ abstract class AppLocalizations {
   /// **'This order is no longer available.'**
   String get errOrderUnavailable;
 
+  /// No description provided for @errTooFarFromStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Move closer to the stop (within 500 m) before marking arrived.'**
+  String get errTooFarFromStop;
+
+  /// No description provided for @errNotArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark arrived at the stop before continuing.'**
+  String get errNotArrived;
+
+  /// No description provided for @errWaitNotElapsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait the full 15 minutes before cancelling.'**
+  String get errWaitNotElapsed;
+
   /// No description provided for @gpsNotificationTitle.
   ///
   /// In en, this message translates to:

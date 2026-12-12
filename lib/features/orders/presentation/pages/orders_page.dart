@@ -7,7 +7,7 @@ import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../home/presentation/widgets/screen_header_actions.dart';
+import '../../../home/presentation/widgets/app_screen_header.dart';
 import '../../domain/entities/driver_order.dart';
 import '../../domain/repositories/driver_orders_repository.dart';
 import '../providers/driver_orders_list_providers.dart';
@@ -42,23 +42,9 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
           physics: const AlwaysScrollableScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.ordersTitle,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w900,
-                          fontSize: 28,
-                          color: AppColors.primaryDeep,
-                        ),
-                      ),
-                    ),
-                    const ScreenHeaderActions(),
-                  ],
-                ),
+              child: AppScreenHeader(
+                title: l10n.ordersTitle,
+                largeTitle: true,
               ),
             ),
             SliverToBoxAdapter(

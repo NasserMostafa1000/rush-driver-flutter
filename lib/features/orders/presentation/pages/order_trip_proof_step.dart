@@ -1,12 +1,13 @@
 part of 'order_trip_page.dart';
 
-class _ProofStep extends StatelessWidget {
+class _ProofStep extends StatefulWidget {
   const _ProofStep({
     required this.trip,
     required this.onCamera,
     required this.onGallery,
     required this.onClear,
     required this.onConfirm,
+    this.onCancelOrder,
   });
 
   final OrderTripState trip;
@@ -14,10 +15,57 @@ class _ProofStep extends StatelessWidget {
   final VoidCallback onGallery;
   final VoidCallback onClear;
   final VoidCallback onConfirm;
+  final VoidCallback? onCancelOrder;
+
+  @override
+  State<_ProofStep> createState() => _ProofStepState();
+}
+
+class _ProofStepState extends State<_ProofStep> {
+  Timer? _ticker;
+
+  @override
+  void initState() {
+    super.initState();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    super.dispose();
+  }
+
+  Duration? get _remaining {
+    final started = widget.trip.order.dropoffWaitStartedAt;
+    if (started == null) return null;
+    final ends = started.add(
+      Duration(minutes: widget.trip.order.dropoffWaitMinutes),
+    );
+    final left = ends.difference(DateTime.now());
+    return left.isNegative ? Duration.zero : left;
+  }
+
+  bool get _canCancel {
+    if (widget.trip.order.canDriverCancel) return true;
+    final left = _remaining;
+    return left != null && left == Duration.zero;
+  }
+
+  String _fmt(Duration d) {
+    final m = d.inMinutes.remainder(60).toString().padLeft(2, '0');
+    final s = d.inSeconds.remainder(60).toString().padLeft(2, '0');
+    final h = d.inHours;
+    if (h > 0) return '$h:$m:$s';
+    return '$m:$s';
+  }
 
   @override
   Widget build(BuildContext context) {
-    final hasProof = proofFileExists(trip.proofPath);
+    final hasProof = proofFileExists(widget.trip.proofPath);
+    final left = _remaining;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -48,9 +96,22 @@ class _ProofStep extends StatelessWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: AppColors.grey500),
         ),
+        if (left != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            _canCancel
+                ? 'Wait complete — you can cancel and return the package.'
+                : 'Waiting for recipient: ${_fmt(left)}',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: _canCancel ? AppColors.primary : AppColors.grey500,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
         const SizedBox(height: 16),
         InkWell(
-          onTap: onCamera,
+          onTap: widget.onCamera,
           borderRadius: BorderRadius.circular(16),
           child: CustomPaint(
             painter: _DashedBorderPainter(color: AppColors.primary),
@@ -74,7 +135,7 @@ class _ProofStep extends StatelessWidget {
                     ),
                   ),
                   TextButton(
-                    onPressed: onGallery,
+                    onPressed: widget.onGallery,
                     child: const Text('or choose from gallery'),
                   ),
                 ],
@@ -89,7 +150,7 @@ class _ProofStep extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
                 child: Image.file(
-                  File(trip.proofPath!),
+                  File(widget.trip.proofPath!),
                   height: 120,
                   width: double.infinity,
                   fit: BoxFit.cover,
@@ -99,7 +160,7 @@ class _ProofStep extends StatelessWidget {
                 top: 6,
                 right: 6,
                 child: IconButton.filled(
-                  onPressed: onClear,
+                  onPressed: widget.onClear,
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.white,
                     foregroundColor: AppColors.grey800,
@@ -114,7 +175,7 @@ class _ProofStep extends StatelessWidget {
         ],
         const SizedBox(height: 18),
         ElevatedButton.icon(
-          onPressed: hasProof ? onConfirm : null,
+          onPressed: hasProof ? widget.onConfirm : null,
           icon: const Icon(Icons.check_rounded, color: AppColors.white),
           label: const Text(
             'Confirm Delivery',
@@ -131,6 +192,28 @@ class _ProofStep extends StatelessWidget {
             ),
           ),
         ),
+        if (widget.onCancelOrder != null) ...[
+          const SizedBox(height: 10),
+          OutlinedButton(
+            onPressed: _canCancel && !widget.trip.busy
+                ? widget.onCancelOrder
+                : null,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.red.shade700,
+              minimumSize: const Size.fromHeight(48),
+              side: BorderSide(
+                color: _canCancel ? Colors.red.shade300 : AppColors.grey300,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(28),
+              ),
+            ),
+            child: const Text(
+              'Cancel order (return package)',
+              style: TextStyle(fontWeight: FontWeight.w800),
+            ),
+          ),
+        ],
       ],
     );
   }

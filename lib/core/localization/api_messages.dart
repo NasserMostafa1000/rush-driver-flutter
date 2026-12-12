@@ -22,6 +22,11 @@ String localizeApiMessage(AppLocalizations l10n, String raw) {
       l10n.errOrderUnavailable,
     'driver_offline' || 'Go online to receive and accept orders.' =>
       l10n.errDriverOffline,
+    'too_far_from_stop' => l10n.errTooFarFromStop,
+    'not_arrived' => l10n.errNotArrived,
+    'wait_not_elapsed' => l10n.errWaitNotElapsed,
+    'location_required' || 'Location is required to go online.' =>
+      l10n.errLocationRequired,
     _ => raw,
   };
 }
@@ -37,7 +42,11 @@ String apiFailureText({String? code, required String message}) {
     'delivery_code_required' ||
     'app_update_required' ||
     'order_unavailable' ||
-    'driver_offline' =>
+    'driver_offline' ||
+    'too_far_from_stop' ||
+    'not_arrived' ||
+    'wait_not_elapsed' ||
+    'location_required' =>
       code!,
     _ => message,
   };

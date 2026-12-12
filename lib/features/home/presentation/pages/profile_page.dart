@@ -13,7 +13,7 @@ import '../providers/driver_profile_card_provider.dart';
 import '../providers/driver_profile_detail_provider.dart';
 import '../providers/home_providers.dart';
 import '../providers/notifications_provider.dart';
-import '../widgets/screen_header_actions.dart';
+import '../widgets/app_screen_header.dart';
 
 part 'profile_page_sections.dart';
 
@@ -46,144 +46,144 @@ class ProfilePage extends ConsumerWidget {
         },
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+          padding: EdgeInsets.fromLTRB(0, 0, 0, 24 + bottom),
           children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    l10n.profileTitle,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 28,
-                      color: AppColors.primaryDeep,
+            AppScreenHeader(
+              title: l10n.profileTitle,
+              largeTitle: true,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+              child: Column(
+                children: [
+                  _ProfileHero(
+                    initials: initials,
+                    photoUrl: photoUrl,
+                    name: fullName.isEmpty ? first : fullName,
+                    area: card.valueOrNull?.serviceArea ?? '—',
+                    verified: card.valueOrNull?.verified ?? false,
+                    verifiedLabel: l10n.profileVerifiedDriver,
+                    ratingLabel: l10n.profileDriverRating,
+                    rating: card.valueOrNull?.rating,
+                    ratingsCountLabel: card.valueOrNull?.ratingsCount == null
+                        ? null
+                        : l10n.profileRatingsCount(
+                            card.valueOrNull!.ratingsCount!,
+                          ),
+                  ),
+                  const SizedBox(height: 12),
+                  _SectionCard(
+                    children: [
+                      _NavTile(
+                        icon: Icons.two_wheeler_rounded,
+                        title: card.valueOrNull?.vehicleTitle ??
+                            l10n.profileVehicle,
+                        subtitle: _vehicleSubtitle(l10n, card.valueOrNull) ??
+                            l10n.profileAddVehicleDetails,
+                        onTap: () => context.push(RoutePaths.editVehicle),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.edit_outlined,
+                        title: l10n.profileEditProfile,
+                        subtitle: l10n.profileEditProfileSubtitle,
+                        onTap: () => context.push(RoutePaths.editProfile),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.tune_rounded,
+                        title: l10n.profileEditVehicle,
+                        subtitle: l10n.profileEditVehicleSubtitle,
+                        onTap: () => context.push(RoutePaths.editVehicle),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  _SectionCard(
+                    children: [
+                      _NavTile(
+                        icon: Icons.description_outlined,
+                        title: l10n.profileDocuments,
+                        trailing: card.valueOrNull?.verified == true
+                            ? _MiniBadge(label: l10n.profileVerified)
+                            : null,
+                        onTap: () => context.push(RoutePaths.editProfile),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.stars_rounded,
+                        title: l10n.loyaltyPointTitle,
+                        subtitle: l10n.loyaltyProfileSubtitle,
+                        onTap: () => context.push(RoutePaths.loyaltyPoints),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.star_outline_rounded,
+                        title: l10n.profileRatingsFeedback,
+                        onTap: () => context.push(RoutePaths.ratingsFeedback),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.notifications_none_rounded,
+                        title: l10n.profileNotifications,
+                        trailing: unread > 0
+                            ? _MiniBadge(
+                                label: l10n.profileUnreadNew(unread),
+                              )
+                            : null,
+                        onTap: () => context.push(RoutePaths.notifications),
+                      ),
+                      const Divider(height: 1, color: AppColors.grey200),
+                      _NavTile(
+                        icon: Icons.headset_mic_outlined,
+                        title: l10n.profileHelpSupport,
+                        onTap: () => context.push(RoutePaths.helpSupport),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  _SectionCard(
+                    children: [
+                      _NavTile(
+                        icon: Icons.language_rounded,
+                        title: l10n.preferredLanguage,
+                        subtitle: locale.languageCode == 'ar'
+                            ? l10n.arabicDirectionHint
+                            : l10n.englishDirectionHint,
+                        onTap: () => _toggleLanguage(context, ref),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+                  OutlinedButton.icon(
+                    onPressed: () async {
+                      await ref.read(authControllerProvider.notifier).signOut();
+                      if (!context.mounted) return;
+                      context.go(RoutePaths.login);
+                    },
+                    icon: const Icon(Icons.logout_rounded),
+                    label: Text(l10n.logout),
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: AppColors.primaryDeep,
+                      side: const BorderSide(color: AppColors.grey300),
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      textStyle: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
-                ),
-                const ScreenHeaderActions(),
-              ],
-            ),
-            const SizedBox(height: 14),
-            _ProfileHero(
-              initials: initials,
-              photoUrl: photoUrl,
-              name: fullName.isEmpty ? first : fullName,
-              area: card.valueOrNull?.serviceArea ?? '—',
-              verified: card.valueOrNull?.verified ?? false,
-              verifiedLabel: l10n.profileVerifiedDriver,
-              ratingLabel: l10n.profileDriverRating,
-              rating: card.valueOrNull?.rating,
-              ratingsCountLabel: card.valueOrNull?.ratingsCount == null
-                  ? null
-                  : l10n.profileRatingsCount(card.valueOrNull!.ratingsCount!),
-            ),
-            const SizedBox(height: 12),
-            _SectionCard(
-              children: [
-                _NavTile(
-                  icon: Icons.two_wheeler_rounded,
-                  title: card.valueOrNull?.vehicleTitle ?? l10n.profileVehicle,
-                  subtitle: _vehicleSubtitle(l10n, card.valueOrNull) ??
-                      l10n.profileAddVehicleDetails,
-                  onTap: () => context.push(RoutePaths.editVehicle),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.edit_outlined,
-                  title: l10n.profileEditProfile,
-                  subtitle: l10n.profileEditProfileSubtitle,
-                  onTap: () => context.push(RoutePaths.editProfile),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.tune_rounded,
-                  title: l10n.profileEditVehicle,
-                  subtitle: l10n.profileEditVehicleSubtitle,
-                  onTap: () => context.push(RoutePaths.editVehicle),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            _SectionCard(
-              children: [
-                _NavTile(
-                  icon: Icons.description_outlined,
-                  title: l10n.profileDocuments,
-                  trailing: card.valueOrNull?.verified == true
-                      ? _MiniBadge(label: l10n.profileVerified)
-                      : null,
-                  onTap: () => context.push(RoutePaths.editProfile),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.stars_rounded,
-                  title: l10n.loyaltyPointTitle,
-                  subtitle: l10n.loyaltyProfileSubtitle,
-                  onTap: () => context.push(RoutePaths.loyaltyPoints),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.star_outline_rounded,
-                  title: l10n.profileRatingsFeedback,
-                  onTap: () => context.push(RoutePaths.ratingsFeedback),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.notifications_none_rounded,
-                  title: l10n.profileNotifications,
-                  trailing: unread > 0
-                      ? _MiniBadge(label: l10n.profileUnreadNew(unread))
-                      : null,
-                  onTap: () => context.push(RoutePaths.notifications),
-                ),
-                const Divider(height: 1, color: AppColors.grey200),
-                _NavTile(
-                  icon: Icons.headset_mic_outlined,
-                  title: l10n.profileHelpSupport,
-                  onTap: () => context.push(RoutePaths.helpSupport),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            _SectionCard(
-              children: [
-                _NavTile(
-                  icon: Icons.language_rounded,
-                  title: l10n.preferredLanguage,
-                  subtitle: locale.languageCode == 'ar'
-                      ? l10n.arabicDirectionHint
-                      : l10n.englishDirectionHint,
-                  onTap: () => _toggleLanguage(context, ref),
-                ),
-              ],
-            ),
-            const SizedBox(height: 18),
-            OutlinedButton.icon(
-              onPressed: () async {
-                await ref.read(authControllerProvider.notifier).signOut();
-                if (!context.mounted) return;
-                context.go(RoutePaths.login);
-              },
-              icon: const Icon(Icons.logout_rounded),
-              label: Text(l10n.logout),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppColors.primaryDeep,
-                side: const BorderSide(color: AppColors.grey300),
-                minimumSize: const Size.fromHeight(52),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                textStyle: const TextStyle(fontWeight: FontWeight.w800),
-              ),
-            ),
-            const SizedBox(height: 14),
-            Text(
-              l10n.profileAppVersion('2.4.0'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppColors.grey500,
-                fontWeight: FontWeight.w600,
+                  const SizedBox(height: 14),
+                  Text(
+                    l10n.profileAppVersion('2.4.0'),
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: AppColors.grey500,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

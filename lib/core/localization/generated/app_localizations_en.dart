@@ -960,6 +960,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errOrderUnavailable => 'This order is no longer available.';
 
   @override
+  String get errTooFarFromStop =>
+      'Move closer to the stop (within 500 m) before marking arrived.';
+
+  @override
+  String get errNotArrived => 'Mark arrived at the stop before continuing.';
+
+  @override
+  String get errWaitNotElapsed =>
+      'Wait the full 15 minutes before cancelling.';
+
+  @override
   String get gpsNotificationTitle => 'Rush Driver is online';
 
   @override

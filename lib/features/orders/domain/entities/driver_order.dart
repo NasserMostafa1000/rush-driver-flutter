@@ -57,6 +57,9 @@ class DriverOrder extends Equatable {
     this.cancellationReason,
     this.stops = const [],
     this.cashToCollect,
+    this.dropoffWaitStartedAt,
+    this.dropoffWaitMinutes = 15,
+    this.canDriverCancel = false,
   });
 
   final String id;
@@ -76,6 +79,10 @@ class DriverOrder extends Equatable {
 
   /// Amount to take in cash, or null when the order is already paid.
   final double? cashToCollect;
+
+  final DateTime? dropoffWaitStartedAt;
+  final int dropoffWaitMinutes;
+  final bool canDriverCancel;
 
   List<TripStop> get pickups =>
       stops.where((s) => s.isPickup).toList(growable: false);

@@ -53,6 +53,48 @@ class DriverOrdersRemoteDataSource {
     ApiResponse.requireOk(res);
   }
 
+  Future<DriverOrder> markArrived({
+    required String orderId,
+    required String detailId,
+    required String stopType,
+    required double latitude,
+    required double longitude,
+  }) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.driverOrderArrive(orderId),
+      data: {
+        'detail_id': detailId,
+        'stop_type': stopType,
+        'latitude': latitude,
+        'longitude': longitude,
+      },
+    );
+    final data = ApiResponse.requireOk(res);
+    return DriverOrderModel.fromJson(Json.asMap(data['order'] ?? data));
+  }
+
+  Future<({DriverOrder order, Map<String, dynamic>? fee})> cancelAtDropoff({
+    required String orderId,
+    required double latitude,
+    required double longitude,
+    String? reason,
+  }) async {
+    final res = await _dio.post<Map<String, dynamic>>(
+      ApiConstants.driverOrderCancel(orderId),
+      data: {
+        'latitude': latitude,
+        'longitude': longitude,
+        if (reason != null) 'reason': reason,
+      },
+    );
+    final data = ApiResponse.requireOk(res);
+    final feeRaw = data['cancellation_fee'];
+    return (
+      order: DriverOrderModel.fromJson(Json.asMap(data['order'] ?? data)),
+      fee: feeRaw is Map<String, dynamic> ? feeRaw : null,
+    );
+  }
+
   Future<DriverOrder> markPickedUp(String orderId, String detailId) async {
     final res = await _dio.post<Map<String, dynamic>>(
       '${ApiConstants.driverOrder(orderId)}/picked-up',

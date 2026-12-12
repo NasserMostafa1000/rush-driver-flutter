@@ -37,6 +37,8 @@ abstract final class ApiConstants {
   static String driverOrder(String id) => '/driver/orders/$id';
   static String driverOrderAccept(String id) => '/driver/orders/$id/accept';
   static String driverOrderReject(String id) => '/driver/orders/$id/reject';
+  static String driverOrderArrive(String id) => '/driver/orders/$id/arrive';
+  static String driverOrderCancel(String id) => '/driver/orders/$id/cancel';
   static const String driverEarnings = '/driver/earnings';
   static const String driverWallet = '/driver/wallet';
   static const String driverWalletPayouts = '/driver/wallet/payouts';

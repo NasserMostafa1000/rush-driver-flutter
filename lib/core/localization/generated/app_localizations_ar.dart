@@ -948,6 +948,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errOrderUnavailable => 'الطلب لم يعد متاحاً.';
 
   @override
+  String get errTooFarFromStop =>
+      'اقترب من المحطة (خلال 500 م) قبل تأكيد الوصول.';
+
+  @override
+  String get errNotArrived => 'سجّل الوصول إلى المحطة قبل المتابعة.';
+
+  @override
+  String get errWaitNotElapsed => 'انتظر 15 دقيقة كاملة قبل الإلغاء.';
+
+  @override
   String get gpsNotificationTitle => 'راش درايفر يعمل';
 
   @override

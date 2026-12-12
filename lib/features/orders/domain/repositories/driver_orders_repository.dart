@@ -26,6 +26,23 @@ abstract interface class DriverOrdersRepository {
   /// `POST /driver/orders/{id}/reject`
   ResultFuture<void> reject(String orderId);
 
+  /// `POST /driver/orders/{id}/arrive` geofenced arrival
+  ResultFuture<DriverOrder> markArrived({
+    required String orderId,
+    required String detailId,
+    required String stopType,
+    required double latitude,
+    required double longitude,
+  });
+
+  /// `POST /driver/orders/{id}/cancel` after dropoff wait
+  ResultFuture<({DriverOrder order, Map<String, dynamic>? fee})> cancelAtDropoff({
+    required String orderId,
+    required double latitude,
+    required double longitude,
+    String? reason,
+  });
+
   /// `POST /driver/orders/{id}/picked-up` for one stop
   ResultFuture<DriverOrder> markPickedUp(String orderId, String detailId);
 

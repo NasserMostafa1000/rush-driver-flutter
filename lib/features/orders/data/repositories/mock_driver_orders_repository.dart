@@ -147,6 +147,37 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
   ResultFuture<void> reject(String orderId) async => const Right(null);
 
   @override
+  ResultFuture<DriverOrder> markArrived({
+    required String orderId,
+    required String detailId,
+    required String stopType,
+    required double latitude,
+    required double longitude,
+  }) async =>
+      Right(stopType == 'pickup' ? _at(0) : _at(1));
+
+  @override
+  ResultFuture<({DriverOrder order, Map<String, dynamic>? fee})> cancelAtDropoff({
+    required String orderId,
+    required double latitude,
+    required double longitude,
+    String? reason,
+  }) async =>
+      Right((
+        order: DriverOrder(
+          id: orderId,
+          status: 'cancelled',
+          details: _demo.details,
+          cancellationReason: reason ?? 'Recipient unavailable',
+        ),
+        fee: const {
+          'cancellation_fee_total': 15.0,
+          'return_distance_fee': 10.0,
+          'app_commission': 5.0,
+        },
+      ));
+
+  @override
   ResultFuture<DriverOrder> markPickedUp(
     String orderId,
     String detailId,

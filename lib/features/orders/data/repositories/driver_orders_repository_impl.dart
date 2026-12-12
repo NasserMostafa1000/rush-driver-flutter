@@ -34,6 +34,40 @@ class DriverOrdersRepositoryImpl implements DriverOrdersRepository {
       ResultMapper.guard(() => _remote.reject(orderId));
 
   @override
+  ResultFuture<DriverOrder> markArrived({
+    required String orderId,
+    required String detailId,
+    required String stopType,
+    required double latitude,
+    required double longitude,
+  }) =>
+      ResultMapper.guard(
+        () => _remote.markArrived(
+          orderId: orderId,
+          detailId: detailId,
+          stopType: stopType,
+          latitude: latitude,
+          longitude: longitude,
+        ),
+      );
+
+  @override
+  ResultFuture<({DriverOrder order, Map<String, dynamic>? fee})> cancelAtDropoff({
+    required String orderId,
+    required double latitude,
+    required double longitude,
+    String? reason,
+  }) =>
+      ResultMapper.guard(
+        () => _remote.cancelAtDropoff(
+          orderId: orderId,
+          latitude: latitude,
+          longitude: longitude,
+          reason: reason,
+        ),
+      );
+
+  @override
   ResultFuture<DriverOrder> markPickedUp(String orderId, String detailId) =>
       ResultMapper.guard(() => _remote.markPickedUp(orderId, detailId));
 

@@ -70,6 +70,11 @@ abstract final class DriverOrderModel {
       cashToCollect: json['payment_method'] == 'cash'
           ? Json.toDouble(json['total'])
           : null,
+      dropoffWaitStartedAt: _parseDate(json['dropoff_wait_started_at']),
+      dropoffWaitMinutes: json['dropoff_wait_minutes'] == null
+          ? 15
+          : Json.toInt(json['dropoff_wait_minutes']),
+      canDriverCancel: json['can_driver_cancel'] == true,
     );
   }
 

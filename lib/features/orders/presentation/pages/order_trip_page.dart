@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -129,9 +130,13 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                     TripStep.toPickup => _NavStep(
                         trip: trip,
                         toPickup: true,
-                        onArrived: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .arrivedPickup(),
+                        onArrived: () async {
+                          await _snack(
+                            await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .arrivedPickup(),
+                          );
+                        },
                       ),
                     TripStep.confirmPickup => _ConfirmPickupStep(
                         trip: trip,
@@ -149,9 +154,13 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                     TripStep.toDropoff => _NavStep(
                         trip: trip,
                         toPickup: false,
-                        onArrived: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .arrivedDropoff(),
+                        onArrived: () async {
+                          await _snack(
+                            await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .arrivedDropoff(),
+                          );
+                        },
                       ),
                     TripStep.uploadProof => _ProofStep(
                         trip: trip,
@@ -167,6 +176,21 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                         onConfirm: () => ref
                             .read(orderTripProvider(_arg).notifier)
                             .goConfirmOtp(),
+                        onCancelOrder: () async {
+                          final err = await ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .cancelAfterWait();
+                          if (err != null && err.startsWith('cancelled_with_fee:')) {
+                            final fee = err.split(':').last;
+                            await _snack('Order cancelled. Return fee: AED $fee');
+                            if (context.mounted) context.go(RoutePaths.home);
+                            return;
+                          }
+                          await _snack(err);
+                          if (err == null && context.mounted) {
+                            context.go(RoutePaths.home);
+                          }
+                        },
                       ),
                     TripStep.confirmOtp => _OtpStep(
                         trip: trip,

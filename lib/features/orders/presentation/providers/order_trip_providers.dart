@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/config/env_config.dart';
@@ -140,10 +141,61 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
     return _ref.read(homeOrdersProvider.notifier).reject(s.order.id);
   }
 
-  void arrivedPickup() {
+  Future<Position?> _gps() async {
+    try {
+      final enabled = await Geolocator.isLocationServiceEnabled();
+      if (!enabled) return null;
+      var perm = await Geolocator.checkPermission();
+      if (perm == LocationPermission.denied) {
+        perm = await Geolocator.requestPermission();
+      }
+      if (perm == LocationPermission.denied ||
+          perm == LocationPermission.deniedForever) {
+        return null;
+      }
+      return Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+        ),
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<String?> arrivedPickup() async {
     final s = state;
-    if (s == null) return;
-    state = s.copyWith(step: TripStep.confirmPickup, checklist: {});
+    if (s == null) return 'Order missing';
+    state = s.copyWith(busy: true, clearError: true);
+    final pos = await _gps();
+    if (pos == null) {
+      state = state?.copyWith(busy: false, error: 'location_required');
+      return 'location_required';
+    }
+    final result = await _ref.read(driverOrdersRepositoryProvider).markArrived(
+          orderId: s.order.id,
+          detailId: s.stop.detailIds.first,
+          stopType: 'pickup',
+          latitude: pos.latitude,
+          longitude: pos.longitude,
+        );
+    if (!mounted) return null;
+    return result.fold(
+      (f) {
+        final text = apiFailureText(code: f.code, message: f.message);
+        state = state?.copyWith(busy: false, error: text);
+        return text;
+      },
+      (order) {
+        state = OrderTripState(
+          order: order,
+          step: TripStep.confirmPickup,
+          checklist: {},
+        );
+        _ref.read(homeOrdersProvider.notifier).refresh();
+        return null;
+      },
+    );
   }
 
   Future<String?> continueToDelivery() async {
@@ -170,10 +222,75 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
     );
   }
 
-  void arrivedDropoff() {
+  Future<String?> arrivedDropoff() async {
     final s = state;
-    if (s == null) return;
-    state = s.copyWith(step: TripStep.uploadProof, clearProof: true);
+    if (s == null) return 'Order missing';
+    state = s.copyWith(busy: true, clearError: true);
+    final pos = await _gps();
+    if (pos == null) {
+      state = state?.copyWith(busy: false, error: 'location_required');
+      return 'location_required';
+    }
+    final result = await _ref.read(driverOrdersRepositoryProvider).markArrived(
+          orderId: s.order.id,
+          detailId: s.stop.detailIds.first,
+          stopType: 'dropoff',
+          latitude: pos.latitude,
+          longitude: pos.longitude,
+        );
+    if (!mounted) return null;
+    return result.fold(
+      (f) {
+        final text = apiFailureText(code: f.code, message: f.message);
+        state = state?.copyWith(busy: false, error: text);
+        return text;
+      },
+      (order) {
+        state = OrderTripState(
+          order: order,
+          step: TripStep.uploadProof,
+        );
+        _ref.read(homeOrdersProvider.notifier).refresh();
+        return null;
+      },
+    );
+  }
+
+  Future<String?> cancelAfterWait({String? reason}) async {
+    final s = state;
+    if (s == null) return 'Order missing';
+    state = s.copyWith(busy: true, clearError: true);
+    final pos = await _gps();
+    if (pos == null) {
+      state = state?.copyWith(busy: false, error: 'location_required');
+      return 'location_required';
+    }
+    final result =
+        await _ref.read(driverOrdersRepositoryProvider).cancelAtDropoff(
+              orderId: s.order.id,
+              latitude: pos.latitude,
+              longitude: pos.longitude,
+              reason: reason,
+            );
+    if (!mounted) return null;
+    return result.fold(
+      (f) {
+        final text = apiFailureText(code: f.code, message: f.message);
+        state = state?.copyWith(busy: false, error: text);
+        return text;
+      },
+      (payload) {
+        final fee = payload.fee?['cancellation_fee_total'];
+        state = OrderTripState(order: payload.order, step: TripStep.complete);
+        invalidateDriverOrdersLists(_ref);
+        invalidateDriverEarnings(_ref);
+        _ref.read(homeOrdersProvider.notifier).refresh();
+        if (fee != null) {
+          return 'cancelled_with_fee:$fee';
+        }
+        return null;
+      },
+    );
   }
 
   Future<void> pickProof({required bool camera}) async {

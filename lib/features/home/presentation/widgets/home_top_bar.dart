@@ -5,7 +5,7 @@ import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../providers/home_providers.dart';
-import 'screen_header_actions.dart';
+import 'app_screen_header.dart';
 
 class HomeTopBar extends ConsumerWidget {
   const HomeTopBar({super.key});
@@ -14,9 +14,9 @@ class HomeTopBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(localeProvider).languageCode.toUpperCase();
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      child: Row(
+    return AppScreenHeader(
+      leading: Row(
+        mainAxisSize: MainAxisSize.min,
         children: [
           Image.asset(
             AssetPaths.logoWordmark,
@@ -31,7 +31,7 @@ class HomeTopBar extends ConsumerWidget {
               ),
             ),
           ),
-          const Spacer(),
+          const SizedBox(width: 8),
           _RoundChip(
             onTap: () async {
               final err =
@@ -59,8 +59,6 @@ class HomeTopBar extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          const ScreenHeaderActions(),
         ],
       ),
     );
@@ -91,4 +89,3 @@ class _RoundChip extends StatelessWidget {
     );
   }
 }
-
