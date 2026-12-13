@@ -158,4 +158,8 @@ const Map<String, String> _ar = {
   'Failed to parse response': 'تعذر قراءة رد الخادم',
   'Cache error': 'خطأ في التخزين المؤقت',
   'Missing Firebase ID token': 'تعذر التحقق من الرقم، حاول مرة أخرى',
+  'Prepaid · No cash to collect': 'مدفوع مسبقاً · لا يوجد مبلغ للتحصيل',
+  'Collect': 'حصّل',
+  'in cash': 'نقداً',
+  'To': 'إلى',
 };

@@ -1,8 +1,52 @@
 part of 'order_trip_page.dart';
 
 String _paymentLabel(DriverOrder o) => o.cashToCollect == null
-    ? 'Prepaid · No cash to collect'
-    : 'Collect ${Formatters.money(o.cashToCollect!)} in cash';
+    ? tr('Prepaid · No cash to collect')
+    : '${tr('Collect')} ${Formatters.money(o.cashToCollect!)} ${tr('in cash')}';
+
+/// Full written address of a stop, opened by tapping its map icon.
+void _showStopInfo(BuildContext context, TripStop s) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: AppColors.white,
+    builder: (_) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              s.isPickup ? tr('Pickup') : tr('Drop-off'),
+              style: const TextStyle(color: AppColors.grey500),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              s.name,
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: AppColors.black,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(s.address, style: const TextStyle(color: AppColors.black)),
+            if (s.notes?.trim().isNotEmpty ?? false) ...[
+              const SizedBox(height: 10),
+              Text(
+                s.notes!,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.primaryDeep,
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
 
 /// All stops, with the line running through the ones still to visit.
 class _TripMap extends StatelessWidget {
@@ -25,6 +69,8 @@ class _TripMap extends StatelessWidget {
                 ? Icons.storefront_rounded
                 : Icons.location_on_rounded,
             color: s == target ? AppColors.primaryDark : AppColors.primaryLight,
+            kind: s.isPickup ? MapMarkerKind.store : MapMarkerKind.person,
+            onTap: () => _showStopInfo(context, s),
           ),
     ];
     final route = <LatLng>[
@@ -37,7 +83,7 @@ class _TripMap extends StatelessWidget {
       height: 200,
       markers: markers,
       route: route.length >= 2 ? route : const [],
-      badge: 'To ${target.name}',
+      badge: '${tr('To')} ${target.name}',
     );
   }
 }

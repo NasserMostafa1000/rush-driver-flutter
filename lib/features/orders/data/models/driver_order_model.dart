@@ -16,11 +16,13 @@ abstract final class DriverOrderModel {
               m['pickup_address'],
               m['pickup_building_name'],
               m['store_name'],
+              m['pickup_apartment_number'],
             ),
             dropoffAddress: _address(
               m['dropoff_address'],
               m['dropoff_building_name'],
               null,
+              m['dropoff_apartment_number'],
             ),
             pickupLat: m['pickup_latitude'] == null
                 ? null
@@ -102,8 +104,15 @@ abstract final class DriverOrderModel {
     }).toList(growable: false);
   }
 
-  static String _address(Object? street, Object? building, Object? store) {
+  static String _address(
+    Object? street,
+    Object? building,
+    Object? store, [
+    Object? apartment,
+  ]) {
     final parts = <String>[
+      if (apartment != null && apartment.toString().trim().isNotEmpty)
+        '#${apartment.toString().trim()}',
       if (store != null && store.toString().trim().isNotEmpty) store.toString(),
       if (building != null && building.toString().trim().isNotEmpty)
         building.toString(),
