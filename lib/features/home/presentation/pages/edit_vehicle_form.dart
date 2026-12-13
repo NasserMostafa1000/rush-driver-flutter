@@ -115,10 +115,9 @@ class _VehicleForm extends StatelessWidget {
                 ),
               )
               .toList(),
-          onChanged: (v) {
-            if (v == null) return;
-            onKindChanged(v);
-          },
+          // Vehicle type is fixed after sign-up; only support can change it.
+          onChanged: null,
+          disabledHint: Text(kind.displayModel, style: AppTextStyles.input),
         ),
         const SizedBox(height: 14),
         AppTextField(

@@ -13,6 +13,7 @@ abstract final class RoutePaths {
   static const String profile = '/profile';
   static const String editProfile = '/edit-profile';
   static const String editVehicle = '/edit-vehicle';
+  static const String documents = '/documents';
   static const String notifications = '/notifications';
   static const String ratingsFeedback = '/ratings-feedback';
   static const String helpSupport = '/help-support';

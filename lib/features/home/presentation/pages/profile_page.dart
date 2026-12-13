@@ -28,7 +28,8 @@ class ProfilePage extends ConsumerWidget {
     final user = ref.watch(currentUserProvider);
     final card = ref.watch(driverProfileCardProvider);
     final detail = ref.watch(driverProfileDetailProvider);
-    final photoUrl = detail.valueOrNull?.personalPhotoUrl ?? user?.profileImageUrl;
+    final photoUrl =
+        user?.profileImageUrl ?? detail.valueOrNull?.personalPhotoUrl;
     final notifications = ref.watch(notificationsProvider);
     final fullName = (user?.name ?? 'Captain').trim();
     final first = NameHelpers.firstName(fullName);
@@ -108,7 +109,7 @@ class ProfilePage extends ConsumerWidget {
                         trailing: card.valueOrNull?.verified == true
                             ? _MiniBadge(label: l10n.profileVerified)
                             : null,
-                        onTap: () => context.push(RoutePaths.editProfile),
+                        onTap: () => context.push(RoutePaths.documents),
                       ),
                       const Divider(height: 1, color: AppColors.grey200),
                       _NavTile(

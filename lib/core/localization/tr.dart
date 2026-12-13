@@ -69,6 +69,16 @@ const Map<String, String> _ar = {
   'Save changes': 'حفظ التعديلات',
   'Edit profile': 'تعديل الملف الشخصي',
   'Change photo': 'تغيير الصورة',
+  // Documents
+  'Documents': 'المستندات',
+  'Personal photo': 'الصورة الشخصية',
+  'National ID (front)': 'الهوية (الوجه الأمامي)',
+  'National ID (back)': 'الهوية (الوجه الخلفي)',
+  'Driving license': 'رخصة القيادة',
+  'Vehicle registration': 'استمارة المركبة',
+  'Vehicle photo': 'صورة المركبة',
+  'Uploaded': 'مرفوع',
+  'Not uploaded': 'غير مرفوع',
   // Image picker
   'Gallery': 'المعرض',
   'Camera': 'الكاميرا',

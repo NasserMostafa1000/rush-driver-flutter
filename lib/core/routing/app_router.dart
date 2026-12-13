@@ -7,6 +7,7 @@ import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/authentication/presentation/pages/otp_page.dart';
 import '../../features/authentication/presentation/pages/register_page.dart';
 import '../../features/earnings/presentation/pages/earnings_page.dart';
+import '../../features/home/presentation/pages/driver_documents_page.dart';
 import '../../features/home/presentation/pages/edit_profile_page.dart';
 import '../../features/home/presentation/pages/edit_vehicle_page.dart';
 import '../../features/home/presentation/pages/help_support_page.dart';
@@ -91,6 +92,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.editVehicle,
         name: RouteNames.editVehicle,
         builder: (context, state) => const EditVehiclePage(),
+      ),
+      GoRoute(
+        path: RoutePaths.documents,
+        name: RouteNames.documents,
+        builder: (context, state) => const DriverDocumentsPage(),
       ),
       GoRoute(
         path: RoutePaths.notifications,

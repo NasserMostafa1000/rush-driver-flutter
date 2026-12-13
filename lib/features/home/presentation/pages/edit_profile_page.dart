@@ -51,6 +51,22 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     _email = TextEditingController(text: user?.email ?? '');
     _emergencyName = TextEditingController();
     _emergencyPhone = TextEditingController();
+    _refreshUser();
+  }
+
+  /// Pull the latest account (e.g. email linked from Google) from the server.
+  Future<void> _refreshUser() async {
+    final me = await ref.read(authRepositoryProvider).me();
+    if (!mounted) return;
+    me.fold((_) {}, (u) {
+      ref.read(authControllerProvider.notifier).updateCachedUser(u);
+      if (_email.text.trim().isEmpty && (u.email ?? '').isNotEmpty) {
+        _email.text = u.email!;
+      }
+      if (_name.text.trim().isEmpty && u.name.isNotEmpty) {
+        _name.text = u.name;
+      }
+    });
   }
 
   @override

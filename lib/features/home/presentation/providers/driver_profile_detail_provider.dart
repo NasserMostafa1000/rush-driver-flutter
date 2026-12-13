@@ -31,6 +31,9 @@ class DriverProfileDetail {
     required this.verified,
     required this.status,
     this.personalPhotoUrl,
+    this.nationalIdFrontUrl,
+    this.nationalIdBackUrl,
+    this.licenseFrontUrl,
     this.emergencyContactName,
     this.emergencyContactPhone,
     this.serviceArea,
@@ -40,6 +43,9 @@ class DriverProfileDetail {
   final bool verified;
   final String status;
   final String? personalPhotoUrl;
+  final String? nationalIdFrontUrl;
+  final String? nationalIdBackUrl;
+  final String? licenseFrontUrl;
   final String? emergencyContactName;
   final String? emergencyContactPhone;
   final String? serviceArea;
@@ -79,8 +85,10 @@ final driverProfileDetailProvider =
     verified: status == 'approved',
     status: status,
     personalPhotoUrl: Json.toStringOrNull(driver['personal_photo_url']),
-    emergencyContactName:
-        Json.toStringOrNull(driver['emergency_contact_name']),
+    nationalIdFrontUrl: Json.toStringOrNull(driver['national_id_front_url']),
+    nationalIdBackUrl: Json.toStringOrNull(driver['national_id_back_url']),
+    licenseFrontUrl: Json.toStringOrNull(driver['driving_license_front_url']),
+    emergencyContactName: Json.toStringOrNull(driver['emergency_contact_name']),
     emergencyContactPhone:
         Json.toStringOrNull(driver['emergency_contact_phone']),
     serviceArea: Json.toStringOrNull(driver['service_area']),
