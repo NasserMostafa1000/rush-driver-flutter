@@ -95,7 +95,7 @@ const Map<String, String> _ar = {
   'Emergency contact name (optional)': 'اسم جهة اتصال للطوارئ (اختياري)',
   'Emergency contact phone (optional)': 'رقم جهة اتصال للطوارئ (اختياري)',
   'Retry': 'إعادة المحاولة',
-  'Apple sign-in is not available yet.': 'تسجيل الدخول بآبل غير متاح حالياً.',
+  'Apple sign-in is available on iPhone only.': 'تسجيل الدخول بآبل متاح على الآيفون فقط.',
   // Trip flow
   'YOU EARNED': 'ربحت',
   'Added to your available balance': 'أضيفت إلى رصيدك المتاح',

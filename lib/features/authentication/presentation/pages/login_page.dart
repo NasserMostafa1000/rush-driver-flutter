@@ -10,6 +10,7 @@ import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
+import '../../data/apple_sign_in.dart';
 import '../../data/google_sign_in.dart';
 import '../../domain/entities/app_user.dart';
 import '../models/otp_args.dart';
@@ -81,10 +82,10 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   }
 
   Future<void> _continueWithSocial(AuthProvider provider) async {
-    if (provider != AuthProvider.google) {
+    if (provider == AuthProvider.apple && !appleSignInSupported) {
       setState(() {
         _socialLoading = null;
-        _error = tr('Apple sign-in is not available yet.');
+        _error = tr('Apple sign-in is available on iPhone only.');
       });
       return;
     }
@@ -95,7 +96,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       _error = null;
     });
     try {
-      final google = await signInWithGoogle();
+      final google = provider == AuthProvider.apple
+          ? await signInWithApple()
+          : await signInWithGoogle();
       if (!mounted) return;
       if (google == null) {
         setState(() => _socialLoading = null);
@@ -120,6 +123,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               phone: phone,
               name: google.name ?? '',
               googleToken: google.idToken,
+              socialProvider: provider,
             ),
           );
         },
