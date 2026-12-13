@@ -10,6 +10,7 @@ import '../../../../core/errors/exceptions.dart';
 import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../authentication/domain/entities/vehicle_kind.dart';
 import '../../../authentication/presentation/providers/driver_profile_providers.dart';

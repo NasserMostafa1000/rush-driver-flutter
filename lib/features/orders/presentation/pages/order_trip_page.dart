@@ -16,6 +16,7 @@ import '../../../../core/helpers/name_helpers.dart';
 import '../../../../core/localization/api_messages.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/rush_map.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';

@@ -94,6 +94,7 @@ class _VehicleForm extends StatelessWidget {
         const SizedBox(height: 8),
         DropdownButtonFormField<VehicleKind>(
           value: kind,
+          style: AppTextStyles.input,
           decoration: InputDecoration(
             filled: true,
             fillColor: AppColors.white,
@@ -110,7 +111,7 @@ class _VehicleForm extends StatelessWidget {
               .map(
                 (k) => DropdownMenuItem(
                   value: k,
-                  child: Text(k.displayModel),
+                  child: Text(k.displayModel, style: AppTextStyles.input),
                 ),
               )
               .toList(),

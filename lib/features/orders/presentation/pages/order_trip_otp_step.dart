@@ -62,6 +62,8 @@ class _OtpStep extends StatelessWidget {
                   controller: controllers[i],
                   focusNode: focusNodes[i],
                   textAlign: TextAlign.center,
+                  cursorColor: AppColors.primary,
+                  style: AppTextStyles.input,
                   keyboardType: TextInputType.number,
                   maxLength: 1,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],

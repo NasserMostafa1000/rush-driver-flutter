@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/extensions/context_extensions.dart';
 import '../../../../../core/theme/app_colors.dart';
+import '../../../../../core/theme/app_text_styles.dart';
 import '../../../../../shared/widgets/app_text_field.dart';
 import '../../../../../shared/widgets/info_banner.dart';
 import '../../../../../shared/widgets/primary_pill_button.dart';
@@ -143,11 +144,15 @@ class DriverSetupProfileStep extends StatelessWidget {
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
                 value: city,
+                style: AppTextStyles.input,
                 icon: const Icon(Icons.keyboard_arrow_down_rounded),
                 decoration: const InputDecoration(),
                 items: [
                   for (final c in cities)
-                    DropdownMenuItem(value: c, child: Text(c)),
+                    DropdownMenuItem(
+                      value: c,
+                      child: Text(c, style: AppTextStyles.input),
+                    ),
                 ],
                 onChanged: (v) {
                   if (v != null) onCity(v);

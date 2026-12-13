@@ -6,6 +6,14 @@ import 'app_colors.dart';
 abstract final class AppTextStyles {
   static const String? fontFamily = null;
 
+  /// Typed text inside every input. Dark enough to read on white fields.
+  static const TextStyle input = TextStyle(
+    color: AppColors.grey900,
+    fontSize: 16,
+    fontWeight: FontWeight.w600,
+    height: 1.3,
+  );
+
   static TextStyle displayLarge = const TextStyle(
     fontSize: 32,
     fontWeight: FontWeight.w700,
