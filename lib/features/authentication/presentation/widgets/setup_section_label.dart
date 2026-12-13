@@ -32,7 +32,7 @@ class SetupSectionLabel extends StatelessWidget {
           style: const TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 14,
-            color: Color(0xFF1A1A1A),
+            color: AppColors.black,
           ),
         ),
       ],

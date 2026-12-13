@@ -138,7 +138,7 @@ class DriverSetupProfileStep extends StatelessWidget {
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
-                  color: AppColors.grey900,
+                  color: AppColors.black,
                 ),
               ),
               const SizedBox(height: 8),

@@ -71,6 +71,16 @@ abstract final class AppTheme {
           fontSize: 15,
           fontWeight: FontWeight.w500,
         ),
+        labelStyle: const TextStyle(
+          color: AppColors.black,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
+        floatingLabelStyle: const TextStyle(
+          color: AppColors.black,
+          fontSize: 14,
+          fontWeight: FontWeight.w600,
+        ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
