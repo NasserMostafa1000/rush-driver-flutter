@@ -16,6 +16,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
   }) {
     return ResultMapper.guard(
@@ -23,6 +24,7 @@ class AuthRepositoryImpl implements AuthRepository {
         provider: provider,
         phone: phone,
         socialToken: socialToken,
+        otpToken: otpToken,
         userType: userType,
       ),
     );
@@ -44,6 +46,7 @@ class AuthRepositoryImpl implements AuthRepository {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? preferredLanguage,
   }) {
     return ResultMapper.guard(
@@ -52,6 +55,7 @@ class AuthRepositoryImpl implements AuthRepository {
         name: name,
         phone: phone,
         socialToken: socialToken,
+        otpToken: otpToken,
         preferredLanguage: preferredLanguage,
       ),
     );

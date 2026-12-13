@@ -9,6 +9,7 @@ abstract interface class AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
   });
 
@@ -24,6 +25,7 @@ abstract interface class AuthRepository {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? preferredLanguage,
   });
 

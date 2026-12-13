@@ -111,19 +111,28 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
 
       final args = widget.args;
       final repo = ref.read(authRepositoryProvider);
-      final sessionResult = args.isRegister
-          ? await repo.register(
-              provider: AuthProvider.phone,
-              name: args.name.isEmpty ? 'Rush Captain' : args.name,
+      final googleToken = args.googleToken;
+      final sessionResult = googleToken != null
+          ? await repo.login(
+              provider: AuthProvider.google,
               phone: args.phone,
-              socialToken: idToken,
-              preferredLanguage: ref.read(localeProvider).languageCode,
+              socialToken: googleToken,
+              otpToken: idToken,
+              userType: UserType.driver.name,
             )
-          : await repo.login(
-              provider: AuthProvider.phone,
-              phone: args.phone,
-              socialToken: idToken,
-            );
+          : args.isRegister
+              ? await repo.register(
+                  provider: AuthProvider.phone,
+                  name: args.name.isEmpty ? 'Rush Captain' : args.name,
+                  phone: args.phone,
+                  socialToken: idToken,
+                  preferredLanguage: ref.read(localeProvider).languageCode,
+                )
+              : await repo.login(
+                  provider: AuthProvider.phone,
+                  phone: args.phone,
+                  socialToken: idToken,
+                );
       if (!mounted) return;
 
       final session = sessionResult.fold(

@@ -28,6 +28,7 @@ class MockAuthRepository implements AuthRepository {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 500));
@@ -56,6 +57,7 @@ class MockAuthRepository implements AuthRepository {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? preferredLanguage,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 600));

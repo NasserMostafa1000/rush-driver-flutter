@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:google_sign_in/google_sign_in.dart';
 
 class GoogleSignInResult {
@@ -16,6 +18,9 @@ class GoogleSignInResult {
 Future<GoogleSignInResult?> signInWithGoogle() async {
   final account = await GoogleSignIn(
     scopes: const ['email', 'profile'],
+    clientId: Platform.isIOS
+        ? '375189815692-aj7m1ea3e5jtieeci3neon4ssqqdffsf.apps.googleusercontent.com'
+        : null,
     serverClientId:
         '375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com',
   ).signIn();

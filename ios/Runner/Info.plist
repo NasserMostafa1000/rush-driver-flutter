@@ -6,6 +6,10 @@
 	<true/>
 	<key>GMSApiKey</key>
 	<string>$(GOOGLE_MAPS_API_KEY)</string>
+	<key>GIDClientID</key>
+	<string>375189815692-aj7m1ea3e5jtieeci3neon4ssqqdffsf.apps.googleusercontent.com</string>
+	<key>GIDServerClientID</key>
+	<string>375189815692-7d43vdgu4r1d2ijhrbnahshkmaef92hk.apps.googleusercontent.com</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>

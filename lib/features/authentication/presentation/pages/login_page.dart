@@ -3,11 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/asset_paths.dart';
-import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/routing/route_paths.dart';
-import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
@@ -68,50 +66,48 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     );
   }
 
-  String get _postAuthRoute {
-    final setupDone = ref.read(sharedPreferencesProvider).getBool(
-              StorageKeys.driverSetupCompleted,
-            ) ??
-        false;
-    return setupDone ? RoutePaths.home : RoutePaths.driverSetup;
-  }
-
   Future<void> _continueWithSocial(AuthProvider provider) async {
+    if (provider != AuthProvider.google) {
+      setState(() {
+        _socialLoading = null;
+        _error = 'Apple sign-in is not available yet.';
+      });
+      return;
+    }
+    if (!_formKey.currentState!.validate()) return;
+    final phone = Formatters.uaePhone(_phone.text);
     setState(() {
       _socialLoading = provider;
       _error = null;
     });
     try {
-      if (provider != AuthProvider.google) {
-        setState(() {
-          _socialLoading = null;
-          _error = 'Apple sign-in is not available yet.';
-        });
-        return;
-      }
       final google = await signInWithGoogle();
       if (!mounted) return;
       if (google == null) {
         setState(() => _socialLoading = null);
         return;
       }
-      String? phone;
-      if (Formatters.isValidUaeMobile(_phone.text)) {
-        phone = Formatters.uaePhone(_phone.text);
-      }
-      final result = await ref.read(authRepositoryProvider).login(
-            provider: AuthProvider.google,
+      final result = await ref.read(authRepositoryProvider).phoneExists(
             phone: phone,
-            socialToken: google.idToken,
             userType: UserType.driver.name,
           );
       if (!mounted) return;
       setState(() => _socialLoading = null);
       result.fold(
         (failure) => setState(() => _error = failure.message),
-        (session) {
-          ref.read(authControllerProvider.notifier).signIn(session);
-          context.go(_postAuthRoute);
+        (exists) {
+          if (!exists) {
+            setState(() => _error = context.l10n.accountNotFound);
+            return;
+          }
+          context.push(
+            RoutePaths.otp,
+            extra: OtpArgs(
+              phone: phone,
+              name: google.name ?? '',
+              googleToken: google.idToken,
+            ),
+          );
         },
       );
     } catch (e) {

@@ -19,6 +19,7 @@ class AuthRemoteDataSource {
     required AuthProvider provider,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? userType,
   }) async {
     final res = await _dio.post<Map<String, dynamic>>(
@@ -27,6 +28,7 @@ class AuthRemoteDataSource {
         'login_provider_name': provider.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
+        if (otpToken != null) 'otp_token': otpToken,
         if (userType != null) 'user_type': userType,
       },
     );
@@ -53,6 +55,7 @@ class AuthRemoteDataSource {
     required String name,
     String? phone,
     String? socialToken,
+    String? otpToken,
     String? preferredLanguage,
   }) async {
     final res = await _dio.post<Map<String, dynamic>>(
@@ -63,6 +66,7 @@ class AuthRemoteDataSource {
         'user_type': UserType.driver.name,
         if (phone != null) 'phone': phone,
         if (socialToken != null) 'token': socialToken,
+        if (otpToken != null) 'otp_token': otpToken,
         if (preferredLanguage != null) 'preferred_language': preferredLanguage,
       },
     );
