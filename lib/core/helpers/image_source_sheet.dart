@@ -29,13 +29,25 @@ Future<File?> showImageSourceSheet(BuildContext context) async {
             ),
             const SizedBox(height: 16),
             ListTile(
-              leading: const Icon(Icons.photo_library_outlined),
-              title: const Text('Gallery'),
+              leading: const Icon(
+                Icons.photo_library_outlined,
+                color: AppColors.black,
+              ),
+              title: const Text(
+                'Gallery',
+                style: TextStyle(color: AppColors.black),
+              ),
               onTap: () => Navigator.pop(ctx, ImageSourceChoice.gallery),
             ),
             ListTile(
-              leading: const Icon(Icons.photo_camera_outlined),
-              title: const Text('Camera'),
+              leading: const Icon(
+                Icons.photo_camera_outlined,
+                color: AppColors.black,
+              ),
+              title: const Text(
+                'Camera',
+                style: TextStyle(color: AppColors.black),
+              ),
               onTap: () => Navigator.pop(ctx, ImageSourceChoice.camera),
             ),
           ],

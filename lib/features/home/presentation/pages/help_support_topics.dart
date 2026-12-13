@@ -72,7 +72,10 @@ class _HelpTopics extends StatelessWidget {
               SizedBox(height: 8),
               Text(
                 'Customer isn’t answering?',
-                style: TextStyle(fontWeight: FontWeight.w800),
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.black,
+                ),
               ),
               SizedBox(height: 4),
               Text(
@@ -182,7 +185,10 @@ class _HelpTile extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(fontWeight: FontWeight.w800),
+        style: const TextStyle(
+          fontWeight: FontWeight.w800,
+          color: AppColors.black,
+        ),
       ),
       trailing:
           const Icon(Icons.chevron_right_rounded, color: AppColors.grey400),

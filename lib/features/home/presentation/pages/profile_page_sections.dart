@@ -9,7 +9,8 @@ class _ProfilePhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final photo = (url ?? '').trim();
-    final hasPhoto = photo.startsWith('http://') || photo.startsWith('https://');
+    final hasPhoto =
+        photo.startsWith('http://') || photo.startsWith('https://');
     return Container(
       width: 72,
       height: 72,
@@ -187,7 +188,11 @@ class _NavTile extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+        style: const TextStyle(
+          fontWeight: FontWeight.w800,
+          fontSize: 15,
+          color: AppColors.black,
+        ),
       ),
       subtitle: subtitle == null
           ? null

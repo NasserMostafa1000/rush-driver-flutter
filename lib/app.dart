@@ -9,7 +9,6 @@ import 'core/localization/locale_provider.dart';
 import 'core/routing/app_router.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_provider.dart';
 import 'features/authentication/presentation/providers/auth_providers.dart';
 import 'features/orders/presentation/providers/driver_offers_realtime.dart';
 
@@ -44,7 +43,6 @@ class _RushDriverAppState extends ConsumerState<RushDriverApp> {
 
     ref.watch(driverOffersRealtimeProvider);
     final router = ref.watch(appRouterProvider);
-    final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
 
     return MaterialApp.router(
@@ -54,7 +52,9 @@ class _RushDriverAppState extends ConsumerState<RushDriverApp> {
       debugShowCheckedModeBanner: AppConfig.showDebugBanner,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: themeMode,
+      // The screens are designed white; following the phone's dark mode hid
+      // text (white on white), so the driver app always uses the light theme.
+      themeMode: ThemeMode.light,
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localeListResolutionCallback: (locales, supported) {
