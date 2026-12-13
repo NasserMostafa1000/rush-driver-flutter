@@ -159,7 +159,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     } on ServerException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
+        SnackBar(content: Text(tr(e.message))),
       );
     } catch (e) {
       if (!mounted) return;

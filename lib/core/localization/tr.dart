@@ -147,4 +147,15 @@ const Map<String, String> _ar = {
   'Enter the 6-digit delivery code.': 'أدخل كود التسليم المكون من 6 أرقام.',
   'Deliver': 'التسليم',
   'Gallery': 'المعرض',
+  // Generic errors
+  'No internet connection': 'لا يوجد اتصال بالإنترنت',
+  'Network error': 'خطأ في الشبكة',
+  'Connection timed out': 'انتهت مهلة الاتصال',
+  'Server error': 'خطأ في الخادم',
+  'Unauthorized': 'انتهت الجلسة، سجّل الدخول مرة أخرى',
+  'Authentication failed': 'فشل تسجيل الدخول',
+  'An unexpected error occurred': 'حدث خطأ غير متوقع',
+  'Failed to parse response': 'تعذر قراءة رد الخادم',
+  'Cache error': 'خطأ في التخزين المؤقت',
+  'Missing Firebase ID token': 'تعذر التحقق من الرقم، حاول مرة أخرى',
 };
