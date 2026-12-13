@@ -77,9 +77,9 @@ class _FeedbackCard extends StatelessWidget {
     final now = DateTime.now();
     final startToday = DateTime(now.year, now.month, now.day);
     final startAt = DateTime(at.year, at.month, at.day);
-    if (startAt == startToday) return 'Today';
+    if (startAt == startToday) return tr('Today');
     if (startAt == startToday.subtract(const Duration(days: 1))) {
-      return 'Yesterday';
+      return tr('Yesterday');
     }
     return DateFormat('d MMM').format(at);
   }

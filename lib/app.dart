@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/config/app_config.dart';
 import 'core/localization/generated/app_localizations.dart';
 import 'core/localization/locale_provider.dart';
+import 'core/localization/tr.dart';
 import 'core/routing/app_router.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
@@ -44,6 +45,7 @@ class _RushDriverAppState extends ConsumerState<RushDriverApp> {
     ref.watch(driverOffersRealtimeProvider);
     final router = ref.watch(appRouterProvider);
     final locale = ref.watch(localeProvider);
+    trLanguage = locale.languageCode;
 
     return MaterialApp.router(
       // Remount when language changes so shell/tabs/bottom-nav pick new l10n.

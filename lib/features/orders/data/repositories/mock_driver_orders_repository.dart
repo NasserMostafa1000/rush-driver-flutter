@@ -175,7 +175,7 @@ class MockDriverOrdersRepository implements DriverOrdersRepository {
           'return_distance_fee': 10.0,
           'app_commission': 5.0,
         },
-      ));
+      ),);
 
   @override
   ResultFuture<DriverOrder> markPickedUp(

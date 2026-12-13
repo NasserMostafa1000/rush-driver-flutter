@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/cache/smart_cache.dart';
 import '../../../../core/config/env_config.dart';
 import '../../../../core/constants/api_constants.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/utils/json_utils.dart';
@@ -38,7 +39,7 @@ class RatingFeedbackItem {
 }
 
 class DriverRatingsFeedback {
-  const DriverRatingsFeedback({
+  DriverRatingsFeedback({
     this.average,
     required this.count,
     required this.distribution,
@@ -63,17 +64,17 @@ final ratingsFeedbackProvider =
     return DriverRatingsFeedback(
       average: 4.9,
       count: 128,
-      distribution: const [
-        RatingBucket(stars: 5, count: 118),
-        RatingBucket(stars: 4, count: 7),
-        RatingBucket(stars: 3, count: 2),
-        RatingBucket(stars: 2, count: 1),
-        RatingBucket(stars: 1, count: 0),
+      distribution: [
+        const RatingBucket(stars: 5, count: 118),
+        const RatingBucket(stars: 4, count: 7),
+        const RatingBucket(stars: 3, count: 2),
+        const RatingBucket(stars: 2, count: 1),
+        const RatingBucket(stars: 1, count: 0),
       ],
-      appreciation: const [
-        AppreciationTag(label: 'Friendly', count: 94),
-        AppreciationTag(label: 'On time', count: 88),
-        AppreciationTag(label: 'Careful', count: 76),
+      appreciation: [
+        AppreciationTag(label: tr('Friendly'), count: 94),
+        AppreciationTag(label: tr('On time'), count: 88),
+        AppreciationTag(label: tr('Careful'), count: 76),
       ],
       recent: [
         RatingFeedbackItem(
@@ -123,7 +124,7 @@ final ratingsFeedbackProvider =
       final m = Json.asMap(raw);
       return RatingFeedbackItem(
         orderId: (m['order_id'] ?? '').toString(),
-        customerName: (m['customer_name'] ?? 'Customer').toString(),
+        customerName: (m['customer_name'] ?? tr('Customer')).toString(),
         rating: Json.toInt(m['rating'] ?? 0),
         comment: Json.toStringOrNull(m['comment']),
         createdAt:

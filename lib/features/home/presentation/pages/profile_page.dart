@@ -61,6 +61,7 @@ class ProfilePage extends ConsumerWidget {
                     photoUrl: photoUrl,
                     name: fullName.isEmpty ? first : fullName,
                     area: card.valueOrNull?.serviceArea ?? '—',
+                    email: user?.email,
                     verified: card.valueOrNull?.verified ?? false,
                     verifiedLabel: l10n.profileVerifiedDriver,
                     ratingLabel: l10n.profileDriverRating,

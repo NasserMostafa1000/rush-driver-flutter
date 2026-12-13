@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import '../localization/tr.dart';
 import '../theme/app_colors.dart';
 import 'image_pick_helper.dart';
 
@@ -33,9 +34,9 @@ Future<File?> showImageSourceSheet(BuildContext context) async {
                 Icons.photo_library_outlined,
                 color: AppColors.black,
               ),
-              title: const Text(
-                'Gallery',
-                style: TextStyle(color: AppColors.black),
+              title: Text(
+                tr('Gallery'),
+                style: const TextStyle(color: AppColors.black),
               ),
               onTap: () => Navigator.pop(ctx, ImageSourceChoice.gallery),
             ),
@@ -44,9 +45,9 @@ Future<File?> showImageSourceSheet(BuildContext context) async {
                 Icons.photo_camera_outlined,
                 color: AppColors.black,
               ),
-              title: const Text(
-                'Camera',
-                style: TextStyle(color: AppColors.black),
+              title: Text(
+                tr('Camera'),
+                style: const TextStyle(color: AppColors.black),
               ),
               onTap: () => Navigator.pop(ctx, ImageSourceChoice.camera),
             ),

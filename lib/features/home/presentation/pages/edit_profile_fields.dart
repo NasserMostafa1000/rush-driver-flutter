@@ -32,14 +32,14 @@ class _ProfileFields extends StatelessWidget {
       children: [
         AppTextField(
           controller: name,
-          label: 'Full name',
+          label: tr('Full name'),
           required: true,
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 14),
         AppTextField(
           controller: phone,
-          label: 'Phone number',
+          label: tr('Phone number'),
           required: true,
           readOnly: !phoneUnlocked,
           keyboardType: TextInputType.phone,
@@ -57,9 +57,9 @@ class _ProfileFields extends StatelessWidget {
           },
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Changing your number requires verification',
-          style: TextStyle(
+        Text(
+          tr('Changing your number requires verification'),
+          style: const TextStyle(
             color: AppColors.grey500,
             fontSize: 12,
             fontWeight: FontWeight.w600,
@@ -68,7 +68,7 @@ class _ProfileFields extends StatelessWidget {
         const SizedBox(height: 14),
         AppTextField(
           controller: email,
-          label: 'Email',
+          label: tr('Email'),
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
           suffix: const Icon(
@@ -103,14 +103,14 @@ class _ProfileFields extends StatelessWidget {
               color: AppColors.primarySoft,
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.check_circle_rounded, color: AppColors.primary),
-                SizedBox(width: 10),
+                const Icon(Icons.check_circle_rounded, color: AppColors.primary),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    'Your latest changes were saved successfully.',
-                    style: TextStyle(
+                    tr('Your latest changes were saved successfully.'),
+                    style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       color: AppColors.primaryDeep,
                     ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/cache/smart_cache.dart';
 import '../../../../core/config/env_config.dart';
 import '../../../../core/constants/api_constants.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
@@ -44,15 +45,15 @@ final helpActiveOrderProvider =
   final o = Json.asMap(orders.first);
   final id = (o['id'] ?? '').toString();
   final details = Json.asList(o['details']);
-  String summary = 'Active delivery';
+  String summary = tr('Active delivery');
   if (details.isNotEmpty) {
     final d = Json.asMap(details.first);
     final pickup = (d['pickup_name'] ??
             d['sender_name'] ??
             d['store_name'] ??
-            'Pickup')
+            tr('Pickup'))
         .toString();
-    final drop = (d['receiver_name'] ?? 'Customer').toString();
+    final drop = (d['receiver_name'] ?? tr('Customer')).toString();
     summary = '$pickup → $drop';
   }
   return _HelpActiveOrder(id: id, summary: summary);
@@ -113,9 +114,9 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(8, 4, 16, 0),
-              child: ProfileSubpageHeader(title: 'Help & support'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+              child: ProfileSubpageHeader(title: tr('Help & support')),
             ),
             Expanded(
               child: ListView(
@@ -130,9 +131,9 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Find an answer or reach the RUSH team.',
-                    style: TextStyle(
+                  Text(
+                    tr('Find an answer or reach the RUSH team.'),
+                    style: const TextStyle(
                       fontWeight: FontWeight.w600,
                       color: AppColors.grey600,
                     ),
@@ -173,9 +174,9 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                                     crossAxisAlignment:
                                         CrossAxisAlignment.start,
                                     children: [
-                                      const Text(
-                                        'Need help with this delivery?',
-                                        style: TextStyle(
+                                      Text(
+                                        tr('Need help with this delivery?'),
+                                        style: const TextStyle(
                                           fontWeight: FontWeight.w900,
                                           color: AppColors.primaryDeep,
                                         ),

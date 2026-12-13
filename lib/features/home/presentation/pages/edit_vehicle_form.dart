@@ -70,7 +70,7 @@ class _VehicleForm extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      approved ? 'Approved for delivery' : 'Pending review',
+                      approved ? tr('Approved for delivery') : tr('Pending review'),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: approved ? AppColors.primary : AppColors.grey600,
@@ -83,9 +83,9 @@ class _VehicleForm extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 18),
-        const Text(
-          'Vehicle type',
-          style: TextStyle(
+        Text(
+          tr('Vehicle type'),
+          style: const TextStyle(
             fontWeight: FontWeight.w800,
             fontSize: 13,
             color: AppColors.primaryDeep,
@@ -123,7 +123,7 @@ class _VehicleForm extends StatelessWidget {
         const SizedBox(height: 14),
         AppTextField(
           controller: model,
-          label: 'Make & model',
+          label: tr('Make & model'),
           required: true,
           textInputAction: TextInputAction.next,
         ),
@@ -134,7 +134,7 @@ class _VehicleForm extends StatelessWidget {
             Expanded(
               child: AppTextField(
                 controller: color,
-                label: 'Color',
+                label: tr('Color'),
                 textInputAction: TextInputAction.next,
               ),
             ),
@@ -142,7 +142,7 @@ class _VehicleForm extends StatelessWidget {
             Expanded(
               child: AppTextField(
                 controller: plate,
-                label: 'Plate',
+                label: tr('Plate'),
                 required: true,
                 readOnly: !plateUnlocked,
                 textInputAction: TextInputAction.done,
@@ -175,7 +175,7 @@ class _VehicleForm extends StatelessWidget {
           ),
           child: _DocTile(
             icon: Icons.description_outlined,
-            title: 'Registration',
+            title: tr('Registration'),
             subtitle: documentSubtitle,
             verified: documentVerified,
             onView: onViewDocument,
@@ -189,15 +189,15 @@ class _VehicleForm extends StatelessWidget {
             color: AppColors.primarySoft,
             borderRadius: BorderRadius.circular(14),
           ),
-          child: const Row(
+          child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded, color: AppColors.primary),
-              SizedBox(width: 10),
+              const Icon(Icons.info_outline_rounded, color: AppColors.primary),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Plate or document changes may need a new review before you can go online.',
-                  style: TextStyle(
+                  tr('Plate or document changes may need a new review before you can go online.'),
+                  style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
                     height: 1.35,

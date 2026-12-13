@@ -18,34 +18,34 @@ class _HelpTopics extends StatelessWidget {
           children: [
             _HelpTile(
               icon: Icons.send_outlined,
-              title: 'Delivery & pickup',
+              title: tr('Delivery & pickup'),
               onTap: () => onTicket(
                 issueType: 'delivery',
-                subject: 'Delivery & pickup help',
+                subject: tr('Delivery & pickup help'),
               ),
             ),
             const Divider(height: 1, color: AppColors.grey200),
             _HelpTile(
               icon: Icons.account_balance_wallet_outlined,
-              title: 'Earnings & withdrawals',
+              title: tr('Earnings & withdrawals'),
               onTap: () => context.push(RoutePaths.earnings),
             ),
             const Divider(height: 1, color: AppColors.grey200),
             _HelpTile(
               icon: Icons.description_outlined,
-              title: 'Account & documents',
+              title: tr('Account & documents'),
               onTap: () => context.push(RoutePaths.editProfile),
             ),
             const Divider(height: 1, color: AppColors.grey200),
             _HelpTile(
               icon: Icons.gavel_rounded,
-              title: 'Terms of Service & Disclaimer',
+              title: tr('Terms of Service & Disclaimer'),
               onTap: () => context.push(RoutePaths.terms),
             ),
             const Divider(height: 1, color: AppColors.grey200),
             _HelpTile(
               icon: Icons.shield_outlined,
-              title: 'Privacy Policy',
+              title: tr('Privacy Policy'),
               onTap: () => context.push(RoutePaths.privacy),
             ),
           ],
@@ -59,28 +59,28 @@ class _HelpTopics extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             border: Border.all(color: AppColors.grey200),
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Quick answer',
-                style: TextStyle(
+                tr('Quick answer'),
+                style: const TextStyle(
                   fontWeight: FontWeight.w900,
                   color: AppColors.primaryDeep,
                 ),
               ),
-              SizedBox(height: 8),
+              const SizedBox(height: 8),
               Text(
-                'Customer isn’t answering?',
-                style: TextStyle(
+                tr('Customer isn’t answering?'),
+                style: const TextStyle(
                   fontWeight: FontWeight.w800,
                   color: AppColors.black,
                 ),
               ),
-              SizedBox(height: 4),
+              const SizedBox(height: 4),
               Text(
-                'Call or message through the app. If you still can’t reach them, contact order support before leaving the location.',
-                style: TextStyle(
+                tr('Call or message through the app. If you still can’t reach them, contact order support before leaving the location.'),
+                style: const TextStyle(
                   color: AppColors.grey600,
                   fontWeight: FontWeight.w600,
                   height: 1.35,
@@ -98,7 +98,7 @@ class _HelpTopics extends StatelessWidget {
                     ? null
                     : () => onTicket(
                           issueType: 'support',
-                          subject: 'Contact support',
+                          subject: tr('Contact support'),
                         ),
                 icon: const Icon(Icons.headset_mic_outlined),
                 label: const Text('Contact support'),
@@ -120,7 +120,7 @@ class _HelpTopics extends StatelessWidget {
                     ? null
                     : () => onTicket(
                           issueType: 'report',
-                          subject: 'Report an issue',
+                          subject: tr('Report an issue'),
                         ),
                 icon: const Icon(Icons.flag_outlined),
                 label: const Text('Report issue'),

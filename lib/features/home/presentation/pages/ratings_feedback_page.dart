@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../providers/ratings_feedback_provider.dart';
 import '../widgets/profile_subpage_header.dart';
@@ -22,9 +23,9 @@ class RatingsFeedbackPage extends ConsumerWidget {
       body: SafeArea(
         child: Column(
           children: [
-            const Padding(
-              padding: EdgeInsets.fromLTRB(8, 4, 16, 0),
-              child: ProfileSubpageHeader(title: 'Ratings & feedback'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+              child: ProfileSubpageHeader(title: tr('Ratings & feedback')),
             ),
             Expanded(
               child: async.when(
@@ -141,9 +142,9 @@ class RatingsFeedbackPage extends ConsumerWidget {
                         ),
                         if (data.appreciation.isNotEmpty) ...[
                           const SizedBox(height: 18),
-                          const Text(
-                            'What customers appreciate',
-                            style: TextStyle(
+                          Text(
+                            tr('What customers appreciate'),
+                            style: const TextStyle(
                               fontWeight: FontWeight.w900,
                               fontSize: 16,
                               color: AppColors.primaryDeep,
@@ -177,9 +178,9 @@ class RatingsFeedbackPage extends ConsumerWidget {
                           ),
                         ],
                         const SizedBox(height: 18),
-                        const Text(
-                          'Recent feedback',
-                          style: TextStyle(
+                        Text(
+                          tr('Recent feedback'),
+                          style: const TextStyle(
                             fontWeight: FontWeight.w900,
                             fontSize: 16,
                             color: AppColors.primaryDeep,
@@ -187,9 +188,9 @@ class RatingsFeedbackPage extends ConsumerWidget {
                         ),
                         const SizedBox(height: 10),
                         if (data.recent.isEmpty)
-                          const Text(
-                            'No customer ratings yet. Completed deliveries will show here.',
-                            style: TextStyle(
+                          Text(
+                            tr('No customer ratings yet. Completed deliveries will show here.'),
+                            style: const TextStyle(
                               color: AppColors.grey500,
                               fontWeight: FontWeight.w600,
                             ),
@@ -227,10 +228,10 @@ class RatingsFeedbackPage extends ConsumerWidget {
                           ),
                         ],
                         const SizedBox(height: 14),
-                        const Text(
-                          'Ratings reflect customer feedback, not cancelled orders.',
+                        Text(
+                          tr('Ratings reflect customer feedback, not cancelled orders.'),
                           textAlign: TextAlign.center,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: AppColors.grey500,
                             fontSize: 12,
                             fontWeight: FontWeight.w600,

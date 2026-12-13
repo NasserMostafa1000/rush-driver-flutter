@@ -9,6 +9,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/helpers/name_helpers.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
@@ -169,9 +170,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
           data: (detail) {
             return Column(
               children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(8, 4, 16, 0),
-                  child: ProfileSubpageHeader(title: 'Edit profile'),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+                  child: ProfileSubpageHeader(title: tr('Edit profile')),
                 ),
                 Expanded(
                   child: Form(
@@ -213,9 +214,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                               const SizedBox(height: 10),
                               TextButton(
                                 onPressed: _pickPhoto,
-                                child: const Text(
-                                  'Change photo',
-                                  style: TextStyle(
+                                child: Text(
+                                  tr('Change photo'),
+                                  style: const TextStyle(
                                     fontWeight: FontWeight.w800,
                                     color: AppColors.primary,
                                   ),

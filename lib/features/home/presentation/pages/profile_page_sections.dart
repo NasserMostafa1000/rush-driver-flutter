@@ -53,6 +53,7 @@ class _ProfileHero extends StatelessWidget {
     required this.photoUrl,
     required this.name,
     required this.area,
+    this.email,
     required this.verified,
     required this.verifiedLabel,
     required this.ratingLabel,
@@ -64,6 +65,7 @@ class _ProfileHero extends StatelessWidget {
   final String? photoUrl;
   final String name;
   final String area;
+  final String? email;
   final bool verified;
   final String verifiedLabel;
   final String ratingLabel;
@@ -101,6 +103,15 @@ class _ProfileHero extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
+                    if (email != null && email!.isNotEmpty)
+                      Text(
+                        email!,
+                        textDirection: TextDirection.ltr,
+                        style: const TextStyle(
+                          color: AppColors.grey500,
+                          fontSize: 13,
+                        ),
+                      ),
                     if (verified) ...[
                       const SizedBox(height: 8),
                       _MiniBadge(

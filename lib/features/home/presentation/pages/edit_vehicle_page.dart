@@ -8,6 +8,7 @@ import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/errors/exceptions.dart';
 import '../../../../core/helpers/image_pick_helper.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -19,8 +20,8 @@ import '../providers/driver_profile_detail_provider.dart';
 import '../providers/home_providers.dart';
 import '../widgets/profile_subpage_header.dart';
 
-part 'edit_vehicle_form.dart';
 part 'edit_vehicle_doc_tile.dart';
+part 'edit_vehicle_form.dart';
 
 /// Figma "Your vehicle" — POST /driver/vehicle.
 class EditVehiclePage extends ConsumerStatefulWidget {
@@ -157,9 +158,9 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
           data: (_) {
             return Column(
               children: [
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(8, 4, 16, 0),
-                  child: ProfileSubpageHeader(title: 'Your vehicle'),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+                  child: ProfileSubpageHeader(title: tr('Your vehicle')),
                 ),
                 Expanded(
                   child: Form(
@@ -181,10 +182,10 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                               ? 'Showing ${_maskedPlate(_plate.text)} — tap pencil to edit'
                               : null,
                           documentSubtitle: _document != null
-                              ? 'New file ready to upload'
+                              ? tr('New file ready to upload')
                               : (_documentUrl == null
-                                  ? 'Add registration document'
-                                  : 'On file'),
+                                  ? tr('Add registration document')
+                                  : tr('On file')),
                           documentVerified: _documentUrl != null || approved,
                           onViewDocument: _documentUrl == null ? null : _viewDocument,
                           onReplaceDocument: _replaceDocument,

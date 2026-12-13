@@ -45,9 +45,9 @@ class _DocTile extends StatelessWidget {
             const Text(' · ', style: TextStyle(color: AppColors.grey400)),
             GestureDetector(
               onTap: onView,
-              child: const Text(
-                'View',
-                style: TextStyle(
+              child: Text(
+                tr('View'),
+                style: const TextStyle(
                   color: AppColors.primary,
                   fontWeight: FontWeight.w800,
                   fontSize: 12,
@@ -76,9 +76,9 @@ class _DocTile extends StatelessWidget {
                 color: AppColors.primarySoft,
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Text(
-                'Verified',
-                style: TextStyle(
+              child: Text(
+                tr('Verified'),
+                style: const TextStyle(
                   fontWeight: FontWeight.w800,
                   fontSize: 11,
                   color: AppColors.primaryDeep,
