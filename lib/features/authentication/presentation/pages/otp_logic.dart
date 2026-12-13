@@ -132,10 +132,31 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
                   provider: AuthProvider.phone,
                   phone: args.phone,
                   socialToken: idToken,
+                  userType: UserType.driver.name,
                 );
       if (!mounted) return;
 
-      final session = sessionResult.fold(
+      // Number already has an account: this is a login, not a sign-up.
+      var outcome = sessionResult;
+      var createdNow = args.isRegister && googleToken == null;
+      final alreadyExists = outcome.fold(
+        (failure) =>
+            failure.code == 'account_exists' ||
+            failure.message.toLowerCase().contains('already exists'),
+        (_) => false,
+      );
+      if (createdNow && alreadyExists) {
+        createdNow = false;
+        outcome = await repo.login(
+          provider: AuthProvider.phone,
+          phone: args.phone,
+          socialToken: idToken,
+          userType: UserType.driver.name,
+        );
+        if (!mounted) return;
+      }
+
+      final session = outcome.fold(
         (failure) {
           setState(() {
             _loading = false;
@@ -149,7 +170,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
 
       ref.read(authControllerProvider.notifier).signIn(session);
       final prefs = ref.read(sharedPreferencesProvider);
-      if (args.isRegister) {
+      if (createdNow) {
         await prefs.remove(StorageKeys.driverSetupCompleted);
         await prefs.remove(StorageKeys.driverVehicleKind);
       } else if (EnvConfig.useMock) {
@@ -163,7 +184,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
       }
       final setupDone =
           prefs.getBool(StorageKeys.driverSetupCompleted) ?? false;
-      final needsSetup = args.isRegister || !setupDone;
+      final needsSetup = createdNow || !setupDone;
       if (!mounted) return;
       context.go(needsSetup ? RoutePaths.driverSetup : RoutePaths.home);
     } on FirebaseAuthException catch (e) {

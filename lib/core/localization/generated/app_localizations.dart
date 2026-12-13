@@ -386,6 +386,12 @@ abstract class AppLocalizations {
   /// **'Enter a valid UAE mobile number'**
   String get invalidPhone;
 
+  /// No description provided for @phoneUsedByCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'This number is already registered as a customer account in the Rush app. Use a different number for the driver account.'**
+  String get phoneUsedByCustomer;
+
   /// No description provided for @accountNotFound.
   ///
   /// In en, this message translates to:

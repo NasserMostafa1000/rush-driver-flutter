@@ -55,6 +55,7 @@
   },
   "verify": "Verify",
   "invalidPhone": "Enter a valid UAE mobile number",
+  "phoneUsedByCustomer": "This number is already registered as a customer account in the Rush app. Use a different number for the driver account.",
   "accountNotFound": "No account found for this number. Create an account first.",
   "invalidOtp": "The code is incorrect",
   "emailAddress": "Email address",

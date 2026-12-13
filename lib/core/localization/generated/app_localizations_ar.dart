@@ -157,6 +157,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get invalidPhone => 'أدخل رقم جوال إماراتي صالح';
 
   @override
+  String get phoneUsedByCustomer =>
+      'هذا الرقم مسجّل بالفعل كحساب عميل في تطبيق Rush. استخدم رقماً آخر لحساب السائق.';
+
+  @override
   String get accountNotFound => 'لا يوجد حساب بهذا الرقم. أنشئ حساباً أولاً.';
 
   @override

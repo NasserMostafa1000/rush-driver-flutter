@@ -162,6 +162,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invalidPhone => 'Enter a valid UAE mobile number';
 
   @override
+  String get phoneUsedByCustomer =>
+      'This number is already registered as a customer account in the Rush app. Use a different number for the driver account.';
+
+  @override
   String get accountNotFound =>
       'No account found for this number. Create an account first.';
 
@@ -967,8 +971,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errNotArrived => 'Mark arrived at the stop before continuing.';
 
   @override
-  String get errWaitNotElapsed =>
-      'Wait the full 15 minutes before cancelling.';
+  String get errWaitNotElapsed => 'Wait the full 15 minutes before cancelling.';
 
   @override
   String get gpsNotificationTitle => 'Rush Driver is online';

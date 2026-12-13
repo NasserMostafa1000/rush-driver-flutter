@@ -36,6 +36,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     super.dispose();
   }
 
+  /// The number may belong to a customer account (one phone = one account).
+  Future<void> _explainMissing(String phone) async {
+    final any =
+        await ref.read(authRepositoryProvider).phoneExists(phone: phone);
+    if (!mounted) return;
+    final usedElsewhere = any.fold((_) => false, (e) => e);
+    setState(
+      () => _error = usedElsewhere
+          ? context.l10n.phoneUsedByCustomer
+          : context.l10n.accountNotFound,
+    );
+  }
+
   /// Login only: existing phone → OTP. Unknown numbers stay on this screen.
   Future<void> _continueWithPhone() async {
     if (_checkingPhone) return;
@@ -55,7 +68,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       (failure) => setState(() => _error = failure.message),
       (exists) {
         if (!exists) {
-          setState(() => _error = context.l10n.accountNotFound);
+          _explainMissing(phone);
           return;
         }
         context.push(
@@ -97,7 +110,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         (failure) => setState(() => _error = failure.message),
         (exists) {
           if (!exists) {
-            setState(() => _error = context.l10n.accountNotFound);
+            _explainMissing(phone);
             return;
           }
           context.push(
