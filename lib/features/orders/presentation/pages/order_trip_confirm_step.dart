@@ -19,12 +19,15 @@ class _ConfirmPickupStep extends StatelessWidget {
     final next = open.length > 1 ? open[1] : stop;
     final packages = stop.detailIds.length;
     final items = [
-      ('Order number matches', '#${o.id} on the merchant receipt'),
+      (tr('Order number matches'), '#${o.id} on the merchant receipt'),
       (
         packages > 1 ? '$packages packages collected' : '1 package collected',
         'Sealed · Items kept upright',
       ),
-      ('I have collected the package', 'Ready for the customer delivery'),
+      (
+        tr('I have collected the package'),
+        tr('Ready for the customer delivery')
+      ),
     ];
 
     return Column(
@@ -42,7 +45,7 @@ class _ConfirmPickupStep extends StatelessWidget {
         Text(
           stop.total > 1
               ? 'Pickup ${stop.index} of ${stop.total}.'
-              : 'Check your package before leaving.',
+              : tr('Check your package before leaving.'),
           style: const TextStyle(color: AppColors.grey500),
         ),
         const SizedBox(height: 14),
@@ -93,9 +96,10 @@ class _ConfirmPickupStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Pickup checklist',
-                style: TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
+              Text(
+                tr('Pickup checklist'),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
               ),
               const SizedBox(height: 10),
               for (var i = 0; i < items.length; i++)
@@ -124,9 +128,9 @@ class _ConfirmPickupStep extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Arrived at pickup',
-                style: TextStyle(fontWeight: FontWeight.w800),
+              Text(
+                tr('Arrived at pickup'),
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 8),
               Text(
@@ -142,7 +146,9 @@ class _ConfirmPickupStep extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         PrimaryButton(
-          label: next.isPickup ? 'Continue to next pickup' : 'Continue to delivery',
+          label: next.isPickup
+              ? tr('Continue to next pickup')
+              : tr('Continue to delivery'),
           onPressed: trip.busy ? null : onContinue,
           isLoading: trip.busy,
         ),

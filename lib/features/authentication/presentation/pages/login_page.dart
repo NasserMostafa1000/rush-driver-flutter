@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
@@ -83,7 +84,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     if (provider != AuthProvider.google) {
       setState(() {
         _socialLoading = null;
-        _error = 'Apple sign-in is not available yet.';
+        _error = tr('Apple sign-in is not available yet.');
       });
       return;
     }

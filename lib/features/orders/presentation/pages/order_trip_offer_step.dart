@@ -72,7 +72,7 @@ class _OfferStepState extends State<_OfferStep> {
               Text(
                 o.receiverCount > 1
                     ? 'RECEIVERS · ${o.receiverCount}'
-                    : 'DROP-OFF',
+                    : tr('DROP-OFF'),
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
@@ -122,10 +122,10 @@ class _OfferStepState extends State<_OfferStep> {
           ),
           child: Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Net driver earnings',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  tr('Net driver earnings'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
               Text(
@@ -145,21 +145,21 @@ class _OfferStepState extends State<_OfferStep> {
             color: AppColors.primary.withValues(alpha: 0.12),
             borderRadius: BorderRadius.circular(14),
           ),
-          child: const Row(
+          child: Row(
             children: [
-              Icon(
+              const Icon(
                 Icons.monetization_on_outlined,
                 color: AppColors.primaryDeep,
                 size: 18,
               ),
-              SizedBox(width: 8),
+              const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Loyalty Point',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  tr('Loyalty Point'),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
-              _PtsBadge(),
+              const _PtsBadge(),
             ],
           ),
         ),
@@ -197,19 +197,19 @@ class _OfferStepState extends State<_OfferStep> {
           contentPadding: EdgeInsets.zero,
           activeColor: AppColors.primary,
           controlAffinity: ListTileControlAffinity.leading,
-          title: const Text.rich(
+          title: Text.rich(
             TextSpan(
-              text: 'I agree to the Driver ',
-              style: TextStyle(fontSize: 12, color: AppColors.grey700),
+              text: tr('I agree to the Driver '),
+              style: const TextStyle(fontSize: 12, color: AppColors.grey700),
               children: [
                 TextSpan(
-                  text: 'Terms & Conditions',
-                  style: TextStyle(
+                  text: tr('Terms & Conditions'),
+                  style: const TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                TextSpan(text: ', Privacy Policy, and Disclaimer.'),
+                const TextSpan(text: ', Privacy Policy, and Disclaimer.'),
               ],
             ),
           ),
@@ -226,13 +226,13 @@ class _OfferStepState extends State<_OfferStep> {
                     borderRadius: BorderRadius.circular(28),
                   ),
                 ),
-                child: const Text('Decline'),
+                child: Text(tr('Decline')),
               ),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: PrimaryButton(
-                label: 'Accept delivery',
+                label: tr('Accept delivery'),
                 onPressed: (!_agreed || widget.busy) ? null : widget.onAccept,
                 isLoading: widget.busy,
               ),

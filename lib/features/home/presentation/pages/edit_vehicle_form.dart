@@ -61,7 +61,7 @@ class _VehicleForm extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      kind.displayModel,
+                      tr(kind.displayModel),
                       style: const TextStyle(
                         fontWeight: FontWeight.w900,
                         fontSize: 22,
@@ -70,7 +70,9 @@ class _VehicleForm extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      approved ? tr('Approved for delivery') : tr('Pending review'),
+                      approved
+                          ? tr('Approved for delivery')
+                          : tr('Pending review'),
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
                         color: approved ? AppColors.primary : AppColors.grey600,
@@ -111,13 +113,13 @@ class _VehicleForm extends StatelessWidget {
               .map(
                 (k) => DropdownMenuItem(
                   value: k,
-                  child: Text(k.displayModel, style: AppTextStyles.input),
+                  child: Text(tr(k.displayModel), style: AppTextStyles.input),
                 ),
               )
               .toList(),
           // Vehicle type is fixed after sign-up; only support can change it.
           onChanged: null,
-          disabledHint: Text(kind.displayModel, style: AppTextStyles.input),
+          disabledHint: Text(tr(kind.displayModel), style: AppTextStyles.input),
         ),
         const SizedBox(height: 14),
         AppTextField(

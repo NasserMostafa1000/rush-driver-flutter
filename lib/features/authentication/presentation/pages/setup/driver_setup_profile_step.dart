@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import '../../../../../core/extensions/context_extensions.dart';
+import '../../../../../core/localization/tr.dart';
 import '../../../../../core/theme/app_colors.dart';
 import '../../../../../core/theme/app_text_styles.dart';
 import '../../../../../shared/widgets/app_text_field.dart';
@@ -151,7 +152,7 @@ class DriverSetupProfileStep extends StatelessWidget {
                   for (final c in cities)
                     DropdownMenuItem(
                       value: c,
-                      child: Text(c, style: AppTextStyles.input),
+                      child: Text(tr(c), style: AppTextStyles.input),
                     ),
                 ],
                 onChanged: (v) {

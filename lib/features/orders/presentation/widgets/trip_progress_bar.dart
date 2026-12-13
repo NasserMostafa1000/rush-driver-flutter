@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/trip_stop.dart';
 import '../providers/order_trip_providers.dart';
@@ -39,7 +40,7 @@ class TripProgressBar extends StatelessWidget {
             done: _pickupDone,
             active: !_pickupDone,
             icon: _pickupDone ? Icons.check_rounded : Icons.adjust_rounded,
-            label: _label('Pickup', stop.isPickup),
+            label: _label(tr('Pickup'), stop.isPickup),
           ),
           Expanded(
             child: Container(
@@ -54,7 +55,7 @@ class TripProgressBar extends StatelessWidget {
             icon: step == TripStep.complete
                 ? Icons.check_rounded
                 : Icons.location_on_rounded,
-            label: _label('Deliver', !stop.isPickup),
+            label: _label(tr('Deliver'), !stop.isPickup),
           ),
         ],
       ),

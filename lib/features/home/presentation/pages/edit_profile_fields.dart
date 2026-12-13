@@ -82,13 +82,13 @@ class _ProfileFields extends StatelessWidget {
         const SizedBox(height: 14),
         AppTextField(
           controller: emergencyName,
-          label: 'Emergency contact name (optional)',
+          label: tr('Emergency contact name (optional)'),
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 14),
         AppTextField(
           controller: emergencyPhone,
-          label: 'Emergency contact phone (optional)',
+          label: tr('Emergency contact phone (optional)'),
           keyboardType: TextInputType.phone,
           prefixText: '+971',
           hint: '5X XXX XXXX',
@@ -114,8 +114,10 @@ class _ProfileFields extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.check_circle_rounded,
-                    color: AppColors.primary,),
+                const Icon(
+                  Icons.check_circle_rounded,
+                  color: AppColors.primary,
+                ),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -154,7 +156,7 @@ class _ProfileFields extends StatelessWidget {
                     color: AppColors.white,
                   ),
                 )
-              : const Text('Save changes'),
+              : Text(tr('Save changes')),
         ),
       ],
     );

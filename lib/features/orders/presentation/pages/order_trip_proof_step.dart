@@ -85,16 +85,16 @@ class _ProofStepState extends State<_ProofStep> {
           size: 36,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Upload Delivery Proof',
+        Text(
+          tr('Upload Delivery Proof'),
           textAlign: TextAlign.center,
-          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20),
+          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20),
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Add a photo to confirm that the order has been delivered.',
+        Text(
+          tr('Add a photo to confirm that the order has been delivered.'),
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.grey500),
+          style: const TextStyle(color: AppColors.grey500),
         ),
         if (left != null) ...[
           const SizedBox(height: 12),
@@ -127,9 +127,9 @@ class _ProofStepState extends State<_ProofStep> {
                     size: 32,
                   ),
                   const SizedBox(height: 6),
-                  const Text(
-                    'Tap to take a photo',
-                    style: TextStyle(
+                  Text(
+                    tr('Tap to take a photo'),
+                    style: const TextStyle(
                       fontWeight: FontWeight.w800,
                       color: AppColors.primary,
                     ),
@@ -177,9 +177,9 @@ class _ProofStepState extends State<_ProofStep> {
         ElevatedButton.icon(
           onPressed: hasProof ? widget.onConfirm : null,
           icon: const Icon(Icons.check_rounded, color: AppColors.white),
-          label: const Text(
-            'Confirm Delivery',
-            style: TextStyle(fontWeight: FontWeight.w800),
+          label: Text(
+            tr('Confirm Delivery'),
+            style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
@@ -195,9 +195,8 @@ class _ProofStepState extends State<_ProofStep> {
         if (widget.onCancelOrder != null) ...[
           const SizedBox(height: 10),
           OutlinedButton(
-            onPressed: _canCancel && !widget.trip.busy
-                ? widget.onCancelOrder
-                : null,
+            onPressed:
+                _canCancel && !widget.trip.busy ? widget.onCancelOrder : null,
             style: OutlinedButton.styleFrom(
               foregroundColor: Colors.red.shade700,
               minimumSize: const Size.fromHeight(48),
@@ -208,9 +207,9 @@ class _ProofStepState extends State<_ProofStep> {
                 borderRadius: BorderRadius.circular(28),
               ),
             ),
-            child: const Text(
-              'Cancel order (return package)',
-              style: TextStyle(fontWeight: FontWeight.w800),
+            child: Text(
+              tr('Cancel order (return package)'),
+              style: const TextStyle(fontWeight: FontWeight.w800),
             ),
           ),
         ],

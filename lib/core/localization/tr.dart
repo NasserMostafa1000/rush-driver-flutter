@@ -2,8 +2,7 @@
 /// The app rebuilds on language change, so reading [trLanguage] is enough.
 String trLanguage = 'en';
 
-String tr(String en) =>
-    trLanguage == 'ar' ? (_ar[en] ?? en) : en;
+String tr(String en) => trLanguage == 'ar' ? (_ar[en] ?? en) : en;
 
 const Map<String, String> _ar = {
   // Help & support
@@ -80,6 +79,72 @@ const Map<String, String> _ar = {
   'Uploaded': 'مرفوع',
   'Not uploaded': 'غير مرفوع',
   // Image picker
-  'Gallery': 'المعرض',
   'Camera': 'الكاميرا',
+  // Cities & vehicle
+  'Dubai': 'دبي',
+  'Abu Dhabi': 'أبوظبي',
+  'Sharjah': 'الشارقة',
+  'Ajman': 'عجمان',
+  'Ras Al Khaimah': 'رأس الخيمة',
+  'Fujairah': 'الفجيرة',
+  'Umm Al Quwain': 'أم القيوين',
+  'Motorcycle': 'دراجة نارية',
+  'Car': 'سيارة',
+  'Captain': 'كابتن',
+  // Profile & support extras
+  'Emergency contact name (optional)': 'اسم جهة اتصال للطوارئ (اختياري)',
+  'Emergency contact phone (optional)': 'رقم جهة اتصال للطوارئ (اختياري)',
+  'Retry': 'إعادة المحاولة',
+  'Apple sign-in is not available yet.': 'تسجيل الدخول بآبل غير متاح حالياً.',
+  // Trip flow
+  'YOU EARNED': 'ربحت',
+  'Added to your available balance': 'أضيفت إلى رصيدك المتاح',
+  'DROP-OFF': 'التسليم',
+  'No active delivery. Ready for your next opportunity.':
+      'لا يوجد توصيل نشط. جاهز للفرصة القادمة.',
+  'Return Home': 'العودة للرئيسية',
+  'Order number matches': 'رقم الطلب مطابق',
+  'I have collected the package': 'استلمت الطلب',
+  'Ready for the customer delivery': 'جاهز للتوصيل للعميل',
+  'Check your package before leaving.': 'تأكد من الطلب قبل المغادرة.',
+  'Pickup checklist': 'قائمة التحقق عند الاستلام',
+  'Arrived at pickup': 'وصلت لمكان الاستلام',
+  'Continue to next pickup': 'المتابعة للاستلام التالي',
+  'Continue to delivery': 'المتابعة للتوصيل',
+  'Pickup arrival': 'الوصول للاستلام',
+  'Delivery arrival': 'الوصول للتسليم',
+  'Order': 'الطلب',
+  'Drop-off': 'التسليم',
+  'Call store': 'اتصل بالمتجر',
+  'Contact customer': 'تواصل مع العميل',
+  'Navigate': 'الملاحة',
+  'Follow road signs and stop safely before using your phone.':
+      'التزم بإشارات الطريق وتوقف بأمان قبل استخدام هاتفك.',
+  'I’ve arrived at pickup': 'وصلت لمكان الاستلام',
+  'I’ve arrived at delivery': 'وصلت لمكان التسليم',
+  'Net driver earnings': 'صافي أرباح السائق',
+  'Loyalty Point': 'نقاط الولاء',
+  'I agree to the Driver ': 'أوافق على ',
+  'Terms & Conditions': 'الشروط والأحكام للسائق',
+  'Decline': 'رفض',
+  'Accept delivery': 'قبول التوصيل',
+  'Confirm Delivery': 'تأكيد التسليم',
+  'The code could not be sent. Tap Resend.':
+      'تعذر إرسال الكود. اضغط إعادة الإرسال.',
+  'Resend': 'إعادة الإرسال',
+  'Head to pickup': 'توجه للاستلام',
+  'Confirm pickup': 'تأكيد الاستلام',
+  'Confirm the order': 'تأكيد الطلب',
+  'Delivery complete': 'تم التوصيل',
+  'Upload Delivery Proof': 'رفع إثبات التسليم',
+  'Add a photo to confirm that the order has been delivered.':
+      'أضف صورة لتأكيد تسليم الطلب.',
+  'Tap to take a photo': 'اضغط لالتقاط صورة',
+  'Cancel order (return package)': 'إلغاء الطلب (إرجاع الطرد)',
+  'Order missing': 'الطلب غير موجود',
+  'Complete the pickup checklist first.':
+      'أكمل قائمة التحقق عند الاستلام أولاً.',
+  'Enter the 6-digit delivery code.': 'أدخل كود التسليم المكون من 6 أرقام.',
+  'Deliver': 'التسليم',
+  'Gallery': 'المعرض',
 };

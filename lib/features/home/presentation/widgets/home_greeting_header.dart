@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/name_helpers.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../authentication/domain/entities/vehicle_kind.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
@@ -24,7 +25,7 @@ class HomeGreetingHeader extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final name = NameHelpers.firstName(
-      ref.watch(currentUserProvider)?.name ?? 'Captain',
+      ref.watch(currentUserProvider)?.name ?? tr('Captain'),
     );
     final kind = ref.watch(driverVehicleKindProvider);
     final asset = kind == VehicleKind.motorcycle

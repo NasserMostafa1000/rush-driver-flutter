@@ -6,6 +6,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/name_helpers.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
@@ -31,7 +32,7 @@ class ProfilePage extends ConsumerWidget {
     final photoUrl =
         user?.profileImageUrl ?? detail.valueOrNull?.personalPhotoUrl;
     final notifications = ref.watch(notificationsProvider);
-    final fullName = (user?.name ?? 'Captain').trim();
+    final fullName = (user?.name ?? tr('Captain')).trim();
     final first = NameHelpers.firstName(fullName);
     final initials = _initials(fullName);
     final bottom = MediaQuery.paddingOf(context).bottom;
@@ -61,7 +62,7 @@ class ProfilePage extends ConsumerWidget {
                     initials: initials,
                     photoUrl: photoUrl,
                     name: fullName.isEmpty ? first : fullName,
-                    area: card.valueOrNull?.serviceArea ?? '—',
+                    area: tr(card.valueOrNull?.serviceArea ?? '—'),
                     email: user?.email,
                     verified: card.valueOrNull?.verified ?? false,
                     verifiedLabel: l10n.profileVerifiedDriver,
@@ -78,8 +79,9 @@ class ProfilePage extends ConsumerWidget {
                     children: [
                       _NavTile(
                         icon: Icons.two_wheeler_rounded,
-                        title: card.valueOrNull?.vehicleTitle ??
-                            l10n.profileVehicle,
+                        title: card.valueOrNull?.vehicleTitle != null
+                            ? tr(card.valueOrNull!.vehicleTitle!)
+                            : l10n.profileVehicle,
                         subtitle: _vehicleSubtitle(l10n, card.valueOrNull) ??
                             l10n.profileAddVehicleDetails,
                         onTap: () => context.push(RoutePaths.editVehicle),

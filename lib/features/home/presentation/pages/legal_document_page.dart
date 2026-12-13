@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/localization/locale_provider.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -26,7 +27,8 @@ class LegalDocumentPage extends ConsumerWidget {
     final query = LegalDocQuery(audience: audience, doc: doc);
     final async = ref.watch(legalDocumentProvider(query));
     final bottom = MediaQuery.paddingOf(context).bottom;
-    final chromeTitle = doc == 'privacy' ? 'Privacy Policy' : 'Help & support';
+    final chromeTitle =
+        doc == 'privacy' ? tr('Privacy Policy') : tr('Help & support');
 
     return Scaffold(
       backgroundColor: AppColors.lightBackground,
@@ -55,7 +57,7 @@ class LegalDocumentPage extends ConsumerWidget {
                         FilledButton(
                           onPressed: () =>
                               ref.invalidate(legalDocumentProvider(query)),
-                          child: const Text('Retry'),
+                          child: Text(tr('Retry')),
                         ),
                       ],
                     ),

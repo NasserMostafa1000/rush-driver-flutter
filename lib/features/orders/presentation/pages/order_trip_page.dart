@@ -14,6 +14,7 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
 import '../../../../core/helpers/name_helpers.dart';
 import '../../../../core/localization/api_messages.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_text_styles.dart';
@@ -26,14 +27,14 @@ import '../providers/driver_orders_providers.dart';
 import '../providers/order_trip_providers.dart';
 import '../widgets/trip_progress_bar.dart';
 
-part 'order_trip_header.dart';
-part 'order_trip_offer_step.dart';
-part 'order_trip_nav_step.dart';
-part 'order_trip_confirm_step.dart';
-part 'order_trip_proof_step.dart';
-part 'order_trip_otp_step.dart';
-part 'order_trip_complete_step.dart';
 part 'order_trip_chrome.dart';
+part 'order_trip_complete_step.dart';
+part 'order_trip_confirm_step.dart';
+part 'order_trip_header.dart';
+part 'order_trip_nav_step.dart';
+part 'order_trip_offer_step.dart';
+part 'order_trip_otp_step.dart';
+part 'order_trip_proof_step.dart';
 
 class OrderTripPage extends ConsumerStatefulWidget {
   const OrderTripPage({
@@ -181,9 +182,11 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                           final err = await ref
                               .read(orderTripProvider(_arg).notifier)
                               .cancelAfterWait();
-                          if (err != null && err.startsWith('cancelled_with_fee:')) {
+                          if (err != null &&
+                              err.startsWith('cancelled_with_fee:')) {
                             final fee = err.split(':').last;
-                            await _snack('Order cancelled. Return fee: AED $fee');
+                            await _snack(
+                                'Order cancelled. Return fee: AED $fee',);
                             if (context.mounted) context.go(RoutePaths.home);
                             return;
                           }
@@ -218,7 +221,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                     TripStep.complete => _CompleteStep(
                         trip: trip,
                         driverName: NameHelpers.firstName(
-                          ref.watch(currentUserProvider)?.name ?? 'Captain',
+                          ref.watch(currentUserProvider)?.name ?? tr('Captain'),
                         ),
                         onHome: () => context.go(RoutePaths.home),
                       ),
@@ -235,11 +238,11 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
   String _title(OrderTripState trip) {
     return switch (trip.step) {
       TripStep.offer => 'Order #${trip.order.id}',
-      TripStep.toPickup => 'Head to pickup',
-      TripStep.confirmPickup => 'Confirm pickup',
+      TripStep.toPickup => tr('Head to pickup'),
+      TripStep.confirmPickup => tr('Confirm pickup'),
       TripStep.toDropoff || TripStep.uploadProof => 'Deliver #${trip.order.id}',
-      TripStep.confirmOtp => 'Confirm the order',
-      TripStep.complete => 'Delivery complete',
+      TripStep.confirmOtp => tr('Confirm the order'),
+      TripStep.complete => tr('Delivery complete'),
     };
   }
 }

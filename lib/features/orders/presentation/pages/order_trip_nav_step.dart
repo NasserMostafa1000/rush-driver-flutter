@@ -14,9 +14,8 @@ class _NavStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final stop = trip.stop;
-    final eta = toPickup
-        ? trip.order.pickupMinutes
-        : trip.order.deliveryMinutes;
+    final eta =
+        toPickup ? trip.order.pickupMinutes : trip.order.deliveryMinutes;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -33,7 +32,7 @@ class _NavStep extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    toPickup ? 'Pickup arrival' : 'Delivery arrival',
+                    toPickup ? tr('Pickup arrival') : tr('Delivery arrival'),
                     style: const TextStyle(
                       color: AppColors.grey500,
                       fontWeight: FontWeight.w600,
@@ -75,7 +74,8 @@ class _NavStep extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  const Text('Order', style: TextStyle(color: AppColors.grey500)),
+                  Text(tr('Order'),
+                      style: const TextStyle(color: AppColors.grey500),),
                   const Spacer(),
                   Text(
                     '#${trip.order.id}',
@@ -86,7 +86,7 @@ class _NavStep extends StatelessWidget {
               if (stop.total > 1) ...[
                 const SizedBox(height: 8),
                 Text(
-                  '${toPickup ? 'Pickup' : 'Drop-off'} ${stop.index} of ${stop.total}',
+                  '${toPickup ? 'Pickup' : tr('Drop-off')} ${stop.index} of ${stop.total}',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
@@ -101,12 +101,14 @@ class _NavStep extends StatelessWidget {
                     child: OutlinedButton.icon(
                       onPressed: stop.phone == null
                           ? null
-                          : () => launchUrl(Uri(scheme: 'tel', path: stop.phone)),
+                          : () =>
+                              launchUrl(Uri(scheme: 'tel', path: stop.phone)),
                       icon: Icon(
                         toPickup ? Icons.call_outlined : Icons.phone_outlined,
                         size: 18,
                       ),
-                      label: Text(toPickup ? 'Call store' : 'Contact customer'),
+                      label: Text(
+                          toPickup ? tr('Call store') : tr('Contact customer'),),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.grey800,
                         side: const BorderSide(color: AppColors.grey300),
@@ -137,7 +139,7 @@ class _NavStep extends StatelessWidget {
                             borderRadius: BorderRadius.circular(22),
                           ),
                         ),
-                        child: const Text('Navigate'),
+                        child: Text(tr('Navigate')),
                       ),
                     ),
                   ],
@@ -156,7 +158,7 @@ class _NavStep extends StatelessWidget {
         ] else ...[
           const SizedBox(height: 10),
           Text(
-            'Follow road signs and stop safely before using your phone.',
+            tr('Follow road signs and stop safely before using your phone.'),
             textAlign: TextAlign.center,
             style: TextStyle(color: AppColors.grey500.withValues(alpha: 0.95)),
           ),
@@ -164,8 +166,8 @@ class _NavStep extends StatelessWidget {
         const SizedBox(height: 14),
         PrimaryButton(
           label: toPickup
-              ? 'I’ve arrived at pickup'
-              : 'I’ve arrived at delivery',
+              ? tr('I’ve arrived at pickup')
+              : tr('I’ve arrived at delivery'),
           onPressed: onArrived,
         ),
       ],

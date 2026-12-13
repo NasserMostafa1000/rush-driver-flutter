@@ -29,9 +29,9 @@ class _OtpStep extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Confirm Delivery',
-          style: TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
+        Text(
+          tr('Confirm Delivery'),
+          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
         ),
         const SizedBox(height: 6),
         Text(
@@ -39,7 +39,7 @@ class _OtpStep extends StatelessWidget {
               ? 'We sent a 6-digit code by SMS to ${trip.stop.name} (${_masked(trip.stop.phone)}). Ask them for it.'
               : (trip.busy
                   ? 'Sending the code to ${trip.stop.name}…'
-                  : 'The code could not be sent. Tap Resend.'),
+                  : tr('The code could not be sent. Tap Resend.')),
           textAlign: TextAlign.center,
           style: const TextStyle(color: AppColors.grey500),
         ),
@@ -103,9 +103,9 @@ class _OtpStep extends StatelessWidget {
             ),
             TextButton(
               onPressed: trip.busy ? null : onResend,
-              child: const Text(
-                'Resend',
-                style: TextStyle(fontWeight: FontWeight.w800),
+              child: Text(
+                tr('Resend'),
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
           ],
@@ -113,7 +113,7 @@ class _OtpStep extends StatelessWidget {
         const SizedBox(height: 20),
         PrimaryButton(
           label: trip.isLastStop
-              ? 'Confirm Delivery'
+              ? tr('Confirm Delivery')
               : 'Confirm drop-off ${trip.stop.index}',
           onPressed: trip.busy || !trip.codeSent ? null : onConfirm,
           isLoading: trip.busy,
@@ -125,5 +125,7 @@ class _OtpStep extends StatelessWidget {
 
 String _masked(String? phone) {
   final digits = (phone ?? '').replaceAll(RegExp(r'\D'), '');
-  return digits.length < 4 ? '—' : '•••• ${digits.substring(digits.length - 4)}';
+  return digits.length < 4
+      ? '—'
+      : '•••• ${digits.substring(digits.length - 4)}';
 }

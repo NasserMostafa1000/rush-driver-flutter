@@ -49,9 +49,9 @@ class _CompleteStep extends StatelessWidget {
           ),
           child: Column(
             children: [
-              const Text(
-                'YOU EARNED',
-                style: TextStyle(
+              Text(
+                tr('YOU EARNED'),
+                style: const TextStyle(
                   color: AppColors.white,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 1,
@@ -65,9 +65,9 @@ class _CompleteStep extends StatelessWidget {
                   fontSize: 32,
                 ),
               ),
-              const Text(
-                'Added to your available balance',
-                style: TextStyle(color: AppColors.white),
+              Text(
+                tr('Added to your available balance'),
+                style: const TextStyle(color: AppColors.white),
               ),
             ],
           ),
@@ -86,7 +86,7 @@ class _CompleteStep extends StatelessWidget {
               Text(
                 o.receiverCount > 1
                     ? 'RECEIVERS · ${o.receiverCount}'
-                    : 'DROP-OFF',
+                    : tr('DROP-OFF'),
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
@@ -137,13 +137,13 @@ class _CompleteStep extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        const Text(
-          'No active delivery. Ready for your next opportunity.',
+        Text(
+          tr('No active delivery. Ready for your next opportunity.'),
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.grey500),
+          style: const TextStyle(color: AppColors.grey500),
         ),
         const SizedBox(height: 16),
-        PrimaryButton(label: 'Return Home', onPressed: onHome),
+        PrimaryButton(label: tr('Return Home'), onPressed: onHome),
       ],
     );
   }

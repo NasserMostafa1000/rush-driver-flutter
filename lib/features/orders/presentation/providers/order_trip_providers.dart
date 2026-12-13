@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/config/env_config.dart';
 import '../../../../core/localization/api_messages.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../earnings/presentation/providers/driver_earnings_providers.dart';
 import '../../data/delivery_code_service.dart';
 import '../../domain/entities/driver_order.dart';
@@ -74,7 +75,8 @@ class OrderTripState {
 }
 
 final deliveryCodeServiceProvider = Provider<DeliveryCodeService>(
-  (ref) => EnvConfig.useMock ? DemoDeliveryCodeService() : DeliveryCodeService(),
+  (ref) =>
+      EnvConfig.useMock ? DemoDeliveryCodeService() : DeliveryCodeService(),
 );
 
 class OrderTripController extends StateNotifier<OrderTripState?> {
@@ -123,7 +125,7 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> accept() async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     state = s.copyWith(busy: true, clearError: true);
     final err = await _ref.read(homeOrdersProvider.notifier).accept(s.order.id);
     if (err != null) {
@@ -137,7 +139,7 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> reject() async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     return _ref.read(homeOrdersProvider.notifier).reject(s.order.id);
   }
 
@@ -165,7 +167,7 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> arrivedPickup() async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     state = s.copyWith(busy: true, clearError: true);
     final pos = await _gps();
     if (pos == null) {
@@ -200,9 +202,9 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> continueToDelivery() async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     if (s.checklist.length < 3) {
-      return 'Complete the pickup checklist first.';
+      return tr('Complete the pickup checklist first.');
     }
     state = s.copyWith(busy: true, clearError: true);
     final result = await _ref
@@ -224,7 +226,7 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> arrivedDropoff() async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     state = s.copyWith(busy: true, clearError: true);
     final pos = await _gps();
     if (pos == null) {
@@ -258,7 +260,7 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> cancelAfterWait({String? reason}) async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     state = s.copyWith(busy: true, clearError: true);
     final pos = await _gps();
     if (pos == null) {
@@ -316,7 +318,9 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
   Future<String?> sendCode() async {
     final s = state;
     final phone = s?.stop.phone;
-    if (s == null || phone == null || phone.isEmpty) return 'delivery_code_unavailable';
+    if (s == null || phone == null || phone.isEmpty) {
+      return 'delivery_code_unavailable';
+    }
     state = s.copyWith(busy: true, codeSent: false, clearError: true);
     try {
       await _ref.read(deliveryCodeServiceProvider).send(phone);
@@ -331,9 +335,9 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
 
   Future<String?> confirmDelivery(String code) async {
     final s = state;
-    if (s == null) return 'Order missing';
+    if (s == null) return tr('Order missing');
     if (code.length != 6 || int.tryParse(code) == null) {
-      return 'Enter the 6-digit delivery code.';
+      return tr('Enter the 6-digit delivery code.');
     }
 
     state = s.copyWith(busy: true, clearError: true);

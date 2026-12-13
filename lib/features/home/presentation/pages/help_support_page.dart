@@ -92,7 +92,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
       }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Support ticket sent')),
+        SnackBar(content: Text(tr('Support ticket sent'))),
       );
     } catch (e) {
       if (!mounted) return;
@@ -227,4 +227,3 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
     );
   }
 }
-
