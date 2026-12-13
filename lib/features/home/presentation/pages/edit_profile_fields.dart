@@ -43,6 +43,8 @@ class _ProfileFields extends StatelessWidget {
           required: true,
           readOnly: !phoneUnlocked,
           keyboardType: TextInputType.phone,
+          prefixText: '+971',
+          inputFormatters: const [UaeMobileInputFormatter()],
           textInputAction: TextInputAction.next,
           suffix: IconButton(
             icon: const Icon(Icons.edit_outlined, size: 20),
@@ -88,6 +90,13 @@ class _ProfileFields extends StatelessWidget {
           controller: emergencyPhone,
           label: 'Emergency contact phone (optional)',
           keyboardType: TextInputType.phone,
+          prefixText: '+971',
+          hint: '5X XXX XXXX',
+          inputFormatters: const [UaeMobileInputFormatter()],
+          validator: (v) =>
+              (v == null || v.isEmpty || Formatters.isValidUaeMobile(v))
+                  ? null
+                  : l10n.invalidPhone,
           textInputAction: TextInputAction.done,
           suffix: const Icon(
             Icons.phone_outlined,
@@ -105,7 +114,8 @@ class _ProfileFields extends StatelessWidget {
             ),
             child: Row(
               children: [
-                const Icon(Icons.check_circle_rounded, color: AppColors.primary),
+                const Icon(Icons.check_circle_rounded,
+                    color: AppColors.primary,),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(

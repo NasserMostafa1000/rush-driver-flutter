@@ -47,7 +47,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     super.initState();
     final user = ref.read(currentUserProvider);
     _name = TextEditingController(text: user?.name ?? '');
-    _phone = TextEditingController(text: user?.phone ?? '');
+    _phone = TextEditingController(
+      text: UaeMobileInputFormatter.localDigits(user?.phone ?? ''),
+    );
     _email = TextEditingController(text: user?.email ?? '');
     _emergencyName = TextEditingController();
     _emergencyPhone = TextEditingController();
@@ -83,7 +85,8 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
     if (_hydrated) return;
     _hydrated = true;
     _emergencyName.text = detail.emergencyContactName ?? '';
-    _emergencyPhone.text = detail.emergencyContactPhone ?? '';
+    _emergencyPhone.text =
+        UaeMobileInputFormatter.localDigits(detail.emergencyContactPhone ?? '');
   }
 
   Future<void> _pickPhoto() async {
@@ -126,7 +129,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
       await driverRepo.updateProfile(
         name: name.isEmpty ? null : name,
         emergencyContactName: _emergencyName.text.trim(),
-        emergencyContactPhone: _emergencyPhone.text.trim(),
+        emergencyContactPhone: _emergencyPhone.text.trim().isEmpty
+            ? ''
+            : Formatters.uaePhone(_emergencyPhone.text),
       );
 
       // Refresh me() so photo URL / phone stay in sync when multipart skipped fields.
@@ -278,7 +283,9 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
   ImageProvider? _networkImage(String? url) {
     if (url == null || url.isEmpty) return null;
     final uri = Uri.tryParse(url);
-    if (uri == null || !uri.hasScheme || (uri.scheme != 'http' && uri.scheme != 'https')) {
+    if (uri == null ||
+        !uri.hasScheme ||
+        (uri.scheme != 'http' && uri.scheme != 'https')) {
       return null;
     }
     return NetworkImage(url);
