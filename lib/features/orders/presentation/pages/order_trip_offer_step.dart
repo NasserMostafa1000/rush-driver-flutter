@@ -45,7 +45,7 @@ class _OfferStepState extends State<_OfferStep> {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              'New delivery offer  ·  Expires in $timer',
+              trf('New delivery offer  ·  Expires in {t}', {'t': timer}),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontWeight: FontWeight.w800,
@@ -100,14 +100,16 @@ class _OfferStepState extends State<_OfferStep> {
                     child: Text(
                       o.distanceKm == null
                           ? '—'
-                          : '${o.distanceKm!.toStringAsFixed(1)} km',
+                          : '${o.distanceKm!.toStringAsFixed(1)} ${tr('km')}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w900),
                     ),
                   ),
                   Expanded(
                     child: Text(
-                      o.pickupMinutes == null ? '—' : '${o.pickupMinutes} min',
+                      o.pickupMinutes == null
+                          ? '—'
+                          : '${o.pickupMinutes} ${tr('min')}',
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w900),
                     ),
@@ -185,9 +187,10 @@ class _OfferStepState extends State<_OfferStep> {
                     bagLabel,
                     style: const TextStyle(fontWeight: FontWeight.w800),
                   ),
-                  const Text(
-                    'No cash collection · Keep upright',
-                    style: TextStyle(color: AppColors.grey500, fontSize: 12),
+                  Text(
+                    tr('No cash collection · Keep upright'),
+                    style:
+                        const TextStyle(color: AppColors.grey500, fontSize: 12),
                   ),
                 ],
               ),

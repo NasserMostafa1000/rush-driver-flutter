@@ -101,7 +101,7 @@ class _HelpTopics extends StatelessWidget {
                           subject: tr('Contact support'),
                         ),
                 icon: const Icon(Icons.headset_mic_outlined),
-                label: const Text('Contact support'),
+                label: Text(tr('Contact support')),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: AppColors.white,
@@ -123,7 +123,7 @@ class _HelpTopics extends StatelessWidget {
                           subject: tr('Report an issue'),
                         ),
                 icon: const Icon(Icons.flag_outlined),
-                label: const Text('Report issue'),
+                label: Text(tr('Report issue')),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: AppColors.primaryDeep,
                   side: const BorderSide(color: AppColors.grey300),

@@ -90,7 +90,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
     await Clipboard.setData(ClipboardData(text: url));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Document link copied')),
+      SnackBar(content: Text(tr('Document link copied'))),
     );
   }
 
@@ -118,7 +118,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Vehicle changes saved')),
+        SnackBar(content: Text(tr('Vehicle changes saved'))),
       );
       setState(() {
         _document = null;
@@ -177,7 +177,8 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                           color: _color,
                           plate: _plate,
                           plateUnlocked: _plateUnlocked,
-                          onUnlockPlate: () => setState(() => _plateUnlocked = true),
+                          onUnlockPlate: () =>
+                              setState(() => _plateUnlocked = true),
                           plateHint: !_plateUnlocked && _plate.text.isNotEmpty
                               ? 'Showing ${_maskedPlate(_plate.text)} — tap pencil to edit'
                               : null,
@@ -187,7 +188,8 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                                   ? tr('Add registration document')
                                   : tr('On file')),
                           documentVerified: _documentUrl != null || approved,
-                          onViewDocument: _documentUrl == null ? null : _viewDocument,
+                          onViewDocument:
+                              _documentUrl == null ? null : _viewDocument,
                           onReplaceDocument: _replaceDocument,
                           saving: _saving,
                           onSave: _save,
@@ -204,4 +206,3 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
     );
   }
 }
-

@@ -155,7 +155,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Active order · #${order.id}',
+                              trf('Active order · #{id}', {'id': order.id}),
                               style: const TextStyle(
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.primary,
@@ -199,13 +199,15 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                                   ? null
                                   : () => _openTicket(
                                         issueType: 'order',
-                                        subject:
-                                            'Help with active order ${order.id}',
+                                        subject: trf(
+                                            'Help with active order {id}',
+                                            {'id': order.id},),
                                         orderId: order.id,
                                       ),
-                              child: const Text(
-                                'Get order help →',
-                                style: TextStyle(fontWeight: FontWeight.w900),
+                              child: Text(
+                                tr('Get order help →'),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w900,),
                               ),
                             ),
                           ],

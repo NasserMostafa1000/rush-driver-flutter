@@ -202,7 +202,9 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                               err.startsWith('cancelled_with_fee:')) {
                             final fee = err.split(':').last;
                             await _snack(
-                                'Order cancelled. Return fee: AED $fee',);
+                              trf('Order cancelled. Return fee: AED {fee}',
+                                  {'fee': fee},),
+                            );
                             if (context.mounted) context.go(RoutePaths.home);
                             return;
                           }

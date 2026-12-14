@@ -36,9 +36,14 @@ class _OtpStep extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           trip.codeSent
-              ? 'We sent a 6-digit code by SMS to ${trip.stop.name} (${_masked(trip.stop.phone)}). Ask them for it.'
+              ? trf(
+                  'We sent a 6-digit code by SMS to {name} ({phone}). Ask them for it.',
+                  {
+                      'name': trip.stop.name,
+                      'phone': _masked(trip.stop.phone),
+                    })
               : (trip.busy
-                  ? 'Sending the code to ${trip.stop.name}…'
+                  ? trf('Sending the code to {name}…', {'name': trip.stop.name})
                   : tr('The code could not be sent. Tap Resend.')),
           textAlign: TextAlign.center,
           style: const TextStyle(color: AppColors.grey500),
@@ -114,7 +119,7 @@ class _OtpStep extends StatelessWidget {
         PrimaryButton(
           label: trip.isLastStop
               ? tr('Confirm Delivery')
-              : 'Confirm drop-off ${trip.stop.index}',
+              : trf('Confirm drop-off {i}', {'i': trip.stop.index}),
           onPressed: trip.busy || !trip.codeSent ? null : onConfirm,
           isLoading: trip.busy,
         ),

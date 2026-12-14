@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/formatters.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../orders/domain/entities/driver_order.dart';
 
@@ -151,7 +152,7 @@ class HomeOfferCard extends StatelessWidget {
                   if (order.distanceKm != null) ...[
                     const SizedBox(width: 10),
                     Text(
-                      '${order.distanceKm!.toStringAsFixed(1)} km',
+                      '${order.distanceKm!.toStringAsFixed(1)} ${tr('km')}',
                       style: const TextStyle(
                         fontWeight: FontWeight.w600,
                         color: AppColors.grey500,

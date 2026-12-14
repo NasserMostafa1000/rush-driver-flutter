@@ -4,6 +4,13 @@ String trLanguage = 'en';
 
 String tr(String en) => trLanguage == 'ar' ? (_ar[en] ?? en) : en;
 
+/// [tr] with `{name}` placeholders, e.g. trf('Pickup {i} of {n}', {'i': 1, 'n': 2}).
+String trf(String en, Map<String, Object?> args) {
+  var s = tr(en);
+  args.forEach((k, v) => s = s.replaceAll('{$k}', '${v ?? ''}'));
+  return s;
+}
+
 const Map<String, String> _ar = {
   // Help & support
   'Finding your location…': 'جارٍ تحديد موقعك…',
@@ -102,7 +109,8 @@ const Map<String, String> _ar = {
   'Emergency contact name (optional)': 'اسم جهة اتصال للطوارئ (اختياري)',
   'Emergency contact phone (optional)': 'رقم جهة اتصال للطوارئ (اختياري)',
   'Retry': 'إعادة المحاولة',
-  'Apple sign-in is available on iPhone only.': 'تسجيل الدخول بآبل متاح على الآيفون فقط.',
+  'Apple sign-in is available on iPhone only.':
+      'تسجيل الدخول بآبل متاح على الآيفون فقط.',
   // Trip flow
   'YOU EARNED': 'ربحت',
   'Added to your available balance': 'أضيفت إلى رصيدك المتاح',
@@ -194,4 +202,27 @@ const Map<String, String> _ar = {
   'Shipping': 'الشحن',
   'Goods': 'البضاعة',
   'Goods value to collect': 'مبلغ البضاعة المطلوب تحصيله',
+  'Active order · #{id}': 'طلب نشط · #{id}',
+  'Help with active order {id}': 'مساعدة في الطلب النشط {id}',
+  'Get order help →': 'اطلب مساعدة في الطلب ←',
+  'Great delivery, {name}!': 'توصيلة ممتازة يا {name}!',
+  'Total journey: {km} km': 'إجمالي المشوار: {km} كم',
+  '#{id} on the merchant receipt': '#{id} على إيصال التاجر',
+  'All set at {name}?': 'كله تمام عند {name}؟',
+  'Pickup {i} of {n}.': 'استلام {i} من {n}.',
+  'Pickup {i} of {n}': 'استلام {i} من {n}',
+  'Drop-off {i} of {n}': 'تسليم {i} من {n}',
+  'Pickup complete': 'تم الاستلام',
+  'New delivery offer  ·  Expires in {t}': 'عرض توصيل جديد  ·  ينتهي خلال {t}',
+  'No cash collection · Keep upright': 'لا يوجد تحصيل نقدي · حافظ عليه واقفًا',
+  'We sent a 6-digit code by SMS to {name} ({phone}). Ask them for it.':
+      'بعتنا كود من 6 أرقام برسالة لـ {name} ({phone}). اطلبه منه.',
+  'Sending the code to {name}…': 'بنبعت الكود لـ {name}…',
+  'Confirm drop-off {i}': 'تأكيد التسليم {i}',
+  'Order cancelled. Return fee: AED {fee}':
+      'تم إلغاء الطلب. رسوم الإرجاع: {fee} درهم',
+  'Wait complete — you can cancel and return the package.':
+      'انتهى وقت الانتظار — تقدر تلغي وترجّع الطرد.',
+  'Waiting for recipient: {t}': 'في انتظار المستلم: {t}',
+  'or choose from gallery': 'أو اختار من المعرض',
 };

@@ -19,7 +19,10 @@ class _ConfirmPickupStep extends StatelessWidget {
     final next = open.length > 1 ? open[1] : stop;
     final packages = stop.detailIds.length;
     final items = [
-      (tr('Order number matches'), '#${o.id} on the merchant receipt'),
+      (
+        tr('Order number matches'),
+        trf('#{id} on the merchant receipt', {'id': o.id})
+      ),
       (
         packages > 1 ? '$packages packages collected' : '1 package collected',
         'Sealed · Items kept upright',
@@ -34,7 +37,7 @@ class _ConfirmPickupStep extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'All set at ${stop.name}?',
+          trf('All set at {name}?', {'name': stop.name}),
           style: const TextStyle(
             fontWeight: FontWeight.w900,
             fontSize: 22,
@@ -44,7 +47,7 @@ class _ConfirmPickupStep extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           stop.total > 1
-              ? 'Pickup ${stop.index} of ${stop.total}.'
+              ? trf('Pickup {i} of {n}.', {'i': stop.index, 'n': stop.total})
               : tr('Check your package before leaving.'),
           style: const TextStyle(color: AppColors.grey500),
         ),

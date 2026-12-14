@@ -232,7 +232,7 @@ class _VehicleForm extends StatelessWidget {
                     color: AppColors.white,
                   ),
                 )
-              : const Text('Save vehicle changes'),
+              : Text(tr('Save vehicle changes')),
         ),
       ],
     );

@@ -399,7 +399,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                                             ? tr('Finding your location…')
                                             : _noRoute
                                                 ? tr(
-                                                    'Route unavailable. Head to the pin.',
+                                                    tr('Route unavailable. Head to the pin.'),
                                                   )
                                                 : tr('Calculating route…')),
                                     maxLines: 2,

@@ -100,8 +100,8 @@ class _ProofStepState extends State<_ProofStep> {
           const SizedBox(height: 12),
           Text(
             _canCancel
-                ? 'Wait complete — you can cancel and return the package.'
-                : 'Waiting for recipient: ${_fmt(left)}',
+                ? tr('Wait complete — you can cancel and return the package.')
+                : trf('Waiting for recipient: {t}', {'t': _fmt(left)}),
             textAlign: TextAlign.center,
             style: TextStyle(
               color: _canCancel ? AppColors.primary : AppColors.grey500,
@@ -136,7 +136,7 @@ class _ProofStepState extends State<_ProofStep> {
                   ),
                   TextButton(
                     onPressed: widget.onGallery,
-                    child: const Text('or choose from gallery'),
+                    child: Text(tr('or choose from gallery')),
                   ),
                 ],
               ),

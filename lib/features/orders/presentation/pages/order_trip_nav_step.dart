@@ -40,7 +40,7 @@ class _NavStep extends StatelessWidget {
                   ),
                   const Spacer(),
                   Text(
-                    eta == null ? '—' : '$eta min',
+                    eta == null ? '—' : '$eta ${tr('min')}',
                     style: const TextStyle(fontWeight: FontWeight.w900),
                   ),
                 ],
@@ -90,7 +90,8 @@ class _NavStep extends StatelessWidget {
               if (stop.total > 1) ...[
                 const SizedBox(height: 8),
                 Text(
-                  '${toPickup ? 'Pickup' : tr('Drop-off')} ${stop.index} of ${stop.total}',
+                  trf(toPickup ? 'Pickup {i} of {n}' : 'Drop-off {i} of {n}',
+                      {'i': stop.index, 'n': stop.total},),
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
@@ -171,7 +172,7 @@ class _NavStep extends StatelessWidget {
         if (!toPickup) ...[
           const SizedBox(height: 8),
           Text(
-            'Pickup complete · ${_paymentLabel(trip.order)}',
+            '${tr('Pickup complete')} · ${_paymentLabel(trip.order)}',
             textAlign: TextAlign.center,
             style: const TextStyle(color: AppColors.grey500, fontSize: 12),
           ),

@@ -32,7 +32,7 @@ class _CompleteStep extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Great delivery, $driverName!',
+          trf('Great delivery, {name}!', {'name': driverName}),
           style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
         ),
         Text(
@@ -107,8 +107,8 @@ class _CompleteStep extends StatelessWidget {
               if (o.distanceKm != null || o.deliveryMinutes != null) ...[
                 const Divider(height: 20, color: AppColors.grey200),
                 Text(
-                  'Total journey: ${o.distanceKm?.toStringAsFixed(1) ?? '—'} km'
-                  '${o.deliveryMinutes != null ? ' · ${o.deliveryMinutes} min' : ''}',
+                  '${trf('Total journey: {km} km', {'km': o.distanceKm?.toStringAsFixed(1) ?? '—'})}'
+                  '${o.deliveryMinutes != null ? ' · ${o.deliveryMinutes} ${tr('min')}' : ''}',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.grey700,
