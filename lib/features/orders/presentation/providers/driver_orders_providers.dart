@@ -153,7 +153,9 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
             status.setOnline(true).then((err) {
               if (err == null) refresh();
               Future.delayed(
-                  const Duration(seconds: 30), () => _resyncing = false);
+                const Duration(seconds: 30),
+                () => _resyncing = false,
+              );
             });
           }
           state = HomeOrdersState(active: current, queued: queued);
