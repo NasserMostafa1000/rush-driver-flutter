@@ -129,14 +129,26 @@ class _NavStep extends StatelessWidget {
                       child: OutlinedButton(
                         onPressed: stop.lat == null
                             ? null
-                            : () => launchUrl(
-                                  Uri.https('www.google.com', '/maps/dir/', {
-                                    'api': '1',
-                                    'destination': '${stop.lat},${stop.lng}',
-                                    'travelmode': 'driving',
-                                  }),
-                                  mode: LaunchMode.externalApplication,
-                                ),
+                            : () async {
+                                // Turn-by-turn inside Rush; "arrived" there runs
+                                // the same GPS check as the button here.
+                                final arrived =
+                                    await Navigator.of(context).push<bool>(
+                                  MaterialPageRoute(
+                                    builder: (_) => InAppNavigationPage(
+                                      destination: LatLng(stop.lat!, stop.lng!),
+                                      title: stop.name,
+                                      subtitle: stop.address,
+                                      isPickup: toPickup,
+                                      destinationIsStore:
+                                          toPickup && trip.order.pickupIsStore,
+                                      isCar: trip.order.details.isEmpty ||
+                                          trip.order.details.first.isCar,
+                                    ),
+                                  ),
+                                );
+                                if (arrived ?? false) onArrived();
+                              },
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.grey800,
                           side: const BorderSide(color: AppColors.grey300),

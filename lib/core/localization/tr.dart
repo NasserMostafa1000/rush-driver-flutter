@@ -6,6 +6,13 @@ String tr(String en) => trLanguage == 'ar' ? (_ar[en] ?? en) : en;
 
 const Map<String, String> _ar = {
   // Help & support
+  'Finding your location…': 'جارٍ تحديد موقعك…',
+  'Route unavailable. Head to the pin.': 'تعذّر حساب الطريق. اتجه إلى الدبوس.',
+  'Calculating route…': 'جارٍ حساب الطريق…',
+  'km': 'كم',
+  'm': 'م',
+  'min': 'د',
+  'Arrived at drop-off': 'وصلت لمكان التسليم',
   'Delivery & pickup': 'التوصيل والاستلام',
   'Delivery & pickup help': 'مساعدة في التوصيل والاستلام',
   'Earnings & withdrawals': 'الأرباح والسحب',
