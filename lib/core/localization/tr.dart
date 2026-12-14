@@ -191,4 +191,7 @@ const Map<String, String> _ar = {
   'Take': 'خد',
   'in cash from': 'كاش من',
   'Got it': 'تمام',
+  'Shipping': 'الشحن',
+  'Goods': 'البضاعة',
+  'Goods value to collect': 'مبلغ البضاعة المطلوب تحصيله',
 };

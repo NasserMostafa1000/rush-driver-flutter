@@ -19,6 +19,7 @@ class TripStop extends Equatable {
     this.apartmentNumber,
     this.deliveryPreference,
     this.collectPayment = false,
+    this.collectAmount = 0,
   });
 
   final bool isPickup;
@@ -43,6 +44,9 @@ class TripStop extends Equatable {
 
   /// Drop-off only: this receiver pays the driver (payer = receiver).
   final bool collectPayment;
+
+  /// Drop-off only: goods value to collect here for the sender.
+  final double collectAmount;
 
   @override
   List<Object?> get props => [isPickup, index, total, detailIds, name, done];

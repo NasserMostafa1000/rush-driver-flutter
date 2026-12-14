@@ -46,6 +46,10 @@ class _OrderInfoCard extends StatelessWidget {
             orElse: () => order.pickupStop ?? order.details.first,
           );
     final payerName = _cashPayerName(order);
+    // Goods value: this drop-off's, or the whole order's before pickup.
+    final goods = s != null && !s.isPickup
+        ? s.collectAmount
+        : order.dropoffs.fold<double>(0, (sum, d) => sum + d.collectAmount);
     final amount = order.cashToCollect ?? order.total;
     final notes = <String>{
       if (s?.notes?.trim().isNotEmpty ?? false) s!.notes!.trim(),
@@ -118,6 +122,13 @@ class _OrderInfoCard extends StatelessWidget {
                 : '${tr('Cash')} · ${amount == null ? '' : Formatters.money(amount)}',
             color: order.paidOnline ? AppColors.primaryDeep : AppColors.warning,
           ),
+          if (goods > 0)
+            row(
+              Icons.shopping_bag_rounded,
+              tr('Goods value to collect'),
+              Formatters.money(goods),
+              color: AppColors.warning,
+            ),
           if (payerName != null)
             row(
               Icons.person_rounded,
@@ -157,12 +168,14 @@ Future<void> _showCollectCashAlert(
   DriverOrder order,
   TripStop stop,
 ) async {
-  if (order.paidOnline) return;
-  final collectHere = stop.isPickup
-      ? !order.receiverPays && stop.index == 1
-      : order.receiverPays && stop.collectPayment;
-  if (!collectHere) return;
-  final amount = order.cashToCollect ?? order.total;
+  final shippingHere = !order.paidOnline &&
+      (stop.isPickup
+          ? !order.receiverPays && stop.index == 1
+          : order.receiverPays && stop.collectPayment);
+  final shipping = shippingHere ? (order.cashToCollect ?? order.total ?? 0) : 0;
+  final goods = stop.isPickup ? 0 : stop.collectAmount;
+  final amount = shipping + goods;
+  if (amount <= 0) return;
   await showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -173,8 +186,9 @@ Future<void> _showCollectCashAlert(
       ),
       title: Text(tr('Collect the payment')),
       content: Text(
-        '${tr('Take')} ${amount == null ? '' : Formatters.money(amount)} '
-        '${tr('in cash from')} ${stop.name}.',
+        '${tr('Take')} ${Formatters.money(amount)} '
+        '${tr('in cash from')} ${stop.name}.'
+        '${goods > 0 && shipping > 0 ? '\n${tr('Shipping')}: ${Formatters.money(shipping)} · ${tr('Goods')}: ${Formatters.money(goods)}' : ''}',
         textAlign: TextAlign.center,
         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
       ),

@@ -113,6 +113,9 @@ abstract final class DriverOrderModel {
         apartmentNumber: Json.toStringOrNull(m['apartment_number']),
         deliveryPreference: Json.toStringOrNull(m['delivery_preference']),
         collectPayment: m['collect_payment'] == true,
+        collectAmount: m['collect_amount'] == null
+            ? 0
+            : Json.toDouble(m['collect_amount']),
       );
     }).toList(growable: false);
   }
