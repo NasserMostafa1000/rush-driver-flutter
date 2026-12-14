@@ -78,12 +78,81 @@ class RoutesService {
     bool twoWheeler = false,
     String languageCode = 'en',
   }) async {
-    if (!await _ensureConfig()) return null;
-    if (twoWheeler) {
-      final r = await _request(from, to, 'TWO_WHEELER', languageCode);
+    if (await _ensureConfig()) {
+      if (twoWheeler) {
+        final r = await _request(from, to, 'TWO_WHEELER', languageCode);
+        if (r != null) return r;
+      }
+      final r = await _request(from, to, 'DRIVE', languageCode);
       if (r != null) return r;
     }
-    return _request(from, to, 'DRIVE', languageCode);
+    // Google unavailable (key restricted / API off): free OSRM road routing.
+    return _osrm(from, to);
+  }
+
+  Future<DrivingRoute?> _osrm(LatLng from, LatLng to) async {
+    try {
+      final res = await _dio.get<Map<String, dynamic>>(
+        'https://router.project-osrm.org/route/v1/driving/'
+        '${from.longitude},${from.latitude};${to.longitude},${to.latitude}',
+        queryParameters: {
+          'overview': 'full',
+          'geometries': 'polyline',
+          'steps': 'true',
+        },
+      );
+      final routes = (res.data?['routes'] as List?) ?? const [];
+      if (routes.isEmpty) return null;
+      final r = routes.first as Map;
+      final steps = <RouteStep>[];
+      for (final leg in (r['legs'] as List?) ?? const []) {
+        for (final s in ((leg as Map)['steps'] as List?) ?? const []) {
+          final step = s as Map;
+          final m = (step['maneuver'] as Map?) ?? const {};
+          final loc = (m['location'] as List?) ?? const [];
+          if (loc.length < 2) continue;
+          final type = (m['type'] as String?) ?? '';
+          final mod = (m['modifier'] as String?) ?? '';
+          final name = (step['name'] as String?) ?? '';
+          steps.add(
+            RouteStep(
+              instruction: name,
+              maneuver: _osrmManeuver(type, mod),
+              distanceMeters: ((step['distance'] as num?) ?? 0).toDouble(),
+              start: LatLng(
+                (loc[1] as num).toDouble(),
+                (loc[0] as num).toDouble(),
+              ),
+            ),
+          );
+        }
+      }
+      return DrivingRoute(
+        points: decodePolyline((r['geometry'] as String?) ?? ''),
+        steps: steps,
+        distanceMeters: ((r['distance'] as num?) ?? 0).toDouble(),
+        durationSeconds: ((r['duration'] as num?) ?? 0).round(),
+      );
+    } on DioException catch (e) {
+      debugPrint('OSRM route failed: ${e.message}');
+      return null;
+    }
+  }
+
+  static String _osrmManeuver(String type, String mod) {
+    if (type == 'roundabout' || type == 'rotary') {
+      return mod.contains('left') ? 'ROUNDABOUT_LEFT' : 'ROUNDABOUT_RIGHT';
+    }
+    if (mod == 'uturn') return 'UTURN_LEFT';
+    const map = {
+      'right': 'TURN_RIGHT',
+      'left': 'TURN_LEFT',
+      'slight right': 'TURN_SLIGHT_RIGHT',
+      'slight left': 'TURN_SLIGHT_LEFT',
+      'sharp right': 'TURN_SHARP_RIGHT',
+      'sharp left': 'TURN_SHARP_LEFT',
+    };
+    return map[mod] ?? 'STRAIGHT';
   }
 
   Future<DrivingRoute?> _request(
