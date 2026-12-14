@@ -27,9 +27,18 @@ class OrdersActiveCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final drop = order.details.isEmpty ? null : order.details.first;
     final l10n = context.l10n;
-    final statusLabel = order.status == 'picked_up'
-        ? l10n.ordersToCustomer
-        : l10n.ordersToPickup;
+    // Where the driver is heading now: pickup N of M (many pickups) or the
+    // single drop-off.
+    final next = order.nextStop;
+    final statusLabel = next == null
+        ? (order.status == 'picked_up'
+            ? l10n.ordersToCustomer
+            : l10n.ordersToPickup)
+        : next.isPickup
+            ? (next.total > 1
+                ? '${l10n.ordersToPickup} ${next.index}/${next.total}'
+                : l10n.ordersToPickup)
+            : l10n.ordersToCustomer;
 
     return Container(
       margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -84,9 +93,11 @@ class OrdersActiveCard extends StatelessWidget {
           _TimelineRow(
             done: false,
             current: true,
-            title: drop?.receiverName == null
-                ? l10n.ordersOnTheWay
-                : l10n.ordersOnTheWayTo(drop!.receiverName!),
+            title: next != null
+                ? '$statusLabel · ${next.name}'
+                : drop?.receiverName == null
+                    ? l10n.ordersOnTheWay
+                    : l10n.ordersOnTheWayTo(drop!.receiverName!),
             subtitle: order.deliveryMinutes == null
                 ? l10n.ordersLiveTracking
                 : l10n.ordersEtaMin('${order.deliveryMinutes}'),
