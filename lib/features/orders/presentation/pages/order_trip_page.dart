@@ -34,6 +34,7 @@ part 'order_trip_chrome.dart';
 part 'order_trip_complete_step.dart';
 part 'order_trip_confirm_step.dart';
 part 'order_trip_header.dart';
+part 'order_trip_info_card.dart';
 part 'order_trip_nav_step.dart';
 part 'order_trip_offer_step.dart';
 part 'order_trip_otp_step.dart';
@@ -136,11 +137,17 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                         trip: trip,
                         toPickup: true,
                         onArrived: () async {
-                          await _snack(
-                            await ref
-                                .read(orderTripProvider(_arg).notifier)
-                                .arrivedPickup(),
-                          );
+                          final err = await ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .arrivedPickup();
+                          await _snack(err);
+                          if (err == null && context.mounted) {
+                            await _showCollectCashAlert(
+                              context,
+                              trip.order,
+                              trip.stop,
+                            );
+                          }
                         },
                       ),
                     TripStep.confirmPickup => _ConfirmPickupStep(
@@ -160,11 +167,17 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                         trip: trip,
                         toPickup: false,
                         onArrived: () async {
-                          await _snack(
-                            await ref
-                                .read(orderTripProvider(_arg).notifier)
-                                .arrivedDropoff(),
-                          );
+                          final err = await ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .arrivedDropoff();
+                          await _snack(err);
+                          if (err == null && context.mounted) {
+                            await _showCollectCashAlert(
+                              context,
+                              trip.order,
+                              trip.stop,
+                            );
+                          }
                         },
                       ),
                     TripStep.uploadProof => _ProofStep(

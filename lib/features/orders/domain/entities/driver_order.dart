@@ -19,6 +19,11 @@ class DriverOrderStop extends Equatable {
     this.storeName,
     this.transportation,
     this.dropoffNotes,
+    this.pickupNotes,
+    this.deliveryPreference,
+    this.insideThePackage,
+    this.packageSize,
+    this.collectPayment = false,
   });
 
   final String id;
@@ -35,6 +40,11 @@ class DriverOrderStop extends Equatable {
   final String? storeName;
   final String? transportation;
   final String? dropoffNotes;
+  final String? pickupNotes;
+  final String? deliveryPreference;
+  final String? insideThePackage;
+  final String? packageSize;
+  final bool collectPayment;
 
   bool get isCar => transportation == 'car';
 
@@ -61,6 +71,9 @@ class DriverOrder extends Equatable {
     this.dropoffWaitStartedAt,
     this.dropoffWaitMinutes = 15,
     this.canDriverCancel = false,
+    this.paymentMethod,
+    this.payer,
+    this.total,
   });
 
   final String id;
@@ -90,6 +103,16 @@ class DriverOrder extends Equatable {
   final DateTime? dropoffWaitStartedAt;
   final int dropoffWaitMinutes;
   final bool canDriverCancel;
+
+  /// cash | card. Card orders reach drivers only after they are paid.
+  final String? paymentMethod;
+
+  /// sender | receiver.
+  final String? payer;
+  final double? total;
+
+  bool get paidOnline => paymentMethod == 'card';
+  bool get receiverPays => payer == 'receiver';
 
   List<TripStop> get pickups =>
       stops.where((s) => s.isPickup).toList(growable: false);

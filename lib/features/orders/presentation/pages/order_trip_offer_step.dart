@@ -55,6 +55,8 @@ class _OfferStepState extends State<_OfferStep> {
           ),
         _TripMap(order: o, target: widget.trip.stop),
         const SizedBox(height: 14),
+        _OrderInfoCard(order: o),
+        const SizedBox(height: 14),
         _Card(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

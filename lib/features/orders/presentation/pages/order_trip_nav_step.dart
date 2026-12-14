@@ -166,6 +166,8 @@ class _NavStep extends StatelessWidget {
             ],
           ),
         ),
+        const SizedBox(height: 12),
+        _OrderInfoCard(order: trip.order, stop: stop),
         if (!toPickup) ...[
           const SizedBox(height: 8),
           Text(

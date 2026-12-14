@@ -43,6 +43,11 @@ abstract final class DriverOrderModel {
             storeName: Json.toStringOrNull(m['store_name']),
             transportation: Json.toStringOrNull(m['transportation']),
             dropoffNotes: Json.toStringOrNull(m['dropoff_notes']),
+            pickupNotes: Json.toStringOrNull(m['pickup_notes']),
+            deliveryPreference: Json.toStringOrNull(m['delivery_preference']),
+            insideThePackage: Json.toStringOrNull(m['inside_the_package']),
+            packageSize: Json.toStringOrNull(m['package_size']),
+            collectPayment: m['collect_payment'] == true,
           ),
         );
       }
@@ -78,6 +83,9 @@ abstract final class DriverOrderModel {
           ? 15
           : Json.toInt(json['dropoff_wait_minutes']),
       canDriverCancel: json['can_driver_cancel'] == true,
+      paymentMethod: Json.toStringOrNull(json['payment_method']),
+      payer: Json.toStringOrNull(json['payer']),
+      total: json['total'] == null ? null : Json.toDouble(json['total']),
     );
   }
 
@@ -101,6 +109,10 @@ abstract final class DriverOrderModel {
         lat: m['latitude'] == null ? null : Json.toDouble(m['latitude']),
         lng: m['longitude'] == null ? null : Json.toDouble(m['longitude']),
         done: m['done'] == true,
+        buildingName: Json.toStringOrNull(m['building_name']),
+        apartmentNumber: Json.toStringOrNull(m['apartment_number']),
+        deliveryPreference: Json.toStringOrNull(m['delivery_preference']),
+        collectPayment: m['collect_payment'] == true,
       );
     }).toList(growable: false);
   }
