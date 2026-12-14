@@ -132,7 +132,17 @@ class OrderTripController extends StateNotifier<OrderTripState?> {
       state = state?.copyWith(busy: false, error: err);
       return err;
     }
-    final active = _ref.read(homeOrdersProvider).active ?? s.order;
+    // Joined the queue: show this order, not the driver's current trip.
+    final home = _ref.read(homeOrdersProvider).active;
+    final DriverOrder active;
+    if (home != null && home.id == s.order.id) {
+      active = home;
+    } else {
+      final res =
+          await _ref.read(driverOrdersRepositoryProvider).get(s.order.id);
+      active = res.fold((_) => s.order, (o) => o);
+    }
+    if (!mounted) return null;
     state = OrderTripState(order: active, step: _stepFor(active));
     return null;
   }

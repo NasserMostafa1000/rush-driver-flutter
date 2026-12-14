@@ -22,6 +22,8 @@ class HomeOrdersState {
   const HomeOrdersState({
     this.offer,
     this.active,
+    this.queued = const [],
+    this.acceptsOffers = true,
     this.offerCount = 0,
     this.loading = false,
     this.acting = false,
@@ -30,6 +32,13 @@ class HomeOrdersState {
 
   final DriverOrder? offer;
   final DriverOrder? active;
+
+  /// Accepted Standard orders waiting behind [active], in work order.
+  final List<DriverOrder> queued;
+
+  /// False on a Rush order or with a full queue: no new offers.
+  final bool acceptsOffers;
+
   /// Total nearby available offers (badge / counter).
   final int offerCount;
   final bool loading;
@@ -39,6 +48,8 @@ class HomeOrdersState {
   HomeOrdersState copyWith({
     DriverOrder? offer,
     DriverOrder? active,
+    List<DriverOrder>? queued,
+    bool? acceptsOffers,
     int? offerCount,
     bool? loading,
     bool? acting,
@@ -50,6 +61,8 @@ class HomeOrdersState {
     return HomeOrdersState(
       offer: clearOffer ? null : (offer ?? this.offer),
       active: clearActive ? null : (active ?? this.active),
+      queued: queued ?? this.queued,
+      acceptsOffers: acceptsOffers ?? this.acceptsOffers,
       offerCount: offerCount ?? this.offerCount,
       loading: loading ?? this.loading,
       acting: acting ?? this.acting,
@@ -61,6 +74,9 @@ class HomeOrdersState {
 /// Last offer that ended while a driver may be looking at it (taken by another
 /// driver, cancelled or expired). The offer page closes itself on it.
 /// A fresh list each time, so the same order can be reported twice.
+/// Most Standard orders a driver may hold at once (server: order.max_standard_queue).
+const maxQueuedOrders = 5;
+
 final endedOfferProvider = StateProvider<List<String>>((ref) => const []);
 
 class HomeOrdersController extends Notifier<HomeOrdersState> {
@@ -98,14 +114,25 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
         .getOrElse(() => const [])
         .where((o) => o.isActive)
         .toList(growable: false);
-    if (active.isNotEmpty) {
-      state = HomeOrdersState(active: active.first);
+    // Current trip first, then the Standard orders waiting in the queue.
+    final current = active.isEmpty ? null : active.first;
+    final queued = active.skip(1).toList(growable: false);
+    final takesMore = active.isEmpty ||
+        (!active.any((o) => o.isRush) && active.length < maxQueuedOrders);
+    if (current != null) {
       // Keeps the GPS updates of this trip running for the customer.
       status.sync(true);
+    }
+    if (current != null && !takesMore) {
+      state = HomeOrdersState(
+        active: current,
+        queued: queued,
+        acceptsOffers: false,
+      );
       return;
     }
     if (!online) {
-      state = const HomeOrdersState();
+      state = HomeOrdersState(active: current, queued: queued);
       return;
     }
 
@@ -114,10 +141,16 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
     availableRes.fold(
       (f) {
         if (f.code == 'driver_offline') {
-          status.sync(false);
+          if (current == null) status.sync(false);
+          state = HomeOrdersState(active: current, queued: queued);
           return;
         }
-        state = state.copyWith(loading: false, error: f.message);
+        state = state.copyWith(
+          loading: false,
+          error: f.message,
+          active: current,
+          queued: queued,
+        );
       },
       (offers) {
         // Home only surfaces Accept/Reject offers (awaiting_driver),
@@ -131,6 +164,8 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
             )
             .toList(growable: false);
         state = HomeOrdersState(
+          active: current,
+          queued: queued,
           offer: actionable.isEmpty ? null : actionable.first,
           offerCount: actionable.length,
         );
@@ -162,9 +197,16 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
         return text;
       },
       (order) {
+        invalidateDriverOrdersLists(ref);
+        if (state.active != null) {
+          // Joined the queue behind the current trip.
+          state = state.copyWith(acting: false, clearOffer: true);
+          refresh();
+          return null;
+        }
         _ticket++;
         state = HomeOrdersState(active: order, offerCount: 0);
-        invalidateDriverOrdersLists(ref);
+        refresh();
         return null;
       },
     );

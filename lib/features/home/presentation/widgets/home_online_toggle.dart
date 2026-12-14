@@ -20,8 +20,7 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
   Future<void> _onChanged(bool value) async {
     if (_busy) return;
     setState(() => _busy = true);
-    final err =
-        await ref.read(onlineStatusProvider.notifier).setOnline(value);
+    final err = await ref.read(onlineStatusProvider.notifier).setOnline(value);
     if (!mounted) return;
     setState(() => _busy = false);
     if (err != null) {
@@ -36,8 +35,8 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
     final l10n = context.l10n;
     final orders = ref.watch(homeOrdersProvider);
     final offerCount = orders.offerCount;
-    // Offline for new orders while on one; returns online when it ends.
-    final onOrder = orders.active != null;
+    // Offline for new offers on a Rush order or with a full queue.
+    final onOrder = orders.active != null && !orders.acceptsOffers;
     final online = ref.watch(onlineStatusProvider) && !onOrder;
 
     return Container(

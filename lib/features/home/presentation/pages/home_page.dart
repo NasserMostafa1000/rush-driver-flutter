@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/api_messages.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../availability/presentation/providers/driver_location_heartbeat.dart';
@@ -13,6 +14,7 @@ import '../widgets/home_greeting_header.dart';
 import '../widgets/home_map_preview.dart';
 import '../widgets/home_offer_card.dart';
 import '../widgets/home_online_toggle.dart';
+import '../widgets/home_queue_card.dart';
 import '../widgets/home_top_bar.dart';
 
 class HomePage extends ConsumerWidget {
@@ -39,6 +41,13 @@ class HomePage extends ConsumerWidget {
             const SliverToBoxAdapter(child: SizedBox(height: 4)),
             const SliverToBoxAdapter(child: HomeOnlineToggle()),
             const SliverToBoxAdapter(child: HomeMapPreview()),
+            if (orders.active != null)
+              SliverToBoxAdapter(
+                child: HomeQueueCard(
+                  current: orders.active!,
+                  queued: orders.queued,
+                ),
+              ),
             if (!online)
               SliverToBoxAdapter(
                 child: _Hint(
@@ -46,11 +55,16 @@ class HomePage extends ConsumerWidget {
                   body: l10n.homeOfflineHint,
                 ),
               )
-            else if (orders.active != null)
+            else if (orders.active != null && !orders.acceptsOffers)
               SliverToBoxAdapter(
                 child: _Hint(
                   title: l10n.homeYoureOffline,
-                  body: l10n.homeBusyHint,
+                  body: orders.active!.isRush
+                      ? l10n.homeBusyHint
+                      : trf(
+                          'Your queue is full ({max} orders). Finish one to get new offers.',
+                          {'max': maxQueuedOrders},
+                        ),
                 ),
               )
             else if (orders.loading)
@@ -66,14 +80,23 @@ class HomePage extends ConsumerWidget {
                   order: orders.offer!,
                   busy: orders.acting,
                   onAccept: () async {
+                    final hadTrip = orders.active != null;
                     final err = await ref
                         .read(homeOrdersProvider.notifier)
                         .accept(orders.offer!.id);
                     if (!context.mounted) return;
                     if (err != null) {
-                      ScaffoldMessenger.of(context)
-                          .showSnackBar(
+                      ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(localizeApiMessage(l10n, err))),
+                      );
+                      return;
+                    }
+                    if (hadTrip) {
+                      // Added to the queue; keep working the current trip.
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(tr('Order added to your queue')),
+                        ),
                       );
                       return;
                     }
@@ -109,7 +132,8 @@ class HomePage extends ConsumerWidget {
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
                   child: Text(
                     orders.error!,
-                    style: const TextStyle(color: AppColors.error, fontSize: 13),
+                    style:
+                        const TextStyle(color: AppColors.error, fontSize: 13),
                   ),
                 ),
               ),

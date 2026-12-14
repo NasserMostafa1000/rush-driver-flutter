@@ -225,4 +225,15 @@ const Map<String, String> _ar = {
       'انتهى وقت الانتظار — تقدر تلغي وترجّع الطرد.',
   'Waiting for recipient: {t}': 'في انتظار المستلم: {t}',
   'or choose from gallery': 'أو اختار من المعرض',
+  // Order queue
+  'Your orders ({count})': 'طلباتك ({count})',
+  'Rush': 'رش السريع',
+  'Current': 'الحالي',
+  'In queue': 'في الطابور',
+  'Order added to your queue': 'اتضاف الطلب للطابور بتاعك',
+  'In your queue: #{place}': 'في الطابور: رقم {place}',
+  'Finish the orders before it first. It starts automatically when its turn comes.':
+      'خلّص الطلبات اللي قبله الأول، وهيبدأ لوحده لما ييجي دوره.',
+  'Your queue is full ({max} orders). Finish one to get new offers.':
+      'الطابور مليان ({max} طلبات). خلّص طلب علشان توصلك عروض جديدة.',
 };

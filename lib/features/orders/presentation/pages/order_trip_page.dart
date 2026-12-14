@@ -111,6 +111,9 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                 children: [
+                  if (_queuedPlace(trip) case final place?)
+                    _QueuedNotice(place: place)
+                  else
                   switch (trip.step) {
                     TripStep.offer => _OfferStep(
                         trip: trip,
@@ -253,6 +256,15 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
     );
   }
 
+  /// Place in the queue (2, 3, ...) while this order waits behind the
+  /// current trip; null when it is the current trip or an offer.
+  int? _queuedPlace(OrderTripState trip) {
+    if (trip.step == TripStep.offer || !trip.order.isActive) return null;
+    final queued = ref.watch(homeOrdersProvider).queued;
+    final i = queued.indexWhere((o) => o.id == trip.order.id);
+    return i < 0 ? null : i + 2;
+  }
+
   String _title(OrderTripState trip) {
     return switch (trip.step) {
       TripStep.offer => 'Order #${trip.order.id}',
@@ -262,5 +274,49 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
       TripStep.confirmOtp => tr('Confirm the order'),
       TripStep.complete => tr('Delivery complete'),
     };
+  }
+}
+
+class _QueuedNotice extends StatelessWidget {
+  const _QueuedNotice({required this.place});
+
+  final int place;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.primarySoft,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.hourglass_top_rounded, color: AppColors.primaryDeep),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  trf('In your queue: #{place}', {'place': place}),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    color: AppColors.grey900,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  tr('Finish the orders before it first. It starts automatically when its turn comes.'),
+                  style: const TextStyle(color: AppColors.grey600, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -74,6 +74,8 @@ class DriverOrder extends Equatable {
     this.paymentMethod,
     this.payer,
     this.total,
+    this.isRush = false,
+    this.queuePosition,
   });
 
   final String id;
@@ -113,6 +115,12 @@ class DriverOrder extends Equatable {
 
   bool get paidOnline => paymentMethod == 'card';
   bool get receiverPays => payer == 'receiver';
+
+  /// Rush orders need a free driver and block other offers.
+  final bool isRush;
+
+  /// Place in the driver's queue (1 = accepted first).
+  final int? queuePosition;
 
   List<TripStop> get pickups =>
       stops.where((s) => s.isPickup).toList(growable: false);
