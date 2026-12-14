@@ -26,7 +26,7 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
   Future<void> push(Position pos) async {
     final now = DateTime.now();
     if (lastSent != null &&
-        now.difference(lastSent!) < const Duration(seconds: 2)) {
+        now.difference(lastSent!) < const Duration(milliseconds: 900)) {
       return;
     }
     lastSent = now;
@@ -100,7 +100,7 @@ LocationSettings _settings(AppLocalizations l10n) {
   if (defaultTargetPlatform == TargetPlatform.android) {
     return AndroidSettings(
       accuracy: LocationAccuracy.best,
-      intervalDuration: const Duration(seconds: 2),
+      intervalDuration: const Duration(seconds: 1),
       // Foreground service: Android stops background GPS without it.
       foregroundNotificationConfig: ForegroundNotificationConfig(
         notificationTitle: l10n.gpsNotificationTitle,
