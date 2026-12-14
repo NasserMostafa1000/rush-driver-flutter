@@ -1,30 +1,48 @@
 part of 'orders_list_cards.dart';
 
-class _MiniMap extends StatelessWidget {
+class _MiniMap extends ConsumerWidget {
   const _MiniMap({required this.order});
   final DriverOrder order;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final pick = order.pickupStop;
+    final me = ref.watch(driverLivePositionProvider).valueOrNull;
     final center = (pick?.pickupLat != null && pick?.pickupLng != null)
         ? LatLng(pick!.pickupLat!, pick.pickupLng!)
         : const LatLng(25.0805, 55.1403);
+    final next = order.nextStop;
+    final target = next?.lat != null && next?.lng != null
+        ? LatLng(next!.lat!, next.lng!)
+        : center;
     final markers = <RushMapMarker>[
-      RushMapMarker(point: center, icon: Icons.storefront_rounded),
+      if (me != null)
+        RushMapMarker(
+          point: me,
+          icon: Icons.navigation_rounded,
+          kind: ref.watch(driverMarkerKindProvider),
+        ),
+      RushMapMarker(
+        point: center,
+        icon: Icons.storefront_rounded,
+        kind: order.pickupIsStore ? MapMarkerKind.store : MapMarkerKind.person,
+      ),
       for (final d in order.details)
         if (d.dropoffLat != null && d.dropoffLng != null)
           RushMapMarker(
             point: LatLng(d.dropoffLat!, d.dropoffLng!),
             icon: Icons.location_on_rounded,
             color: AppColors.primaryDark,
+            kind: MapMarkerKind.person,
           ),
     ];
+    final route = driverStreetLine(ref, me, target);
     return RushMap(
       center: center,
       height: 140,
       markers: markers,
+      route: route.length >= 2 ? route : const [],
       badge: order.receiverCount > 1
           ? l10n.ordersDropOffsCount(order.receiverCount)
           : l10n.ordersLiveMap,
@@ -109,10 +127,12 @@ class _TimelineRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+                Text(title,
+                    style: const TextStyle(fontWeight: FontWeight.w800),),
                 Text(
                   subtitle,
-                  style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+                  style:
+                      const TextStyle(color: AppColors.grey500, fontSize: 12),
                 ),
               ],
             ),

@@ -142,8 +142,9 @@ class _NavStep extends StatelessWidget {
                                       isPickup: toPickup,
                                       destinationIsStore:
                                           toPickup && trip.order.pickupIsStore,
-                                      isCar: trip.order.details.isEmpty ||
-                                          trip.order.details.first.isCar,
+                                      isCar: ProviderScope.containerOf(context)
+                                              .read(driverMarkerKindProvider) ==
+                                          MapMarkerKind.car,
                                     ),
                                   ),
                                 );

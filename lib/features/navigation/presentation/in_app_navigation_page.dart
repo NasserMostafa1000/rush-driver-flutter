@@ -399,7 +399,8 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                                             ? tr('Finding your location…')
                                             : _noRoute
                                                 ? tr(
-                                                    'Route unavailable. Head to the pin.',)
+                                                    'Route unavailable. Head to the pin.',
+                                                  )
                                                 : tr('Calculating route…')),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
@@ -430,8 +431,10 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                   heroTag: 'overview',
                   backgroundColor: AppColors.white,
                   onPressed: _overview,
-                  child: const Icon(Icons.zoom_out_map_rounded,
-                      color: AppColors.grey800,),
+                  child: const Icon(
+                    Icons.zoom_out_map_rounded,
+                    color: AppColors.grey800,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 if (!_follow)
@@ -442,8 +445,10 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                       setState(() => _follow = true);
                       _moveCamera();
                     },
-                    child: const Icon(Icons.my_location_rounded,
-                        color: Colors.white,),
+                    child: const Icon(
+                      Icons.my_location_rounded,
+                      color: Colors.white,
+                    ),
                   ),
               ],
             ),

@@ -5,6 +5,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../../shared/widgets/rush_map.dart';
 import '../../../availability/presentation/providers/driver_live_position.dart';
+import '../../../navigation/presentation/driver_street_route.dart';
 import '../../../orders/presentation/providers/driver_orders_providers.dart';
 
 /// Live OSM map on home (no Figma fake grid).
@@ -67,34 +68,35 @@ class _HomeMapPreviewState extends ConsumerState<HomeMapPreview> {
       RushMapMarker(
         point: _center,
         icon: Icons.navigation_rounded,
-        kind: active == null ||
-                active.details.isEmpty ||
-                active.details.first.isCar
-            ? MapMarkerKind.car
-            : MapMarkerKind.motorcycle,
+        kind: ref.watch(driverMarkerKindProvider),
       ),
       if (stop?.pickupLat != null && stop?.pickupLng != null)
         RushMapMarker(
           point: LatLng(stop!.pickupLat!, stop.pickupLng!),
           icon: Icons.storefront_rounded,
+          kind: active!.pickupIsStore
+              ? MapMarkerKind.store
+              : MapMarkerKind.person,
         ),
       if (stop?.dropoffLat != null && stop?.dropoffLng != null)
         RushMapMarker(
           point: LatLng(stop!.dropoffLat!, stop.dropoffLng!),
           icon: Icons.location_on_rounded,
           color: const Color(0xFF4F7005),
+          kind: MapMarkerKind.person,
         ),
     ];
 
-    final route = <LatLng>[
-      _center,
-      if (stop?.pickupLat != null && stop?.pickupLng != null)
-        LatLng(stop!.pickupLat!, stop.pickupLng!),
-      if (active?.details != null)
-        for (final d in active!.details)
-          if (d.dropoffLat != null && d.dropoffLng != null)
-            LatLng(d.dropoffLat!, d.dropoffLng!),
-    ];
+    // Street route to where the current order goes next (pickup or drop-off).
+    final next = active?.nextStop;
+    final target = next?.lat != null && next?.lng != null
+        ? LatLng(next!.lat!, next.lng!)
+        : (stop?.pickupLat != null && stop?.pickupLng != null
+            ? LatLng(stop!.pickupLat!, stop.pickupLng!)
+            : null);
+    final route = active == null
+        ? const <LatLng>[]
+        : driverStreetLine(ref, live ?? _center, target);
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),

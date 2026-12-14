@@ -62,14 +62,13 @@ class _TripMap extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // The driver's own car/motorcycle, live, so the map moves with the trip.
     final me = ref.watch(driverLivePositionProvider).valueOrNull;
-    final isCar = order.details.isEmpty || order.details.first.isCar;
     final markers = <RushMapMarker>[
       if (me != null)
         RushMapMarker(
           point: me,
           icon: Icons.navigation_rounded,
           color: AppColors.primary,
-          kind: isCar ? MapMarkerKind.car : MapMarkerKind.motorcycle,
+          kind: ref.watch(driverMarkerKindProvider),
         ),
       for (final s in order.stops)
         if (_point(s) != null)
@@ -85,11 +84,8 @@ class _TripMap extends ConsumerWidget {
             onTap: () => _showStopInfo(context, s),
           ),
     ];
-    final route = <LatLng>[
-      if (me != null) me,
-      for (final s in order.stops)
-        if (!s.done && _point(s) != null) _point(s)!,
-    ];
+    // Street route from the driver to the stop he is heading to.
+    final route = driverStreetLine(ref, me, _point(target));
 
     return RushMap(
       // Follow the driver; before the first GPS fix show the next stop.
