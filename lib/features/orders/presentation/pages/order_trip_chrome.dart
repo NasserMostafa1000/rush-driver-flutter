@@ -80,7 +80,7 @@ class _TripMap extends StatelessWidget {
 
     return RushMap(
       center: _point(target) ?? const LatLng(25.0805, 55.1403),
-      height: 200,
+      height: 300,
       markers: markers,
       route: route.length >= 2 ? route : const [],
       badge: '${tr('To')} ${target.name}',
