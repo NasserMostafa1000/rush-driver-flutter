@@ -236,4 +236,5 @@ const Map<String, String> _ar = {
       'خلّص الطلبات اللي قبله الأول، وهيبدأ لوحده لما ييجي دوره.',
   'Your queue is full ({max} orders). Finish one to get new offers.':
       'الطابور مليان ({max} طلبات). خلّص طلب علشان توصلك عروض جديدة.',
+  'Shipping paid online': 'الشحن مدفوع أونلاين',
 };

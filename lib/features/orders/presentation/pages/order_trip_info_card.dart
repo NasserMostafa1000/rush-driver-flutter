@@ -118,7 +118,9 @@ class _OrderInfoCard extends StatelessWidget {
                 : Icons.payments_rounded,
             tr('Payment'),
             order.paidOnline
-                ? tr('Paid online · Nothing to collect')
+                ? (goods > 0
+                    ? tr('Shipping paid online')
+                    : tr('Paid online · Nothing to collect'))
                 : '${tr('Cash')} · ${amount == null ? '' : Formatters.money(amount)}',
             color: order.paidOnline ? AppColors.primaryDeep : AppColors.warning,
           ),
