@@ -122,7 +122,9 @@ class HomeOfferCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               _MiniLine(
-                icon: Icons.storefront_rounded,
+                icon: (order.pickupIsStore
+                    ? Icons.storefront_rounded
+                    : Icons.person_pin_circle_rounded),
                 label: l10n.homePickup,
                 value: order.pickupLabel,
               ),

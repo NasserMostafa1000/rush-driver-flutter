@@ -50,7 +50,9 @@ class OrdersActiveCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _Stop(
-            icon: Icons.storefront_rounded,
+            icon: order.pickupIsStore
+                ? Icons.storefront_rounded
+                : Icons.person_pin_circle_rounded,
             title: order.pickupLabel,
             subtitle: order.pickupAddressLine,
           ),
@@ -58,8 +60,8 @@ class OrdersActiveCard extends StatelessWidget {
           for (var i = 0; i < order.details.length; i++) ...[
             _Stop(
               icon: Icons.location_on_rounded,
-              title: order.details[i].receiverName ??
-                  l10n.ordersReceiverN(i + 1),
+              title:
+                  order.details[i].receiverName ?? l10n.ordersReceiverN(i + 1),
               subtitle: order.details[i].dropoffAddress,
             ),
             if (i < order.details.length - 1) const SizedBox(height: 8),

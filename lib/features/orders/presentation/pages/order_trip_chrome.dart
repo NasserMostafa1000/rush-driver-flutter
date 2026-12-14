@@ -65,11 +65,13 @@ class _TripMap extends StatelessWidget {
         if (_point(s) != null)
           RushMapMarker(
             point: _point(s)!,
-            icon: s.isPickup
+            icon: s.isPickup && order.pickupIsStore
                 ? Icons.storefront_rounded
                 : Icons.location_on_rounded,
             color: s == target ? AppColors.primaryDark : AppColors.primaryLight,
-            kind: s.isPickup ? MapMarkerKind.store : MapMarkerKind.person,
+            kind: s.isPickup && order.pickupIsStore
+                ? MapMarkerKind.store
+                : MapMarkerKind.person,
             onTap: () => _showStopInfo(context, s),
           ),
     ];

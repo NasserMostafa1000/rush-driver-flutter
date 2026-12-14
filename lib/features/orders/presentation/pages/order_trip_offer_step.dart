@@ -63,7 +63,9 @@ class _OfferStepState extends State<_OfferStep> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 4),
                   child: _AddrRow(
-                    icon: Icons.storefront_rounded,
+                    icon: (o.pickupIsStore
+                        ? Icons.storefront_rounded
+                        : Icons.person_pin_circle_rounded),
                     title: s.name,
                     subtitle: s.address,
                   ),

@@ -48,7 +48,9 @@ class _NavStep extends StatelessWidget {
               const SizedBox(height: 12),
               _AddrRow(
                 icon: toPickup
-                    ? Icons.storefront_rounded
+                    ? (trip.order.pickupIsStore
+                        ? Icons.storefront_rounded
+                        : Icons.person_pin_circle_rounded)
                     : Icons.location_on_rounded,
                 title: stop.name,
                 subtitle: stop.address,
@@ -74,8 +76,10 @@ class _NavStep extends StatelessWidget {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Text(tr('Order'),
-                      style: const TextStyle(color: AppColors.grey500),),
+                  Text(
+                    tr('Order'),
+                    style: const TextStyle(color: AppColors.grey500),
+                  ),
                   const Spacer(),
                   Text(
                     '#${trip.order.id}',
@@ -108,7 +112,8 @@ class _NavStep extends StatelessWidget {
                         size: 18,
                       ),
                       label: Text(
-                          toPickup ? tr('Call store') : tr('Contact customer'),),
+                        toPickup ? tr('Call store') : tr('Contact customer'),
+                      ),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: AppColors.grey800,
                         side: const BorderSide(color: AppColors.grey300),

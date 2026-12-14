@@ -64,7 +64,9 @@ class _ConfirmPickupStep extends StatelessWidget {
                 ),
               ),
               _AddrRow(
-                icon: Icons.storefront_rounded,
+                icon: (o.pickupIsStore
+                    ? Icons.storefront_rounded
+                    : Icons.person_pin_circle_rounded),
                 title: stop.name,
                 subtitle: stop.address,
               ),

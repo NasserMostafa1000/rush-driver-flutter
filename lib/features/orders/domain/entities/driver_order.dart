@@ -48,6 +48,7 @@ class DriverOrder extends Equatable {
     required this.status,
     required this.details,
     this.serviceName,
+    this.serviceId,
     this.distanceKm,
     this.earning,
     this.pickupMinutes,
@@ -65,6 +66,12 @@ class DriverOrder extends Equatable {
   final String id;
   final String status;
   final String? serviceName;
+
+  /// 1 send package, 2 receive package, 3 personal shopping, 4 store delivery.
+  final int? serviceId;
+
+  /// Pickup is a shop only for shopping / store orders; packages go person to person.
+  bool get pickupIsStore => serviceId == 3 || serviceId == 4;
   final double? distanceKm;
   final double? earning;
   final int? pickupMinutes;
@@ -98,8 +105,7 @@ class DriverOrder extends Equatable {
   }
 
   bool get isOffer => status == 'awaiting_driver';
-  bool get isActive =>
-      status == 'driver_assigned' || status == 'picked_up';
+  bool get isActive => status == 'driver_assigned' || status == 'picked_up';
   bool get isCompleted => status == 'delivered';
   bool get isCancelled => status == 'cancelled';
 

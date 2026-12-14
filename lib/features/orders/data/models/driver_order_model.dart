@@ -52,6 +52,7 @@ abstract final class DriverOrderModel {
       id: (json['id'] ?? '').toString(),
       status: (json['status'] ?? '').toString(),
       serviceName: Json.toStringOrNull(json['service_name']),
+      serviceId: (json['service_id'] as num?)?.toInt(),
       distanceKm: json['distance_km'] == null
           ? null
           : Json.toDouble(json['distance_km']),
