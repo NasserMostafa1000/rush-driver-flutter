@@ -83,6 +83,9 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
   /// Only the newest refresh may write, so a slow reply cannot undo a newer one.
   int _ticket = 0;
 
+  // One server re-sync per offline answer, so a failing PATCH never loops.
+  bool _resyncing = false;
+
   @override
   HomeOrdersState build() {
     ref.listen<bool>(onlineStatusProvider, (prev, next) => refresh());
@@ -141,7 +144,18 @@ class HomeOrdersController extends Notifier<HomeOrdersState> {
     availableRes.fold(
       (f) {
         if (f.code == 'driver_offline') {
-          if (current == null) status.sync(false);
+          if (current == null) {
+            status.sync(false);
+          } else if (!_resyncing) {
+            // The phone shows online during a trip, but the server says
+            // offline: tell the server so new offers reach this driver.
+            _resyncing = true;
+            status.setOnline(true).then((err) {
+              if (err == null) refresh();
+              Future.delayed(
+                  const Duration(seconds: 30), () => _resyncing = false);
+            });
+          }
           state = HomeOrdersState(active: current, queued: queued);
           return;
         }
