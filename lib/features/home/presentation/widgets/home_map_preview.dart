@@ -4,6 +4,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../../../shared/widgets/rush_map.dart';
+import '../../../availability/presentation/providers/driver_live_position.dart';
 import '../../../orders/presentation/providers/driver_orders_providers.dart';
 
 /// Live OSM map on home (no Figma fake grid).
@@ -54,14 +55,23 @@ class _HomeMapPreviewState extends ConsumerState<HomeMapPreview> {
 
   @override
   Widget build(BuildContext context) {
+    // Live GPS: the car moves on the home map while the driver drives.
+    final live = ref.watch(driverLivePositionProvider).valueOrNull;
+    if (live != null) _center = live;
     final orders = ref.watch(homeOrdersProvider);
     final active = orders.active ?? orders.offer;
-    final stop = active?.details.isNotEmpty == true ? active!.details.first : null;
+    final stop =
+        active?.details.isNotEmpty == true ? active!.details.first : null;
 
     final markers = <RushMapMarker>[
       RushMapMarker(
         point: _center,
         icon: Icons.navigation_rounded,
+        kind: active == null ||
+                active.details.isEmpty ||
+                active.details.first.isCar
+            ? MapMarkerKind.car
+            : MapMarkerKind.motorcycle,
       ),
       if (stop?.pickupLat != null && stop?.pickupLng != null)
         RushMapMarker(

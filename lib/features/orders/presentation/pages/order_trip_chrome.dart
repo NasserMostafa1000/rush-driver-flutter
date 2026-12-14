@@ -49,7 +49,7 @@ void _showStopInfo(BuildContext context, TripStop s) {
 }
 
 /// All stops, with the line running through the ones still to visit.
-class _TripMap extends StatelessWidget {
+class _TripMap extends ConsumerWidget {
   const _TripMap({required this.order, required this.target});
 
   final DriverOrder order;
@@ -59,8 +59,18 @@ class _TripMap extends StatelessWidget {
       s.lat == null || s.lng == null ? null : LatLng(s.lat!, s.lng!);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // The driver's own car/motorcycle, live, so the map moves with the trip.
+    final me = ref.watch(driverLivePositionProvider).valueOrNull;
+    final isCar = order.details.isEmpty || order.details.first.isCar;
     final markers = <RushMapMarker>[
+      if (me != null)
+        RushMapMarker(
+          point: me,
+          icon: Icons.navigation_rounded,
+          color: AppColors.primary,
+          kind: isCar ? MapMarkerKind.car : MapMarkerKind.motorcycle,
+        ),
       for (final s in order.stops)
         if (_point(s) != null)
           RushMapMarker(
@@ -76,12 +86,14 @@ class _TripMap extends StatelessWidget {
           ),
     ];
     final route = <LatLng>[
+      if (me != null) me,
       for (final s in order.stops)
         if (!s.done && _point(s) != null) _point(s)!,
     ];
 
     return RushMap(
-      center: _point(target) ?? const LatLng(25.0805, 55.1403),
+      // Follow the driver; before the first GPS fix show the next stop.
+      center: me ?? _point(target) ?? const LatLng(25.0805, 55.1403),
       height: 300,
       markers: markers,
       route: route.length >= 2 ? route : const [],
