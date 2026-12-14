@@ -28,6 +28,8 @@ class AppLanguageController {
     final code = locale.languageCode;
     // Apply UI locale immediately so bottom nav / screens rebuild in Arabic/English.
     await _ref.read(localeProvider.notifier).setLocale(Locale(code));
+    // The inbox follows the app language right away (Accept-Language).
+    _ref.invalidate(notificationsProvider);
     final result = await _ref
         .read(authRepositoryProvider)
         .updateLanguage(code);
@@ -58,4 +60,17 @@ class AppLanguageController {
 
 final appLanguageControllerProvider = Provider<AppLanguageController>((ref) {
   return AppLanguageController(ref);
+});
+
+/// Once per app start: pushes are written in the language saved on the
+/// server, so make it match what the driver sees (a toggle whose sync
+/// failed, or a login on another phone, can leave them different).
+final languageSyncProvider = FutureProvider<void>((ref) async {
+  final code = ref.read(localeProvider).languageCode;
+  final res = await ref.read(authRepositoryProvider).updateLanguage(code);
+  res.fold((_) {}, (user) {
+    ref
+        .read(authControllerProvider.notifier)
+        .updateCachedUser(user.copyWith(language: code));
+  });
 });
