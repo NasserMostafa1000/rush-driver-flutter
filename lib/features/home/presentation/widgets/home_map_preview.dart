@@ -101,6 +101,7 @@ class _HomeMapPreviewState extends ConsumerState<HomeMapPreview> {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
       child: RushMap(
+        heading: ref.watch(driverHeadingProvider).valueOrNull,
         center: _center,
         height: 160,
         markers: markers,

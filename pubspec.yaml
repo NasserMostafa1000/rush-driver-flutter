@@ -49,6 +49,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   url_launcher: ^6.3.3
   sign_in_with_apple: ^8.2.0
+  flutter_compass: ^0.8.1
 
 dev_dependencies:
   flutter_test:

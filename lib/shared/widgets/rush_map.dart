@@ -24,6 +24,7 @@ class RushMap extends StatefulWidget {
     this.height = 180,
     this.zoom = 13.5,
     this.onRecenter,
+    this.heading,
     this.badge,
   });
 
@@ -33,6 +34,10 @@ class RushMap extends StatefulWidget {
   final double height;
   final double zoom;
   final VoidCallback? onRecenter;
+
+  /// Live heading of the vehicle in degrees (phone compass); when null the
+  /// heading follows the direction of travel.
+  final double? heading;
   final String? badge;
 
   @override
@@ -53,6 +58,19 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
   double _bearingFrom = 0;
   double _bearingTo = 0;
   Timer? _waveTimer;
+
+  // Camera follows the vehicle until the user drags the map.
+  bool _follow = true;
+
+  void _stopFollowing() {
+    if (_follow) setState(() => _follow = false);
+  }
+
+  void _resumeFollowing() {
+    setState(() => _follow = true);
+    if (_follow) _moveTo(widget.center);
+  }
+
   int _frame = 0;
 
   RushMapMarker? get _vehicle {
@@ -186,66 +204,86 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
         height: widget.height,
         child: Stack(
           children: [
-            gmaps.GoogleMap(
-              initialCameraPosition: gmaps.CameraPosition(
-                target: _toGoogle(widget.center),
-                zoom: widget.zoom,
-              ),
-              onMapCreated: (controller) {
-                if (!_controller.isCompleted) {
-                  _controller.complete(controller);
-                }
-                controller.moveCamera(
-                  gmaps.CameraUpdate.newLatLngZoom(
-                    _toGoogle(widget.center),
-                    widget.zoom,
-                  ),
-                );
-              },
-              myLocationEnabled: false,
-              markers: {
-                for (var i = 0; i < widget.markers.length; i++)
-                  gmaps.Marker(
-                    markerId: gmaps.MarkerId('marker_$i'),
-                    position: _toGoogle(
-                      identical(widget.markers[i], _vehicle)
-                          ? _vehicleNow(widget.markers[i].point)
-                          : widget.markers[i].point,
-                    ),
-                    icon: _iconFor(widget.markers[i]),
-                    anchor: MapMarkerIcons.isVehicle(widget.markers[i].kind)
-                        ? const Offset(0.5, 0.5)
-                        : const Offset(0.5, 1),
-                    zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
-                    // Vehicle points where it is heading (arrow on the icon).
-                    rotation: identical(widget.markers[i], _vehicle)
-                        ? _bearingNow()
-                        : 0,
-                    flat: identical(widget.markers[i], _vehicle),
-                    onTap: widget.markers[i].onTap,
-                  ),
-              },
-              polylines: widget.route.length >= 2
-                  ? {
-                      gmaps.Polyline(
-                        polylineId: const gmaps.PolylineId('route'),
-                        points: widget.route.map(_toGoogle).toList(),
-                        color: AppColors.primary,
-                        width: 5,
-                      ),
-                    }
-                  : <gmaps.Polyline>{},
-              // Inside scrolling pages the map must win the drag, or it feels frozen.
-              gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
-                const Factory<OneSequenceGestureRecognizer>(
-                  EagerGestureRecognizer.new,
+            Listener(
+              onPointerDown: (_) => _stopFollowing(),
+              child: gmaps.GoogleMap(
+                initialCameraPosition: gmaps.CameraPosition(
+                  target: _toGoogle(widget.center),
+                  zoom: widget.zoom,
                 ),
-              },
-              myLocationButtonEnabled: false,
-              zoomControlsEnabled: false,
-              mapToolbarEnabled: false,
-              compassEnabled: false,
+                onMapCreated: (controller) {
+                  if (!_controller.isCompleted) {
+                    _controller.complete(controller);
+                  }
+                  controller.moveCamera(
+                    gmaps.CameraUpdate.newLatLngZoom(
+                      _toGoogle(widget.center),
+                      widget.zoom,
+                    ),
+                  );
+                },
+                myLocationEnabled: false,
+                markers: {
+                  for (var i = 0; i < widget.markers.length; i++)
+                    gmaps.Marker(
+                      markerId: gmaps.MarkerId('marker_$i'),
+                      position: _toGoogle(
+                        identical(widget.markers[i], _vehicle)
+                            ? _vehicleNow(widget.markers[i].point)
+                            : widget.markers[i].point,
+                      ),
+                      icon: _iconFor(widget.markers[i]),
+                      anchor: MapMarkerIcons.isVehicle(widget.markers[i].kind)
+                          ? const Offset(0.5, 0.5)
+                          : const Offset(0.5, 1),
+                      zIndexInt: identical(widget.markers[i], _vehicle) ? 2 : 1,
+                      // Vehicle points where it is heading (arrow on the icon).
+                      rotation: identical(widget.markers[i], _vehicle)
+                          ? (widget.heading ?? _bearingNow())
+                          : 0,
+                      flat: identical(widget.markers[i], _vehicle),
+                      onTap: widget.markers[i].onTap,
+                    ),
+                },
+                polylines: widget.route.length >= 2
+                    ? {
+                        gmaps.Polyline(
+                          polylineId: const gmaps.PolylineId('route'),
+                          points: widget.route.map(_toGoogle).toList(),
+                          color: AppColors.primary,
+                          width: 5,
+                        ),
+                      }
+                    : <gmaps.Polyline>{},
+                // Inside scrolling pages the map must win the drag, or it feels frozen.
+                gestureRecognizers: <Factory<OneSequenceGestureRecognizer>>{
+                  const Factory<OneSequenceGestureRecognizer>(
+                    EagerGestureRecognizer.new,
+                  ),
+                },
+                myLocationButtonEnabled: false,
+                zoomControlsEnabled: false,
+                mapToolbarEnabled: false,
+                compassEnabled: false,
+              ),
             ),
+            if (!_follow)
+              Positioned(
+                left: 10,
+                bottom: 10,
+                child: Material(
+                  color: AppColors.white,
+                  shape: const CircleBorder(),
+                  elevation: 2,
+                  child: IconButton(
+                    onPressed: _resumeFollowing,
+                    icon: const Icon(
+                      Icons.my_location_rounded,
+                      color: AppColors.primary,
+                    ),
+                  ),
+                ),
+              ),
             if (widget.badge != null)
               Positioned(
                 top: 10,

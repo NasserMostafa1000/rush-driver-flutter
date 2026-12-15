@@ -88,6 +88,7 @@ class _TripMap extends ConsumerWidget {
     final route = driverStreetLine(ref, me, _point(target));
 
     return RushMap(
+      heading: ref.watch(driverHeadingProvider).valueOrNull,
       // Follow the driver; before the first GPS fix show the next stop.
       center: me ?? _point(target) ?? const LatLng(25.0805, 55.1403),
       height: 300,
