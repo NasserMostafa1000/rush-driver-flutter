@@ -72,6 +72,7 @@ abstract final class DriverOrderModel {
           : Json.toInt(json['estimated_delivery_minutes']),
       offerExpiresAt: _parseDate(json['offer_expires_at']),
       orderedAt: _parseDate(json['ordered_at'] ?? json['created_at']),
+      deliveredAt: _parseDate(json['delivered_at']),
       cancellationReason: Json.toStringOrNull(json['cancellation_reason']),
       details: details,
       stops: _stops(json['stops']),

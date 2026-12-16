@@ -16,6 +16,9 @@ abstract final class Formatters {
   static String shortDate(DateTime value) =>
       DateFormat.yMMMd().format(value.toLocal());
 
+  static String dateTime(DateTime value) =>
+      DateFormat('d MMM yyyy · HH:mm').format(value.toLocal());
+
   /// Normalises a UAE mobile number to `+971XXXXXXXXX`.
   static String uaePhone(String input) {
     var digits = input.replaceAll(RegExp(r'[^0-9]'), '');

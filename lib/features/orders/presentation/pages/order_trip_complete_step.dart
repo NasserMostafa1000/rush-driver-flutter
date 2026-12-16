@@ -132,6 +132,26 @@ class _CompleteStep extends StatelessWidget {
               ],
               if (o.distanceKm != null || o.deliveryMinutes != null) ...[
                 const Divider(height: 20, color: Color(0xFFE3EBDD)),
+                Row(
+                  children: [
+                    Text(
+                      tr('Delivered'),
+                      style: const TextStyle(fontSize: 12, color: muted),
+                    ),
+                    const Spacer(),
+                    Text(
+                      Formatters.dateTime(
+                        (o.deliveredAt ?? DateTime.now()).toLocal(),
+                      ),
+                      style: const TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        color: ink,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
                 Text(
                   '${trf('Total journey: {km} km', {
                         'km': o.distanceKm?.toStringAsFixed(1) ?? '—',

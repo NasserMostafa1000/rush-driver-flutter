@@ -65,6 +65,7 @@ class DriverOrder extends Equatable {
     this.deliveryMinutes,
     this.offerExpiresAt,
     this.orderedAt,
+    this.deliveredAt,
     this.cancellationReason,
     this.stops = const [],
     this.cashToCollect,
@@ -93,6 +94,7 @@ class DriverOrder extends Equatable {
   final int? deliveryMinutes;
   final DateTime? offerExpiresAt;
   final DateTime? orderedAt;
+  final DateTime? deliveredAt;
   final String? cancellationReason;
   final List<DriverOrderStop> details;
 
