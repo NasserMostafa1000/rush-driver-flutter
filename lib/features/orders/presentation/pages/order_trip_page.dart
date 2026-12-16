@@ -97,7 +97,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
     }
 
     return Scaffold(
-      backgroundColor: AppColors.lightBackground,
+      backgroundColor: const Color(0xFFF8FBF6),
       body: SafeArea(
         child: Column(
           children: [
@@ -114,139 +114,142 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
                   if (_queuedPlace(trip) case final place?)
                     _QueuedNotice(place: place)
                   else
-                  switch (trip.step) {
-                    TripStep.offer => _OfferStep(
-                        trip: trip,
-                        busy: trip.busy,
-                        onAccept: () async {
-                          final err = await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .accept();
-                          // An ended offer already closes the page with its message.
-                          if (err != 'order_unavailable') await _snack(err);
-                        },
-                        onDecline: () async {
-                          final err = await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .reject();
-                          if (err != null) {
+                    switch (trip.step) {
+                      TripStep.offer => _OfferStep(
+                          trip: trip,
+                          busy: trip.busy,
+                          onAccept: () async {
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .accept();
+                            // An ended offer already closes the page with its message.
+                            if (err != 'order_unavailable') await _snack(err);
+                          },
+                          onDecline: () async {
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .reject();
+                            if (err != null) {
+                              await _snack(err);
+                            } else if (context.mounted) {
+                              context.go(RoutePaths.home);
+                            }
+                          },
+                        ),
+                      TripStep.toPickup => _NavStep(
+                          trip: trip,
+                          toPickup: true,
+                          onArrived: () async {
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .arrivedPickup();
                             await _snack(err);
-                          } else if (context.mounted) {
-                            context.go(RoutePaths.home);
-                          }
-                        },
-                      ),
-                    TripStep.toPickup => _NavStep(
-                        trip: trip,
-                        toPickup: true,
-                        onArrived: () async {
-                          final err = await ref
+                            if (err == null && context.mounted) {
+                              await _showCollectCashAlert(
+                                context,
+                                trip.order,
+                                trip.stop,
+                              );
+                            }
+                          },
+                        ),
+                      TripStep.confirmPickup => _ConfirmPickupStep(
+                          trip: trip,
+                          onToggle: (i) => ref
                               .read(orderTripProvider(_arg).notifier)
-                              .arrivedPickup();
-                          await _snack(err);
-                          if (err == null && context.mounted) {
-                            await _showCollectCashAlert(
-                              context,
-                              trip.order,
-                              trip.stop,
+                              .toggleCheck(i),
+                          onContinue: () async {
+                            await _snack(
+                              await ref
+                                  .read(orderTripProvider(_arg).notifier)
+                                  .continueToDelivery(),
                             );
-                          }
-                        },
-                      ),
-                    TripStep.confirmPickup => _ConfirmPickupStep(
-                        trip: trip,
-                        onToggle: (i) => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .toggleCheck(i),
-                        onContinue: () async {
-                          await _snack(
+                          },
+                        ),
+                      TripStep.toDropoff => _NavStep(
+                          trip: trip,
+                          toPickup: false,
+                          onArrived: () async {
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .arrivedDropoff();
+                            await _snack(err);
+                            if (err == null && context.mounted) {
+                              await _showCollectCashAlert(
+                                context,
+                                trip.order,
+                                trip.stop,
+                              );
+                            }
+                          },
+                        ),
+                      TripStep.uploadProof => _ProofStep(
+                          trip: trip,
+                          onCamera: () => ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .pickProof(camera: true),
+                          onGallery: () => ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .pickProof(camera: false),
+                          onClear: () => ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .clearProof(),
+                          onConfirm: () => ref
+                              .read(orderTripProvider(_arg).notifier)
+                              .goConfirmOtp(),
+                          onCancelOrder: () async {
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .cancelAfterWait();
+                            if (err != null &&
+                                err.startsWith('cancelled_with_fee:')) {
+                              final fee = err.split(':').last;
+                              await _snack(
+                                trf(
+                                  'Order cancelled. Return fee: AED {fee}',
+                                  {'fee': fee},
+                                ),
+                              );
+                              if (context.mounted) context.go(RoutePaths.home);
+                              return;
+                            }
+                            await _snack(err);
+                            if (err == null && context.mounted) {
+                              context.go(RoutePaths.home);
+                            }
+                          },
+                        ),
+                      TripStep.confirmOtp => _OtpStep(
+                          trip: trip,
+                          controllers: _otp,
+                          focusNodes: _otpFocus,
+                          onResend: () async => _snack(
                             await ref
                                 .read(orderTripProvider(_arg).notifier)
-                                .continueToDelivery(),
-                          );
-                        },
-                      ),
-                    TripStep.toDropoff => _NavStep(
-                        trip: trip,
-                        toPickup: false,
-                        onArrived: () async {
-                          final err = await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .arrivedDropoff();
-                          await _snack(err);
-                          if (err == null && context.mounted) {
-                            await _showCollectCashAlert(
-                              context,
-                              trip.order,
-                              trip.stop,
-                            );
-                          }
-                        },
-                      ),
-                    TripStep.uploadProof => _ProofStep(
-                        trip: trip,
-                        onCamera: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .pickProof(camera: true),
-                        onGallery: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .pickProof(camera: false),
-                        onClear: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .clearProof(),
-                        onConfirm: () => ref
-                            .read(orderTripProvider(_arg).notifier)
-                            .goConfirmOtp(),
-                        onCancelOrder: () async {
-                          final err = await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .cancelAfterWait();
-                          if (err != null &&
-                              err.startsWith('cancelled_with_fee:')) {
-                            final fee = err.split(':').last;
-                            await _snack(
-                              trf('Order cancelled. Return fee: AED {fee}',
-                                  {'fee': fee},),
-                            );
-                            if (context.mounted) context.go(RoutePaths.home);
-                            return;
-                          }
-                          await _snack(err);
-                          if (err == null && context.mounted) {
-                            context.go(RoutePaths.home);
-                          }
-                        },
-                      ),
-                    TripStep.confirmOtp => _OtpStep(
-                        trip: trip,
-                        controllers: _otp,
-                        focusNodes: _otpFocus,
-                        onResend: () async => _snack(
-                          await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .sendCode(),
-                        ),
-                        onConfirm: () async {
-                          final code = _otp.map((c) => c.text).join();
-                          final err = await ref
-                              .read(orderTripProvider(_arg).notifier)
-                              .confirmDelivery(code);
-                          await _snack(err);
-                          if (err == null && mounted) {
-                            for (final c in _otp) {
-                              c.clear();
+                                .sendCode(),
+                          ),
+                          onConfirm: () async {
+                            final code = _otp.map((c) => c.text).join();
+                            final err = await ref
+                                .read(orderTripProvider(_arg).notifier)
+                                .confirmDelivery(code);
+                            await _snack(err);
+                            if (err == null && mounted) {
+                              for (final c in _otp) {
+                                c.clear();
+                              }
                             }
-                          }
-                        },
-                      ),
-                    TripStep.complete => _CompleteStep(
-                        trip: trip,
-                        driverName: NameHelpers.firstName(
-                          ref.watch(currentUserProvider)?.name ?? tr('Captain'),
+                          },
                         ),
-                        onHome: () => context.go(RoutePaths.home),
-                      ),
-                  },
+                      TripStep.complete => _CompleteStep(
+                          trip: trip,
+                          driverName: NameHelpers.firstName(
+                            ref.watch(currentUserProvider)?.name ??
+                                tr('Captain'),
+                          ),
+                          onHome: () => context.go(RoutePaths.home),
+                        ),
+                    },
                 ],
               ),
             ),
@@ -310,7 +313,8 @@ class _QueuedNotice extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   tr('Finish the orders before it first. It starts automatically when its turn comes.'),
-                  style: const TextStyle(color: AppColors.grey600, fontSize: 13),
+                  style:
+                      const TextStyle(color: AppColors.grey600, fontSize: 13),
                 ),
               ],
             ),

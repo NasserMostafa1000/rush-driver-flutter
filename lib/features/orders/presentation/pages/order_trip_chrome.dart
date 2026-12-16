@@ -91,7 +91,7 @@ class _TripMap extends ConsumerWidget {
       heading: ref.watch(driverHeadingProvider).valueOrNull,
       // Follow the driver; before the first GPS fix show the next stop.
       center: me ?? _point(target) ?? const LatLng(25.0805, 55.1403),
-      height: 300,
+      height: 290,
       markers: markers,
       route: route.length >= 2 ? route : const [],
       badge: '${tr('To')} ${target.name}',
@@ -110,8 +110,15 @@ class _Card extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.grey200),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: const Color(0xFFE3EBDD)),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0A244700),
+            blurRadius: 16,
+            offset: Offset(0, 4),
+          ),
+        ],
       ),
       child: child,
     );
@@ -132,29 +139,38 @@ class _AddrRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Container(
-          width: 40,
-          height: 40,
+          width: 38,
+          height: 38,
           decoration: BoxDecoration(
-            color: AppColors.primarySoft,
+            color: const Color(0xFFF0F6E7),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: Icon(icon, color: AppColors.primaryDeep, size: 20),
+          child: Icon(icon, color: const Color(0xFF245501), size: 20),
         ),
-        const SizedBox(width: 10),
+        const SizedBox(width: 12),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 title,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  height: 1.4,
+                  color: Color(0xFF183A17),
+                ),
               ),
+              const SizedBox(height: 3),
               Text(
                 subtitle,
-                style: const TextStyle(color: AppColors.grey500, fontSize: 13),
+                style: const TextStyle(
+                  color: Color(0xFF71806B),
+                  fontSize: 11,
+                  height: 1.4,
+                ),
               ),
             ],
           ),

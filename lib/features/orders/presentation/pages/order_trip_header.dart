@@ -16,27 +16,35 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
       child: Column(
         children: [
           Row(
             children: [
-              IconButton.filledTonal(
-                onPressed: onBack,
-                style: IconButton.styleFrom(
-                  backgroundColor: AppColors.white,
-                  foregroundColor: AppColors.grey900,
+              Material(
+                color: AppColors.white,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: onBack,
+                  child: const SizedBox(
+                    width: 34,
+                    height: 34,
+                    child: Icon(
+                      Icons.arrow_back_rounded,
+                      size: 19,
+                      color: Color(0xFF183A17),
+                    ),
+                  ),
                 ),
-                icon: const Icon(Icons.arrow_back_rounded),
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   title,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                    fontSize: 18,
-                    color: AppColors.grey900,
+                    fontSize: 17,
+                    color: Color(0xFF183A17),
                   ),
                 ),
               ),

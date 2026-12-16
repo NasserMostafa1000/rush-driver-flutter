@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/tr.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/trip_stop.dart';
 import '../providers/order_trip_providers.dart';
 
@@ -33,28 +32,32 @@ class TripProgressBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.only(top: 4),
       child: Row(
         children: [
           _Node(
             done: _pickupDone,
             active: !_pickupDone,
-            icon: _pickupDone ? Icons.check_rounded : Icons.adjust_rounded,
+            icon:
+                _pickupDone ? Icons.check_circle_rounded : Icons.adjust_rounded,
             label: _label(tr('Pickup'), stop.isPickup),
           ),
+          const SizedBox(width: 8),
           Expanded(
             child: Container(
-              height: 3,
-              margin: const EdgeInsets.only(bottom: 18),
-              color: _pickupDone ? AppColors.primary : AppColors.grey200,
+              height: 2,
+              color: _pickupDone
+                  ? const Color(0xFF65A30D)
+                  : const Color(0xFFE3EBDD),
             ),
           ),
+          const SizedBox(width: 8),
           _Node(
             done: step == TripStep.complete,
             active: _deliverActive,
             icon: step == TripStep.complete
-                ? Icons.check_rounded
-                : Icons.location_on_rounded,
+                ? Icons.check_circle_rounded
+                : Icons.location_on_outlined,
             label: _label(tr('Deliver'), !stop.isPickup),
           ),
         ],
@@ -78,30 +81,18 @@ class _Node extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = done || active ? AppColors.primary : AppColors.grey300;
-    return Column(
+    final on = done || active;
+    final color = on ? const Color(0xFF65A30D) : const Color(0xFF71806B);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
-          width: 34,
-          height: 34,
-          decoration: BoxDecoration(
-            color: done || active ? AppColors.primary : AppColors.white,
-            shape: BoxShape.circle,
-            border: Border.all(color: color, width: 2),
-          ),
-          child: Icon(
-            icon,
-            size: 18,
-            color: done || active ? AppColors.white : AppColors.grey400,
-          ),
-        ),
-        const SizedBox(height: 4),
+        Icon(icon, size: 18, color: color),
+        const SizedBox(width: 8),
         Text(
           label,
           style: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w800,
-            color: done || active ? AppColors.primaryDeep : AppColors.grey500,
+            fontSize: 11,
+            color: on ? const Color(0xFF245501) : const Color(0xFF71806B),
           ),
         ),
       ],

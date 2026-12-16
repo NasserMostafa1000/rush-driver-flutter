@@ -34,14 +34,18 @@ class _NavStep extends StatelessWidget {
                   Text(
                     toPickup ? tr('Pickup arrival') : tr('Delivery arrival'),
                     style: const TextStyle(
-                      color: AppColors.grey500,
-                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF71806B),
+                      fontSize: 12,
                     ),
                   ),
                   const Spacer(),
                   Text(
                     eta == null ? '—' : '$eta ${tr('min')}',
-                    style: const TextStyle(fontWeight: FontWeight.w900),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 16,
+                      color: Color(0xFF183A17),
+                    ),
                   ),
                 ],
               ),
@@ -90,8 +94,10 @@ class _NavStep extends StatelessWidget {
               if (stop.total > 1) ...[
                 const SizedBox(height: 8),
                 Text(
-                  trf(toPickup ? 'Pickup {i} of {n}' : 'Drop-off {i} of {n}',
-                      {'i': stop.index, 'n': stop.total},),
+                  trf(
+                    toPickup ? 'Pickup {i} of {n}' : 'Drop-off {i} of {n}',
+                    {'i': stop.index, 'n': stop.total},
+                  ),
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
@@ -116,11 +122,10 @@ class _NavStep extends StatelessWidget {
                         toPickup ? tr('Call store') : tr('Contact customer'),
                       ),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: AppColors.grey800,
-                        side: const BorderSide(color: AppColors.grey300),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(22),
-                        ),
+                        foregroundColor: const Color(0xFF183A17),
+                        minimumSize: const Size.fromHeight(50),
+                        side: const BorderSide(color: Color(0xFFE3EBDD)),
+                        shape: const StadiumBorder(),
                       ),
                     ),
                   ),
@@ -152,11 +157,10 @@ class _NavStep extends StatelessWidget {
                                 if (arrived ?? false) onArrived();
                               },
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.grey800,
-                          side: const BorderSide(color: AppColors.grey300),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(22),
-                          ),
+                          foregroundColor: const Color(0xFF183A17),
+                          minimumSize: const Size.fromHeight(50),
+                          side: const BorderSide(color: Color(0xFFE3EBDD)),
+                          shape: const StadiumBorder(),
                         ),
                         child: Text(tr('Navigate')),
                       ),
