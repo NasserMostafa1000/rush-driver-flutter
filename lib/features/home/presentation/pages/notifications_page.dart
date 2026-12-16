@@ -76,7 +76,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                     },
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + bottom),
                       children: [
                         Text(
                           l10n.notificationsUnread(inbox.unreadCount),

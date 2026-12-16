@@ -22,7 +22,7 @@ class HomeQueueCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.grey200),
       ),
       child: Column(

@@ -55,7 +55,7 @@ class ProfilePage extends ConsumerWidget {
               largeTitle: true,
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
               child: Column(
                 children: [
                   _ProfileHero(

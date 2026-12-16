@@ -166,7 +166,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                   child: Form(
                     key: _formKey,
                     child: ListView(
-                      padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
                         _VehicleForm(
                           heroAsset: heroAsset,

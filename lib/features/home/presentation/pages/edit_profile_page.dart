@@ -199,7 +199,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                   child: Form(
                     key: _formKey,
                     child: ListView(
-                      padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
                         Center(
                           child: Column(

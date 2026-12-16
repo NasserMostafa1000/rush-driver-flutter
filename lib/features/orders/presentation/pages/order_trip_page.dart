@@ -108,7 +108,7 @@ class _OrderTripPageState extends ConsumerState<OrderTripPage> {
             ),
             Expanded(
               child: ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
                 children: [
                   if (_queuedPlace(trip) case final place?)
                     _QueuedNotice(place: place)

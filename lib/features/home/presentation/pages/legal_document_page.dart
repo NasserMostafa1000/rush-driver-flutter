@@ -76,7 +76,7 @@ class LegalDocumentPage extends ConsumerWidget {
                     },
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + bottom),
                       children: [
                         Align(
                           alignment: AlignmentDirectional.centerEnd,

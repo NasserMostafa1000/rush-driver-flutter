@@ -43,7 +43,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                     },
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
                         Container(
                           padding: const EdgeInsets.all(18),

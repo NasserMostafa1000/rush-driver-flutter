@@ -171,7 +171,7 @@ class _VehicleForm extends StatelessWidget {
         Container(
           decoration: BoxDecoration(
             color: AppColors.white,
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppColors.grey200),
           ),
           child: _DocTile(

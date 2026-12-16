@@ -365,7 +365,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                     child: Material(
                       color: AppColors.primaryDeep,
                       elevation: 4,
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(20),
                       child: Padding(
                         padding: const EdgeInsets.all(14),
                         child: Row(

@@ -120,7 +120,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
             ),
             Expanded(
               child: ListView(
-                padding: EdgeInsets.fromLTRB(16, 8, 16, 24 + bottom),
+                padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + bottom),
                 children: [
                   const Text(
                     "We're here for you",
@@ -149,7 +149,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.primarySoft,
-                          borderRadius: BorderRadius.circular(18),
+                          borderRadius: BorderRadius.circular(20),
                         ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,

@@ -204,7 +204,7 @@ class _HistoryTile extends StatelessWidget {
 
 BoxDecoration _cardDeco() => BoxDecoration(
       color: AppColors.white,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(20),
       border: Border.all(color: AppColors.grey200),
       boxShadow: [
         BoxShadow(

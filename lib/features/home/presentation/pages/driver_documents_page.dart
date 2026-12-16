@@ -41,7 +41,7 @@ class DriverDocumentsPage extends ConsumerWidget {
                     onRefresh: () async =>
                         ref.refresh(driverProfileDetailProvider.future),
                     child: ListView(
-                      padding: EdgeInsets.fromLTRB(16, 12, 16, 24 + bottom),
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
                         for (final (label, url) in docs)
                           _DocCard(label: label, url: url),
