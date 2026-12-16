@@ -24,25 +24,25 @@ class _HelpTopics extends StatelessWidget {
                 subject: tr('Delivery & pickup help'),
               ),
             ),
-            const Divider(height: 1, color: AppColors.grey200),
+            const SizedBox(height: 10),
             _HelpTile(
               icon: Icons.account_balance_wallet_outlined,
               title: tr('Earnings & withdrawals'),
               onTap: () => context.push(RoutePaths.earnings),
             ),
-            const Divider(height: 1, color: AppColors.grey200),
+            const SizedBox(height: 10),
             _HelpTile(
               icon: Icons.description_outlined,
               title: tr('Account & documents'),
               onTap: () => context.push(RoutePaths.editProfile),
             ),
-            const Divider(height: 1, color: AppColors.grey200),
+            const SizedBox(height: 10),
             _HelpTile(
               icon: Icons.gavel_rounded,
               title: tr('Terms of Service & Disclaimer'),
               onTap: () => context.push(RoutePaths.terms),
             ),
-            const Divider(height: 1, color: AppColors.grey200),
+            const SizedBox(height: 10),
             _HelpTile(
               icon: Icons.shield_outlined,
               title: tr('Privacy Policy'),
@@ -50,7 +50,7 @@ class _HelpTopics extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 24),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(14),
@@ -89,7 +89,7 @@ class _HelpTopics extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         Row(
           children: [
             Expanded(
@@ -107,7 +107,7 @@ class _HelpTopics extends StatelessWidget {
                   foregroundColor: AppColors.white,
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(100),
                   ),
                   textStyle: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -129,7 +129,7 @@ class _HelpTopics extends StatelessWidget {
                   side: const BorderSide(color: AppColors.grey300),
                   minimumSize: const Size.fromHeight(50),
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(28),
+                    borderRadius: BorderRadius.circular(100),
                   ),
                   textStyle: const TextStyle(fontWeight: FontWeight.w700),
                 ),
@@ -175,8 +175,8 @@ class _HelpTile extends StatelessWidget {
     return ListTile(
       onTap: onTap,
       leading: Container(
-        width: 40,
-        height: 40,
+        width: 38,
+        height: 38,
         decoration: BoxDecoration(
           color: AppColors.primarySoft,
           borderRadius: BorderRadius.circular(12),

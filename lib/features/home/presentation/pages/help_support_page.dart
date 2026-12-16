@@ -126,7 +126,8 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                     "We're here for you",
                     style: TextStyle(
                       fontWeight: FontWeight.w700,
-                      fontSize: 28,
+                      fontSize: 27,
+                      letterSpacing: -0.7,
                       color: AppColors.primaryDeep,
                     ),
                   ),
@@ -138,14 +139,14 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                       color: AppColors.grey600,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   active.when(
                     loading: () => const SizedBox.shrink(),
                     error: (_, __) => const SizedBox.shrink(),
                     data: (order) {
                       if (order == null) return const SizedBox.shrink();
                       return Container(
-                        margin: const EdgeInsets.only(bottom: 14),
+                        margin: const EdgeInsets.only(bottom: 24),
                         padding: const EdgeInsets.all(14),
                         decoration: BoxDecoration(
                           color: AppColors.primarySoft,
