@@ -31,7 +31,7 @@ class PrimaryPillButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(28),
           ),
           textStyle: const TextStyle(
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             fontSize: 17,
           ),
         ),

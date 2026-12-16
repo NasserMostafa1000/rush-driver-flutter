@@ -84,7 +84,7 @@ class _DocCard extends StatelessWidget {
                 child: Text(
                   label,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.black,
                   ),
                 ),

@@ -124,7 +124,7 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
               child: Text(
                 '$offerCount',
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep,
                 ),
               ),

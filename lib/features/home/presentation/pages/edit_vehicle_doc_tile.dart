@@ -32,7 +32,7 @@ class _DocTile extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
       ),
       subtitle: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -49,7 +49,7 @@ class _DocTile extends StatelessWidget {
                 tr('View'),
                 style: const TextStyle(
                   color: AppColors.primary,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 12,
                 ),
               ),
@@ -62,7 +62,7 @@ class _DocTile extends StatelessWidget {
               'replace',
               style: TextStyle(
                 color: AppColors.primary,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 fontSize: 12,
               ),
             ),
@@ -79,7 +79,7 @@ class _DocTile extends StatelessWidget {
               child: Text(
                 tr('Verified'),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 11,
                   color: AppColors.primaryDeep,
                 ),

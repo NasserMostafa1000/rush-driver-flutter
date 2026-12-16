@@ -27,14 +27,14 @@ class OrdersCancelledCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   '#${order.id}${when.isEmpty ? '' : ' · $when'}',
-                  style: const TextStyle(fontWeight: FontWeight.w800),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
               Text(
                 order.earning == null
                     ? Formatters.money(0)
                     : Formatters.money(order.earning!),
-                style: const TextStyle(fontWeight: FontWeight.w900),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],
           ),
@@ -47,7 +47,7 @@ class OrdersCancelledCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             order.routeSummary,
-            style: const TextStyle(fontWeight: FontWeight.w800),
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 4),
           Text(

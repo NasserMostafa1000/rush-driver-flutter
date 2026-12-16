@@ -68,7 +68,7 @@ class WelcomePage extends ConsumerWidget {
                         TextSpan(
                           style: const TextStyle(
                             color: _headlineGreen,
-                            fontWeight: FontWeight.w800,
+                            fontWeight: FontWeight.w700,
                             fontSize: 28,
                             height: 1.2,
                           ),
@@ -80,7 +80,7 @@ class WelcomePage extends ConsumerWidget {
                                     text: l10n.welcomeBrand,
                                     style: const TextStyle(
                                       color: AppColors.primary,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w700,
                                       fontStyle: FontStyle.italic,
                                     ),
                                   ),
@@ -91,7 +91,7 @@ class WelcomePage extends ConsumerWidget {
                                     text: l10n.welcomeBrand,
                                     style: const TextStyle(
                                       color: AppColors.primary,
-                                      fontWeight: FontWeight.w900,
+                                      fontWeight: FontWeight.w700,
                                       fontStyle: FontStyle.italic,
                                     ),
                                   ),
@@ -150,7 +150,7 @@ class WelcomePage extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(28),
                             ),
                             textStyle: const TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               fontSize: 17,
                             ),
                           ),

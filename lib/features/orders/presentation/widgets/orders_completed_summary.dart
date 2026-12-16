@@ -33,7 +33,7 @@ class OrdersCompletedSummary extends StatelessWidget {
                 Text(
                   '${today.length}',
                   style: const TextStyle(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     fontSize: 28,
                     color: AppColors.primaryDeep,
                   ),
@@ -55,7 +55,7 @@ class OrdersCompletedSummary extends StatelessWidget {
                 Text(
                   Formatters.money(earn),
                   style: const TextStyle(
-                    fontWeight: FontWeight.w900,
+                    fontWeight: FontWeight.w700,
                     fontSize: 22,
                     color: AppColors.primaryDeep,
                   ),

@@ -62,7 +62,7 @@ class VehicleChoiceCard extends StatelessWidget {
               Text(
                 label,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 14,
                   color: selected ? AppColors.primaryDeep : AppColors.grey800,
                 ),

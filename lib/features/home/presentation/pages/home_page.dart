@@ -160,7 +160,7 @@ class _Hint extends StatelessWidget {
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 16,
               color: AppColors.grey800,
             ),

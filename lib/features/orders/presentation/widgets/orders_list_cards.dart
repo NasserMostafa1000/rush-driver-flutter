@@ -54,7 +54,7 @@ class OrdersActiveCard extends StatelessWidget {
             children: [
               Text(
                 '#${order.id}',
-                style: const TextStyle(fontWeight: FontWeight.w900),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               _Pill(label: statusLabel, color: AppColors.primarySoft),
@@ -116,7 +116,7 @@ class OrdersActiveCard extends StatelessWidget {
               Text(
                 order.earning == null ? '—' : Formatters.money(order.earning!),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep,
                 ),
               ),
@@ -138,7 +138,7 @@ class OrdersActiveCard extends StatelessWidget {
               ),
               child: Text(
                 l10n.ordersTracking,
-                style: const TextStyle(fontWeight: FontWeight.w800),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
           ),

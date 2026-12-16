@@ -117,7 +117,7 @@ class _CompleteStep extends StatelessWidget {
                     : tr('DROP-OFF'),
                 style: TextStyle(
                   fontSize: 10,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep.withValues(alpha: 0.75),
                 ),
               ),

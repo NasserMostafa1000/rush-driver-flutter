@@ -166,7 +166,7 @@ class _SectionLabel extends StatelessWidget {
       child: Text(
         text,
         style: const TextStyle(
-          fontWeight: FontWeight.w900,
+          fontWeight: FontWeight.w700,
           fontSize: 12,
           letterSpacing: 0.6,
           color: AppColors.grey500,
@@ -240,7 +240,7 @@ class _NotificationTile extends ConsumerWidget {
                             child: Text(
                               item.title,
                               style: const TextStyle(
-                                fontWeight: FontWeight.w900,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 15,
                                 color: AppColors.primaryDeep,
                               ),

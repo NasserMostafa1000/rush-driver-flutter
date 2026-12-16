@@ -25,7 +25,7 @@ void _showStopInfo(BuildContext context, TripStop s) {
               s.name,
               style: const TextStyle(
                 fontSize: 18,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.black,
               ),
             ),

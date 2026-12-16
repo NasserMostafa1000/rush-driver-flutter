@@ -25,7 +25,7 @@ class HomeTopBar extends ConsumerWidget {
             errorBuilder: (_, __, ___) => const Text(
               'RUSH',
               style: TextStyle(
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 fontSize: 22,
                 color: AppColors.primaryDeep,
               ),
@@ -50,7 +50,7 @@ class HomeTopBar extends ConsumerWidget {
                 Text(
                   lang,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 13,
                     color: AppColors.grey900,
                   ),

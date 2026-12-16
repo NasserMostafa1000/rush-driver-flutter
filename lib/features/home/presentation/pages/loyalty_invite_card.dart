@@ -38,7 +38,7 @@ class _InviteCard extends StatelessWidget {
                     Text(
                       title,
                       style: const TextStyle(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         fontSize: 16,
                         color: AppColors.primaryDeep,
                       ),
@@ -90,7 +90,7 @@ class _InviteCard extends StatelessWidget {
                       child: Text(
                         inviteCode!,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           letterSpacing: 0.4,
                           color: AppColors.primaryDeep,
                         ),

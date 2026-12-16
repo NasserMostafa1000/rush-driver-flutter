@@ -234,7 +234,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 text: l10n.createAccount,
                                 style: const TextStyle(
                                   color: AppColors.primary,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
                             ],

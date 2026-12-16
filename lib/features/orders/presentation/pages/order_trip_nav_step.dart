@@ -87,7 +87,7 @@ class _NavStep extends StatelessWidget {
                   const Spacer(),
                   Text(
                     '#${trip.order.id}',
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ],
               ),

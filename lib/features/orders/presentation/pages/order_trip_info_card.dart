@@ -109,7 +109,7 @@ class _OrderInfoCard extends StatelessWidget {
         children: [
           Text(
             tr('Order details'),
-            style: const TextStyle(fontWeight: FontWeight.w900),
+            style: const TextStyle(fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 12),
           row(

@@ -125,7 +125,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                   const Text(
                     "We're here for you",
                     style: TextStyle(
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontSize: 28,
                       color: AppColors.primaryDeep,
                     ),
@@ -157,7 +157,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                             Text(
                               trf('Active order · #{id}', {'id': order.id}),
                               style: const TextStyle(
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 color: AppColors.primary,
                               ),
                             ),
@@ -177,7 +177,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                                       Text(
                                         tr('Need help with this delivery?'),
                                         style: const TextStyle(
-                                          fontWeight: FontWeight.w900,
+                                          fontWeight: FontWeight.w700,
                                           color: AppColors.primaryDeep,
                                         ),
                                       ),
@@ -207,7 +207,7 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                               child: Text(
                                 tr('Get order help →'),
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w900,),
+                                    fontWeight: FontWeight.w700,),
                               ),
                             ),
                           ],

@@ -45,7 +45,7 @@ class _OverviewCard extends StatelessWidget {
               Text(
                 l10n.earningsTrips(earnings.trips),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.grey700,
                 ),
               ),
@@ -157,7 +157,7 @@ class _WithdrawCard extends StatelessWidget {
                     )
                   : Text(
                       l10n.earningsRequestWithdrawal,
-                      style: const TextStyle(fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
             ),
           ),

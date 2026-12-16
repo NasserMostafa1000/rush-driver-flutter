@@ -60,7 +60,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                                     : data.average!.toStringAsFixed(1),
                                 style: const TextStyle(
                                   fontSize: 48,
-                                  fontWeight: FontWeight.w900,
+                                  fontWeight: FontWeight.w700,
                                   color: AppColors.primaryDeep,
                                 ),
                               ),
@@ -98,7 +98,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                                         child: Text(
                                           '${b.stars}',
                                           style: const TextStyle(
-                                            fontWeight: FontWeight.w800,
+                                            fontWeight: FontWeight.w700,
                                           ),
                                         ),
                                       ),
@@ -145,7 +145,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                           Text(
                             tr('What customers appreciate'),
                             style: const TextStyle(
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               fontSize: 16,
                               color: AppColors.primaryDeep,
                             ),
@@ -168,7 +168,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                                     child: Text(
                                       '${t.label} · ${t.count}',
                                       style: const TextStyle(
-                                        fontWeight: FontWeight.w800,
+                                        fontWeight: FontWeight.w700,
                                         color: AppColors.primaryDeep,
                                       ),
                                     ),
@@ -181,7 +181,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                         Text(
                           tr('Recent feedback'),
                           style: const TextStyle(
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             fontSize: 16,
                             color: AppColors.primaryDeep,
                           ),

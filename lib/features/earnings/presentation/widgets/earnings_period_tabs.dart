@@ -48,7 +48,7 @@ class EarningsPeriodTabs extends ConsumerWidget {
                       label(period),
                       textAlign: TextAlign.center,
                       style: TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         fontSize: 11,
                         color: value == period
                             ? AppColors.primaryDeep

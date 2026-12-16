@@ -313,7 +313,7 @@ class _RushMapState extends State<RushMap> with SingleTickerProviderStateMixin {
                       Text(
                         widget.badge!,
                         style: const TextStyle(
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontSize: 12,
                         ),
                       ),

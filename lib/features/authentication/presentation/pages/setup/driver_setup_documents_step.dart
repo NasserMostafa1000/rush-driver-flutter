@@ -69,7 +69,7 @@ class DriverSetupDocumentsStep extends StatelessWidget {
                       l10n.setupCompleteTitle,
                       style: const TextStyle(
                         fontSize: 24,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         color: Color(0xFF1A1A1A),
                       ),
                     ),

@@ -304,7 +304,7 @@ class _QueuedNotice extends StatelessWidget {
                 Text(
                   trf('In your queue: #{place}', {'place': place}),
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.grey900,
                   ),

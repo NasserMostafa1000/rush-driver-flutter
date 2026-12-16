@@ -65,7 +65,7 @@ class _HelpTopics extends StatelessWidget {
               Text(
                 tr('Quick answer'),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep,
                 ),
               ),
@@ -73,7 +73,7 @@ class _HelpTopics extends StatelessWidget {
               Text(
                 tr('Customer isn’t answering?'),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.black,
                 ),
               ),
@@ -109,7 +109,7 @@ class _HelpTopics extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w800),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -131,7 +131,7 @@ class _HelpTopics extends StatelessWidget {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(28),
                   ),
-                  textStyle: const TextStyle(fontWeight: FontWeight.w800),
+                  textStyle: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ),
@@ -186,7 +186,7 @@ class _HelpTile extends StatelessWidget {
       title: Text(
         title,
         style: const TextStyle(
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           color: AppColors.black,
         ),
       ),

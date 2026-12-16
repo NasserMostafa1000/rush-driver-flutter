@@ -80,7 +80,7 @@ class _Stop extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w800)),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
               Text(
                 subtitle,
                 style: const TextStyle(color: AppColors.grey500, fontSize: 12),
@@ -128,7 +128,7 @@ class _TimelineRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(title,
-                    style: const TextStyle(fontWeight: FontWeight.w800),),
+                    style: const TextStyle(fontWeight: FontWeight.w700),),
                 Text(
                   subtitle,
                   style:
@@ -165,7 +165,7 @@ class _Pill extends StatelessWidget {
       child: Text(
         label,
         style: TextStyle(
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           fontSize: 11,
           color: textColor,
         ),

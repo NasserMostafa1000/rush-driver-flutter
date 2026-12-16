@@ -29,7 +29,7 @@ class _FeedbackCard extends StatelessWidget {
                     if (when.isNotEmpty) when,
                   ].join(' · '),
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: AppColors.primaryDeep,
                   ),
                 ),

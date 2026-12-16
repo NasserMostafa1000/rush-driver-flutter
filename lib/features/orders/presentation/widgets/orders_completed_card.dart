@@ -28,21 +28,21 @@ class OrdersCompletedCard extends StatelessWidget {
               Text(
                 '#${order.id}${clock.isEmpty ? '' : ' · $clock'}',
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.grey700,
                 ),
               ),
               const Spacer(),
               Text(
                 order.earning == null ? '—' : Formatters.money(order.earning!),
-                style: const TextStyle(fontWeight: FontWeight.w900),
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],
           ),
           const SizedBox(height: 6),
           Text(
             order.routeSummary,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
           ),
           const SizedBox(height: 4),
           Row(
@@ -60,7 +60,7 @@ class OrdersCompletedCard extends StatelessWidget {
               Text(
                 l10n.ordersDelivered,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep,
                   fontSize: 12,
                 ),

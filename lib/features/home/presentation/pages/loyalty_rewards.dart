@@ -19,7 +19,7 @@ class _SectionHeader extends StatelessWidget {
           child: Text(
             title,
             style: const TextStyle(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontSize: 16,
               color: AppColors.grey900,
             ),
@@ -35,7 +35,7 @@ class _SectionHeader extends StatelessWidget {
           ),
           child: Text(
             action,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12),
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12),
           ),
         ),
       ],
@@ -88,7 +88,7 @@ class _RewardCard extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               fontSize: 14,
               color: AppColors.grey900,
             ),
@@ -104,7 +104,7 @@ class _RewardCard extends StatelessWidget {
               costLabel,
               style: const TextStyle(
                 color: AppColors.primaryDeep,
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 fontSize: 12,
               ),
             ),
@@ -122,7 +122,7 @@ class _RewardCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 textStyle: const TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 13,
                 ),
               ),
@@ -172,7 +172,7 @@ class _HistoryTile extends StatelessWidget {
                 Text(
                   item.title,
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 14,
                     color: AppColors.grey900,
                   ),
@@ -192,7 +192,7 @@ class _HistoryTile extends StatelessWidget {
           Text(
             '${positive ? '+' : ''}${item.delta} pts',
             style: TextStyle(
-              fontWeight: FontWeight.w900,
+              fontWeight: FontWeight.w700,
               color: positive ? AppColors.primary : AppColors.error,
             ),
           ),

@@ -41,7 +41,7 @@ class _PointsHero extends StatelessWidget {
                         style: const TextStyle(
                           color: AppColors.white,
                           fontSize: 26,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           height: 1.1,
                         ),
                       ),
@@ -123,7 +123,7 @@ class _LevelCard extends StatelessWidget {
                     Text(
                       levelLabel,
                       style: const TextStyle(
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         fontSize: 15,
                         color: AppColors.grey900,
                       ),

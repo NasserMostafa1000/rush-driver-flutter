@@ -40,7 +40,7 @@ class HomeQueueCard extends StatelessWidget {
                 child: Text(
                   trf('Your orders ({count})', {'count': all.length}),
                   style: const TextStyle(
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     fontSize: 15,
                     color: AppColors.grey900,
                   ),
@@ -88,7 +88,7 @@ class _Row extends StatelessWidget {
               child: Text(
                 '$position',
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontSize: 13,
                   color: isCurrent ? AppColors.white : AppColors.grey800,
                 ),
@@ -150,7 +150,7 @@ class _Chip extends StatelessWidget {
         text,
         style: TextStyle(
           fontSize: 11,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           color: color,
         ),
       ),

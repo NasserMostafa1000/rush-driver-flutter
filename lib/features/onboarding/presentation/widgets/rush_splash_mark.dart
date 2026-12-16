@@ -31,7 +31,7 @@ class RushSplashMark extends StatelessWidget {
                     text: 'R',
                     style: TextStyle(
                       color: green,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontStyle: FontStyle.italic,
                       fontSize: rushSize,
                       height: 0.9,
@@ -42,7 +42,7 @@ class RushSplashMark extends StatelessWidget {
                     text: 'USH',
                     style: TextStyle(
                       color: charcoal,
-                      fontWeight: FontWeight.w900,
+                      fontWeight: FontWeight.w700,
                       fontStyle: FontStyle.italic,
                       fontSize: rushSize,
                       height: 0.9,

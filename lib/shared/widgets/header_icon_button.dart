@@ -64,7 +64,7 @@ class HeaderIconButton extends StatelessWidget {
                       style: const TextStyle(
                         color: AppColors.white,
                         fontSize: 9,
-                        fontWeight: FontWeight.w800,
+                        fontWeight: FontWeight.w700,
                         height: 1,
                       ),
                     ),

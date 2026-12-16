@@ -48,7 +48,7 @@ class _OfferStepState extends State<_OfferStep> {
               trf('New delivery offer  ·  Expires in {t}', {'t': timer}),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontWeight: FontWeight.w800,
+                fontWeight: FontWeight.w700,
                 color: AppColors.primaryDeep,
               ),
             ),
@@ -79,7 +79,7 @@ class _OfferStepState extends State<_OfferStep> {
                     : tr('DROP-OFF'),
                 style: TextStyle(
                   fontSize: 10,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
                   color: AppColors.primaryDeep.withValues(alpha: 0.75),
                 ),
@@ -102,7 +102,7 @@ class _OfferStepState extends State<_OfferStep> {
                           ? '—'
                           : '${o.distanceKm!.toStringAsFixed(1)} ${tr('km')}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w900),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                   Expanded(
@@ -111,7 +111,7 @@ class _OfferStepState extends State<_OfferStep> {
                           ? '—'
                           : '${o.pickupMinutes} ${tr('min')}',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(fontWeight: FontWeight.w900),
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -137,7 +137,7 @@ class _OfferStepState extends State<_OfferStep> {
               Text(
                 o.earning == null ? '—' : Formatters.money(o.earning!),
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w700,
                   color: AppColors.primaryDeep,
                 ),
               ),
@@ -185,7 +185,7 @@ class _OfferStepState extends State<_OfferStep> {
                 children: [
                   Text(
                     bagLabel,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                   Text(
                     tr('No cash collection · Keep upright'),
@@ -266,7 +266,7 @@ class _PtsBadge extends StatelessWidget {
         '+50 pts',
         style: TextStyle(
           color: AppColors.white,
-          fontWeight: FontWeight.w800,
+          fontWeight: FontWeight.w700,
           fontSize: 12,
         ),
       ),

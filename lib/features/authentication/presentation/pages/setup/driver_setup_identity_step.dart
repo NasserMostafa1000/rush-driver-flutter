@@ -59,7 +59,7 @@ class DriverSetupIdentityStep extends StatelessWidget {
                 TextSpan(
                   style: const TextStyle(
                     fontSize: 26,
-                    fontWeight: FontWeight.w800,
+                    fontWeight: FontWeight.w700,
                     color: Color(0xFF1A1A1A),
                     height: 1.2,
                   ),

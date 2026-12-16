@@ -77,7 +77,7 @@ class AuthScreenHeader extends StatelessWidget {
                         'RUSH',
                         style: TextStyle(
                           color: AppColors.primary,
-                          fontWeight: FontWeight.w900,
+                          fontWeight: FontWeight.w700,
                           fontStyle: FontStyle.italic,
                           fontSize: 22,
                         ),
@@ -102,7 +102,7 @@ class AuthScreenHeader extends StatelessWidget {
                 style: const TextStyle(
                   color: headline,
                   fontSize: 28,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   height: 1.15,
                 ),
               ),

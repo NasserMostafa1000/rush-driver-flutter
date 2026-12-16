@@ -223,7 +223,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
           Text(
             left,
             style: const TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 12,
               letterSpacing: 0.4,
               color: AppColors.grey500,

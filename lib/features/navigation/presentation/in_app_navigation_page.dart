@@ -389,7 +389,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 22,
-                                        fontWeight: FontWeight.w900,
+                                        fontWeight: FontWeight.w700,
                                       ),
                                     ),
                                   Text(
@@ -473,7 +473,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                             etaMin == null ? '—' : '$etaMin ${tr('min')}',
                             style: const TextStyle(
                               fontSize: 22,
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               color: AppColors.primaryDeep,
                             ),
                           ),
@@ -516,7 +516,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                                 : tr('Arrived at drop-off'),
                             style: const TextStyle(
                               fontSize: 16,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),

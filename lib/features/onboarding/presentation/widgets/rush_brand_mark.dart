@@ -23,7 +23,7 @@ class RushBrandMark extends StatelessWidget {
               text: 'R',
               style: TextStyle(
                 color: AppColors.primary,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 fontStyle: FontStyle.italic,
                 fontSize: height * 0.72,
               ),
@@ -32,7 +32,7 @@ class RushBrandMark extends StatelessWidget {
               text: 'USH',
               style: TextStyle(
                 color: AppColors.grey900,
-                fontWeight: FontWeight.w900,
+                fontWeight: FontWeight.w700,
                 fontStyle: FontStyle.italic,
                 fontSize: height * 0.72,
               ),

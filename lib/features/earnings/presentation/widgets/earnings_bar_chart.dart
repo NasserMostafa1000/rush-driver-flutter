@@ -99,7 +99,7 @@ class _Bar extends StatelessWidget {
           overflow: TextOverflow.clip,
           style: TextStyle(
             fontSize: 8,
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: highlight ? AppColors.primaryDeep : AppColors.grey500,
           ),
         ),

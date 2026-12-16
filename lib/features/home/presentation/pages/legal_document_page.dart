@@ -92,7 +92,7 @@ class LegalDocumentPage extends ConsumerWidget {
                           content.title.isEmpty ? chromeTitle : content.title,
                           style: const TextStyle(
                             fontSize: 24,
-                            fontWeight: FontWeight.w900,
+                            fontWeight: FontWeight.w700,
                             color: AppColors.grey900,
                             height: 1.2,
                           ),
@@ -103,7 +103,7 @@ class LegalDocumentPage extends ConsumerWidget {
                             content.noticeLabel,
                             style: const TextStyle(
                               color: AppColors.primary,
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               fontSize: 14,
                             ),
                           ),
@@ -125,7 +125,7 @@ class LegalDocumentPage extends ConsumerWidget {
                           Text(
                             section.title,
                             style: const TextStyle(
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               fontSize: 15,
                               color: AppColors.grey900,
                             ),
@@ -148,7 +148,7 @@ class LegalDocumentPage extends ConsumerWidget {
                             content.footerTitle,
                             textAlign: TextAlign.center,
                             style: const TextStyle(
-                              fontWeight: FontWeight.w900,
+                              fontWeight: FontWeight.w700,
                               fontSize: 15,
                             ),
                           ),

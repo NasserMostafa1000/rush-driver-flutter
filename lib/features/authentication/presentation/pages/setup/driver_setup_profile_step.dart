@@ -54,7 +54,7 @@ class DriverSetupProfileStep extends StatelessWidget {
                 l10n.setupNiceToMeet(firstName),
                 style: const TextStyle(
                   fontSize: 28,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   color: Color(0xFF1A1A1A),
                   height: 1.15,
                 ),
@@ -86,7 +86,7 @@ class DriverSetupProfileStep extends StatelessWidget {
                               initials,
                               style: const TextStyle(
                                 color: AppColors.primaryDeep,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontSize: 18,
                               ),
                             ),
@@ -99,7 +99,7 @@ class DriverSetupProfileStep extends StatelessWidget {
                           Text(
                             l10n.setupAddPhoto,
                             style: const TextStyle(
-                              fontWeight: FontWeight.w800,
+                              fontWeight: FontWeight.w700,
                               fontSize: 15,
                               color: Color(0xFF1A1A1A),
                             ),

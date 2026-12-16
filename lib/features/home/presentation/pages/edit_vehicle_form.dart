@@ -63,7 +63,7 @@ class _VehicleForm extends StatelessWidget {
                     Text(
                       tr(kind.displayModel),
                       style: const TextStyle(
-                        fontWeight: FontWeight.w900,
+                        fontWeight: FontWeight.w700,
                         fontSize: 22,
                         color: AppColors.primaryDeep,
                       ),
@@ -88,7 +88,7 @@ class _VehicleForm extends StatelessWidget {
         Text(
           tr('Vehicle type'),
           style: const TextStyle(
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             fontSize: 13,
             color: AppColors.primaryDeep,
           ),
@@ -219,7 +219,7 @@ class _VehicleForm extends StatelessWidget {
               borderRadius: BorderRadius.circular(28),
             ),
             textStyle: const TextStyle(
-              fontWeight: FontWeight.w800,
+              fontWeight: FontWeight.w700,
               fontSize: 16,
             ),
           ),

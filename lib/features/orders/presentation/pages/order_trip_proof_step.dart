@@ -272,7 +272,7 @@ class _ProofStepState extends State<_ProofStep> {
             ),
             child: Text(
               tr('Cancel order (return package)'),
-              style: const TextStyle(fontWeight: FontWeight.w800),
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
         ],

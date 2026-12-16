@@ -40,7 +40,7 @@ class StepProgressHeader extends StatelessWidget {
                     title,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontWeight: FontWeight.w800,
+                      fontWeight: FontWeight.w700,
                       fontSize: 17,
                       color: Color(0xFF1A1A1A),
                     ),

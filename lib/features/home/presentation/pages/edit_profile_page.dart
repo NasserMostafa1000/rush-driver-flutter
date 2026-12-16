@@ -224,7 +224,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                                       ? Text(
                                           initials,
                                           style: const TextStyle(
-                                            fontWeight: FontWeight.w900,
+                                            fontWeight: FontWeight.w700,
                                             fontSize: 24,
                                             color: AppColors.primaryDeep,
                                           ),
@@ -238,7 +238,7 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                                 child: Text(
                                   tr('Change photo'),
                                   style: const TextStyle(
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w700,
                                     color: AppColors.primary,
                                   ),
                                 ),
