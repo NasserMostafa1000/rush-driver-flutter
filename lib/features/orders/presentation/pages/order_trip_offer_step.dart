@@ -33,6 +33,8 @@ class _OfferStepState extends State<_OfferStep> {
         ? '${o.receiverCount} packages · ${_paymentLabel(o)}'
         : '1 package · ${_paymentLabel(o)}';
 
+    final cashTotal = (o.cashToCollect ?? 0) +
+        o.dropoffs.fold<double>(0, (sum, d) => sum + d.collectAmount);
     const ink = Color(0xFF183A17);
     const muted = Color(0xFF71806B);
     const deep = Color(0xFF245501);
@@ -168,32 +170,6 @@ class _OfferStepState extends State<_OfferStep> {
             ],
           ),
         ),
-        const SizedBox(height: 8),
-        Container(
-          height: 47,
-          padding: const EdgeInsets.only(left: 16, right: 20),
-          decoration: BoxDecoration(
-            color: const Color(0xFFEAF5D8),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            children: [
-              const Icon(Icons.savings_outlined, color: ink, size: 24),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  tr('Loyalty Point'),
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.black,
-                  ),
-                ),
-              ),
-              const _PtsBadge(),
-            ],
-          ),
-        ),
         const SizedBox(height: 24),
         Row(
           children: [
@@ -226,7 +202,9 @@ class _OfferStepState extends State<_OfferStep> {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    tr('No cash collection · Keep upright'),
+                    cashTotal > 0
+                        ? '${tr('Collect')} ${Formatters.money(cashTotal)} ${tr('in cash')}'
+                        : tr('No cash collection'),
                     style: const TextStyle(
                       fontSize: 11,
                       color: muted,
@@ -367,29 +345,6 @@ class _Metric extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _PtsBadge extends StatelessWidget {
-  const _PtsBadge();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: const Color(0xFF93B93B),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: const Text(
-        '+50 pts',
-        style: TextStyle(
-          color: AppColors.white,
-          fontWeight: FontWeight.w500,
-          fontSize: 15,
-        ),
-      ),
     );
   }
 }
