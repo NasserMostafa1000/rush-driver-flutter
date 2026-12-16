@@ -19,10 +19,10 @@ class AuthScreenHeader extends StatelessWidget {
   final String subtitle;
   final VoidCallback? onBack;
 
-  static const headerBg = Color(0xFFF7F7F5);
+  static const headerBg = Color(0xFFF8FBF6);
   static const eyebrow = Color(0xFF6B9608);
-  static const headline = Color(0xFF1F1F1F);
-  static const muted = Color(0xFF8A8A8A);
+  static const headline = Color(0xFF183A17);
+  static const muted = Color(0xFF71806B);
 
   @override
   Widget build(BuildContext context) {
@@ -101,19 +101,19 @@ class AuthScreenHeader extends StatelessWidget {
                 title,
                 style: const TextStyle(
                   color: headline,
-                  fontSize: 28,
+                  fontSize: 27,
                   fontWeight: FontWeight.w700,
                   height: 1.15,
+                  letterSpacing: -0.7,
                 ),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 7),
               Text(
                 subtitle,
                 style: const TextStyle(
                   color: muted,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  height: 1.45,
+                  fontSize: 13,
+                  height: 1.4,
                 ),
               ),
             ],
@@ -141,14 +141,14 @@ class SocialButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 54,
+      height: 52,
       child: OutlinedButton(
         onPressed: loading ? null : onPressed,
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.grey800,
-          side: const BorderSide(color: AppColors.grey200),
+          side: const BorderSide(color: Color(0xFFE5E7E2)),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(10),
           ),
           backgroundColor: AppColors.white,
         ),
@@ -162,14 +162,15 @@ class SocialButton extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   leading,
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Flexible(
                     child: Text(
                       label,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+                        color: Color(0xFF003B3A),
                       ),
                     ),
                   ),
