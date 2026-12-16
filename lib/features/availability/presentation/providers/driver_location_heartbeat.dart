@@ -24,9 +24,11 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
   var run = 0;
 
   Future<void> push(Position pos) async {
+    // Upload every ~3 s: customers get a point every 4 s anyway, and this
+    // cuts server load ~65%. The driver's own map still uses every GPS fix.
     final now = DateTime.now();
     if (lastSent != null &&
-        now.difference(lastSent!) < const Duration(milliseconds: 900)) {
+        now.difference(lastSent!) < const Duration(milliseconds: 2900)) {
       return;
     }
     lastSent = now;
