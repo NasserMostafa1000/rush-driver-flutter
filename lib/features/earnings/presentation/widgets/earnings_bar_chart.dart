@@ -98,7 +98,7 @@ class _Bar extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.clip,
           style: TextStyle(
-            fontSize: 10,
+            fontSize: 8,
             fontWeight: FontWeight.w800,
             color: highlight ? AppColors.primaryDeep : AppColors.grey500,
           ),
@@ -107,8 +107,8 @@ class _Bar extends StatelessWidget {
         Container(
           height: h.clamp(4, 110),
           decoration: BoxDecoration(
-            color: highlight ? AppColors.primary : AppColors.primaryTint,
-            borderRadius: BorderRadius.circular(8),
+            color: highlight ? const Color(0xFF65A30D) : const Color(0xFFD9E9C8),
+            borderRadius: BorderRadius.circular(5),
           ),
         ),
         const SizedBox(height: 6),
@@ -119,9 +119,9 @@ class _Bar extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.clip,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 9,
             fontWeight: FontWeight.w700,
-            color: AppColors.grey600,
+            color: AppColors.grey500,
           ),
         ),
       ],

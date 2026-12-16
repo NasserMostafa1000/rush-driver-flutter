@@ -26,11 +26,11 @@ class EarningsPeriodTabs extends ConsumerWidget {
         };
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: AppColors.grey100,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(100),
       ),
       child: Row(
         children: [
@@ -38,18 +38,18 @@ class EarningsPeriodTabs extends ConsumerWidget {
             Expanded(
               child: Material(
                 color: value == period ? AppColors.white : Colors.transparent,
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(100),
                 child: InkWell(
                   onTap: () => onChanged(period),
-                  borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.circular(100),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 10.5),
                     child: Text(
                       label(period),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.w800,
-                        fontSize: 12,
+                        fontSize: 11,
                         color: value == period
                             ? AppColors.primaryDeep
                             : AppColors.grey500,

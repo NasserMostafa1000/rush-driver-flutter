@@ -12,8 +12,8 @@ class _OverviewCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.white,
         borderRadius: BorderRadius.circular(20),
@@ -55,9 +55,9 @@ class _OverviewCard extends StatelessWidget {
           Text(
             Formatters.money(earnings.periodNet),
             style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 34,
-              color: AppColors.primaryDeep,
+              fontWeight: FontWeight.w700,
+              fontSize: 28,
+              color: AppColors.grey900,
             ),
           ),
           const SizedBox(height: 14),
@@ -97,8 +97,8 @@ class _WithdrawCard extends StatelessWidget {
         : l10n.earningsNoPending;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 14),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.primaryDeep,
         borderRadius: BorderRadius.circular(20),
@@ -110,8 +110,8 @@ class _WithdrawCard extends StatelessWidget {
             l10n.earningsAvailable(Formatters.money(earnings.availableBalance)),
             style: const TextStyle(
               color: AppColors.white,
-              fontWeight: FontWeight.w900,
-              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              fontSize: 22,
             ),
           ),
           const SizedBox(height: 6),
@@ -121,9 +121,9 @@ class _WithdrawCard extends StatelessWidget {
               Formatters.money(earnings.withdrawnAmount),
               pending,
             ),
-            style: TextStyle(
-              color: AppColors.white.withValues(alpha: 0.85),
-              fontSize: 13,
+            style: const TextStyle(
+              color: Color(0xFFD5E6C4),
+              fontSize: 10,
               fontWeight: FontWeight.w500,
               height: 1.35,
             ),
@@ -143,7 +143,7 @@ class _WithdrawCard extends StatelessWidget {
                     AppColors.white.withValues(alpha: 0.7),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(100),
                 ),
               ),
               child: busy
