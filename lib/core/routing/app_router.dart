@@ -7,6 +7,7 @@ import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/authentication/presentation/pages/otp_page.dart';
 import '../../features/authentication/presentation/pages/register_page.dart';
 import '../../features/earnings/presentation/pages/earnings_page.dart';
+import '../../features/earnings/presentation/pages/wallet_page.dart';
 import '../../features/home/presentation/pages/driver_documents_page.dart';
 import '../../features/home/presentation/pages/edit_profile_page.dart';
 import '../../features/home/presentation/pages/edit_vehicle_page.dart';
@@ -88,6 +89,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.editProfile,
         name: RouteNames.editProfile,
         builder: (context, state) => const EditProfilePage(),
+      ),
+      GoRoute(
+        path: RoutePaths.wallet,
+        name: RouteNames.wallet,
+        builder: (context, state) => const WalletPage(),
       ),
       GoRoute(
         path: RoutePaths.addBankAccount,

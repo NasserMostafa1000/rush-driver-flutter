@@ -104,6 +104,17 @@ class ProfilePage extends ConsumerWidget {
                     ],
                   ),
                   const SizedBox(height: 16),
+                  _SectionCard(
+                    children: [
+                      _NavTile(
+                        icon: Icons.account_balance_wallet_outlined,
+                        title: tr('My Wallet'),
+                        subtitle: tr('Balance, payouts and history'),
+                        onTap: () => context.push(RoutePaths.wallet),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                   const PayoutMethodsCard(),
                   const SizedBox(height: 4),
                   const SizedBox(height: 12),
