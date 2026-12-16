@@ -85,21 +85,21 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
             Padding(
               padding: const EdgeInsets.fromLTRB(28, 4, 28, 8),
               child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   for (var i = 0; i < _count; i++)
-                    Expanded(
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 220),
-                        height: 4,
-                        margin: EdgeInsetsDirectional.only(
-                          end: i == _count - 1 ? 0 : 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: i == _index
-                              ? AppColors.primary
-                              : const Color(0xFFE8E8E8),
-                          borderRadius: BorderRadius.circular(99),
-                        ),
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      width: 40,
+                      height: 3.6,
+                      margin: EdgeInsetsDirectional.only(
+                        end: i == _count - 1 ? 0 : 8,
+                      ),
+                      decoration: BoxDecoration(
+                        color: i == _index
+                            ? const Color(0xFF328500)
+                            : const Color(0xFFDDE6D2),
+                        borderRadius: BorderRadius.circular(2),
                       ),
                     ),
                 ],
@@ -109,7 +109,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               padding: EdgeInsets.fromLTRB(28, 10, 28, 16 + bottom),
               child: SizedBox(
                 width: double.infinity,
-                height: 56,
+                height: 55.5,
                 child: ElevatedButton(
                   onPressed: _next,
                   style: ElevatedButton.styleFrom(
@@ -121,7 +121,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                     ),
                     textStyle: const TextStyle(
                       fontWeight: FontWeight.w700,
-                      fontSize: 17,
+                      fontSize: 19,
                     ),
                   ),
                   child: Text(
@@ -151,15 +151,18 @@ class _ReceiveDeliverSlide extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(
         children: [
-          Text(
-            eyebrow,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Color(0xFF1A1A1A),
-              fontWeight: FontWeight.w700,
-              fontSize: 11,
-              letterSpacing: 1.4,
-              height: 1.2,
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              eyebrow,
+              textAlign: TextAlign.start,
+              style: const TextStyle(
+                color: Color(0xFF24442B),
+                fontWeight: FontWeight.w500,
+                fontSize: 13.8,
+                letterSpacing: 2.05,
+                height: 1.2,
+              ),
             ),
           ),
           const SizedBox(height: 10),
@@ -199,15 +202,18 @@ class _TrackEarnSlide extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
       child: Column(
         children: [
-          Text(
-            eyebrow,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Color(0xFF1A1A1A),
-              fontWeight: FontWeight.w700,
-              fontSize: 11,
-              letterSpacing: 1.4,
-              height: 1.2,
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              eyebrow,
+              textAlign: TextAlign.start,
+              style: const TextStyle(
+                color: Color(0xFF24442B),
+                fontWeight: FontWeight.w500,
+                fontSize: 13.8,
+                letterSpacing: 2.05,
+                height: 1.2,
+              ),
             ),
           ),
           const SizedBox(height: 10),
