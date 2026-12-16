@@ -162,13 +162,13 @@ class _SectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 12, bottom: 8),
+      padding: const EdgeInsets.only(top: 4, bottom: 12),
       child: Text(
         text,
         style: const TextStyle(
           fontWeight: FontWeight.w700,
-          fontSize: 12,
-          letterSpacing: 0.6,
+          fontSize: 10,
+          letterSpacing: 0.4,
           color: AppColors.grey500,
         ),
       ),
@@ -206,81 +206,96 @@ class _NotificationTile extends ConsumerWidget {
     ].join(' · ');
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Material(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: item.isRead
-              ? null
-              : () => markNotificationRead(ref, item.id),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Icon(_icon, color: AppColors.primaryDeep, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              item.title,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                                color: AppColors.primaryDeep,
-                              ),
-                            ),
-                          ),
-                          if (!item.isRead)
-                            Container(
-                              width: 8,
-                              height: 8,
-                              decoration: const BoxDecoration(
-                                color: AppColors.primary,
-                                shape: BoxShape.circle,
-                              ),
-                            ),
-                        ],
+      padding: const EdgeInsets.only(bottom: 12),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: const Color(0xFFE3EBDD)),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0A244700),
+              blurRadius: 16,
+              offset: Offset(0, 4),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap:
+                item.isRead ? null : () => markNotificationRead(ref, item.id),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (item.isRead)
+                    Container(
+                      width: 38,
+                      height: 38,
+                      decoration: BoxDecoration(
+                        color: AppColors.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.body,
-                        style: const TextStyle(
-                          color: AppColors.grey600,
-                          fontWeight: FontWeight.w600,
-                          height: 1.35,
+                      child:
+                          Icon(_icon, color: const Color(0xFF65A30D), size: 20),
+                    )
+                  else
+                    Icon(_icon, color: const Color(0xFF65A30D), size: 20),
+                  SizedBox(width: item.isRead ? 12 : 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                item.title,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 13,
+                                  color: AppColors.grey900,
+                                ),
+                              ),
+                            ),
+                            if (!item.isRead)
+                              Container(
+                                width: 6,
+                                height: 6,
+                                decoration: const BoxDecoration(
+                                  color: Color(0xFF65A30D),
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                          ],
                         ),
-                      ),
-                      if (meta.isNotEmpty) ...[
-                        const SizedBox(height: 6),
+                        const SizedBox(height: 4),
                         Text(
-                          meta,
+                          item.body,
                           style: const TextStyle(
                             color: AppColors.grey500,
                             fontSize: 12,
-                            fontWeight: FontWeight.w600,
+                            height: 1.4,
                           ),
                         ),
+                        if (meta.isNotEmpty) ...[
+                          const SizedBox(height: 6),
+                          Text(
+                            meta,
+                            style: const TextStyle(
+                              color: AppColors.grey500,
+                              fontSize: 10,
+                            ),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -201,60 +201,66 @@ class _EditProfilePageState extends ConsumerState<EditProfilePage> {
                     child: ListView(
                       padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
-                        Center(
-                          child: Column(
-                            children: [
-                              GestureDetector(
-                                onTap: _pickPhoto,
-                                child: CircleAvatar(
-                                  radius: 40,
-                                  backgroundColor: AppColors.primarySoft,
-                                  backgroundImage: _photo != null
-                                      ? FileImage(_photo!)
-                                      : _networkImage(
-                                          user?.profileImageUrl ??
-                                              detail.personalPhotoUrl,
+                        Row(
+                          children: [
+                            GestureDetector(
+                              onTap: _pickPhoto,
+                              child: CircleAvatar(
+                                radius: 36,
+                                backgroundColor: AppColors.primarySoft,
+                                backgroundImage: _photo != null
+                                    ? FileImage(_photo!)
+                                    : _networkImage(
+                                        user?.profileImageUrl ??
+                                            detail.personalPhotoUrl,
+                                      ),
+                                child: _photo == null &&
+                                        _networkImage(
+                                              user?.profileImageUrl ??
+                                                  detail.personalPhotoUrl,
+                                            ) ==
+                                            null
+                                    ? Text(
+                                        initials,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 24,
+                                          color: AppColors.primaryDeep,
                                         ),
-                                  child: _photo == null &&
-                                          _networkImage(
-                                                user?.profileImageUrl ??
-                                                    detail.personalPhotoUrl,
-                                              ) ==
-                                              null
-                                      ? Text(
-                                          initials,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 24,
-                                            color: AppColors.primaryDeep,
-                                          ),
-                                        )
-                                      : null,
+                                      )
+                                    : null,
+                              ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: _pickPhoto,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      tr('Change photo'),
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 16,
+                                        color: AppColors.primaryDeep,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 4),
+                                    const Text(
+                                      'JPG or PNG · Up to 5 MB',
+                                      style: TextStyle(
+                                        color: AppColors.grey500,
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(height: 10),
-                              TextButton(
-                                onPressed: _pickPhoto,
-                                child: Text(
-                                  tr('Change photo'),
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.primary,
-                                  ),
-                                ),
-                              ),
-                              const Text(
-                                'JPG or PNG · Up to 5 MB',
-                                style: TextStyle(
-                                  color: AppColors.grey500,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 16),
                         _ProfileFields(
                           name: _name,
                           phone: _phone,

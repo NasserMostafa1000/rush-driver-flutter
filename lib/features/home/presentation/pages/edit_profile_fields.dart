@@ -36,7 +36,7 @@ class _ProfileFields extends StatelessWidget {
           required: true,
           textInputAction: TextInputAction.next,
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppTextField(
           controller: phone,
           label: tr('Phone number'),
@@ -63,11 +63,11 @@ class _ProfileFields extends StatelessWidget {
           tr('Changing your number requires verification'),
           style: const TextStyle(
             color: AppColors.grey500,
-            fontSize: 12,
+            fontSize: 10,
             fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppTextField(
           controller: email,
           label: tr('Email'),
@@ -79,13 +79,13 @@ class _ProfileFields extends StatelessWidget {
             color: AppColors.grey500,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppTextField(
           controller: emergencyName,
           label: tr('Emergency contact name (optional)'),
           textInputAction: TextInputAction.next,
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         AppTextField(
           controller: emergencyPhone,
           label: tr('Emergency contact phone (optional)'),
@@ -110,7 +110,7 @@ class _ProfileFields extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
               color: AppColors.primarySoft,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
@@ -140,7 +140,7 @@ class _ProfileFields extends StatelessWidget {
             foregroundColor: AppColors.white,
             minimumSize: const Size.fromHeight(54),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(100),
             ),
             textStyle: const TextStyle(
               fontWeight: FontWeight.w700,
