@@ -14,65 +14,91 @@ class _CompleteStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final o = trip.order;
+    const ink = Color(0xFF183A17);
+    const muted = Color(0xFF71806B);
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 12),
-        Container(
-          width: 72,
-          height: 72,
-          decoration: const BoxDecoration(
-            color: AppColors.primary,
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            Icons.check_rounded,
-            color: AppColors.white,
-            size: 40,
+        Center(
+          child: Container(
+            width: 108,
+            height: 108,
+            decoration: const BoxDecoration(
+              color: Color(0xFFF0F6E7),
+              shape: BoxShape.circle,
+            ),
+            alignment: Alignment.center,
+            child: Container(
+              width: 76,
+              height: 76,
+              decoration: const BoxDecoration(
+                color: Color(0xFFD9E9C8),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.check_circle_outline_rounded,
+                color: Color(0xFF65A30D),
+                size: 38,
+              ),
+            ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Text(
           trf('Great delivery, {name}!', {'name': driverName}),
-          style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 22),
+          style: const TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 27,
+            height: 1.15,
+            letterSpacing: -0.7,
+            color: ink,
+          ),
         ),
+        const SizedBox(height: 7),
         Text(
-          'Order #${o.id} has been completed.',
-          style: const TextStyle(color: AppColors.grey500),
+          trf('Order #{id} has been completed.', {'id': o.id}),
+          style: const TextStyle(fontSize: 13, height: 1.4, color: muted),
         ),
         const SizedBox(height: 16),
         Container(
           width: double.infinity,
-          padding: const EdgeInsets.symmetric(vertical: 20),
+          padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: AppColors.primary,
-            borderRadius: BorderRadius.circular(18),
+            color: const Color(0xFF6B9608),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: Column(
             children: [
               Text(
                 tr('YOU EARNED'),
                 style: const TextStyle(
-                  color: AppColors.white,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1,
+                  fontSize: 10,
+                  height: 1.4,
+                  color: Color(0xFFD5E6C4),
                 ),
               ),
+              const SizedBox(height: 10),
               Text(
                 o.earning == null ? '—' : Formatters.money(o.earning!),
                 style: const TextStyle(
                   color: AppColors.white,
-                  fontWeight: FontWeight.w900,
-                  fontSize: 32,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 40,
                 ),
               ),
+              const SizedBox(height: 10),
               Text(
                 tr('Added to your available balance'),
-                style: const TextStyle(color: AppColors.white),
+                style: const TextStyle(
+                  fontSize: 12,
+                  height: 1.4,
+                  color: Color(0xFFD5E6C4),
+                ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         _Card(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,9 +131,11 @@ class _CompleteStep extends StatelessWidget {
                 const SizedBox(height: 8),
               ],
               if (o.distanceKm != null || o.deliveryMinutes != null) ...[
-                const Divider(height: 20, color: AppColors.grey200),
+                const Divider(height: 20, color: Color(0xFFE3EBDD)),
                 Text(
-                  '${trf('Total journey: {km} km', {'km': o.distanceKm?.toStringAsFixed(1) ?? '—'})}'
+                  '${trf('Total journey: {km} km', {
+                        'km': o.distanceKm?.toStringAsFixed(1) ?? '—',
+                      })}'
                   '${o.deliveryMinutes != null ? ' · ${o.deliveryMinutes} ${tr('min')}' : ''}',
                   style: const TextStyle(
                     fontWeight: FontWeight.w700,
@@ -120,17 +148,16 @@ class _CompleteStep extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
-                    color: AppColors.primarySoft,
-                    borderRadius: BorderRadius.circular(20),
+                    color: const Color(0xFFF0F6E7),
+                    borderRadius: BorderRadius.circular(100),
                   ),
-                  child: const Text(
-                    'Delivered · OTP confirmed',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 12,
-                      color: AppColors.primaryDeep,
+                  child: Text(
+                    tr('Delivered · OTP confirmed'),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: Color(0xFF245501),
                     ),
                   ),
                 ),
@@ -142,9 +169,9 @@ class _CompleteStep extends StatelessWidget {
         Text(
           tr('No active delivery. Ready for your next opportunity.'),
           textAlign: TextAlign.center,
-          style: const TextStyle(color: AppColors.grey500),
+          style: const TextStyle(fontSize: 12, height: 1.4, color: muted),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 24),
         PrimaryButton(label: tr('Return Home'), onPressed: onHome),
       ],
     );
