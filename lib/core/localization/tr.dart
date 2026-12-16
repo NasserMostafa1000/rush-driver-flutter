@@ -261,4 +261,33 @@ const Map<String, String> _ar = {
   'Your queue is full ({max} orders). Finish one to get new offers.':
       'الطابور مليان ({max} طلبات). خلّص طلب علشان توصلك عروض جديدة.',
   'Shipping paid online': 'الشحن مدفوع أونلاين',
+  'White': 'أبيض',
+  'Black': 'أسود',
+  'Silver': 'فضي',
+  'Grey': 'رمادي',
+  'Red': 'أحمر',
+  'Blue': 'أزرق',
+  'Green': 'أخضر',
+  'Yellow': 'أصفر',
+  'Orange': 'برتقالي',
+  'Brown': 'بني',
+  'Beige': 'بيج',
+  'Gold': 'ذهبي',
+  'Switch to a car?': 'تحويل إلى سيارة؟',
+  'Switch to a motorcycle?': 'تحويل إلى دراجة نارية؟',
+  'Do you want to change your vehicle type to receive car orders? Upload a clear photo of the car where the plate number is visible. You will also need the car registration. The admin reviews it, and your current vehicle stays active until it is approved.':
+      'هل تريد تغيير نوع مركبتك لاستقبال طلبات السيارات؟ ارفع صورة واضحة للسيارة يظهر فيها رقم اللوحة، وستحتاج أيضًا إلى رخصة السيارة. ستراجعها الإدارة، وتبقى مركبتك الحالية فعّالة حتى الموافقة.',
+  'Do you want to change your vehicle type to receive motorcycle orders? Upload a clear photo of the motorcycle where the plate number is visible. The admin reviews it, and your current vehicle stays active until it is approved.':
+      'هل تريد تغيير نوع مركبتك لاستقبال طلبات الدراجات النارية؟ ارفع صورة واضحة للدراجة يظهر فيها رقم اللوحة. ستراجعها الإدارة، وتبقى مركبتك الحالية فعّالة حتى الموافقة.',
+  'Upload photo': 'رفع صورة',
+  'Cancel': 'إلغاء',
+  'Enter a valid email': 'أدخل بريدًا إلكترونيًا صحيحًا',
+  'Enter a valid Emirates ID: 15 digits starting with 784.': 'أدخل رقم هوية إماراتية صحيح: 15 رقمًا يبدأ بـ 784.',
+  'Enter a valid IBAN (UAE: AE followed by 21 digits)': 'أدخل رقم آيبان صحيح (الإمارات: AE ثم 21 رقمًا)',
+  'Start typing your bank name': 'ابدأ بكتابة اسم البنك',
+  'Vehicle photo with plate ready for review': 'صورة المركبة باللوحة جاهزة للمراجعة',
+  'Upload a vehicle photo that shows the plate number': 'ارفع صورة للمركبة يظهر فيها رقم اللوحة',
+  'Upload the car registration document': 'ارفع رخصة السيارة',
+  'Sent to the admin for review. Your current vehicle stays active until approval.':
+      'تم الإرسال للإدارة للمراجعة. تبقى مركبتك الحالية فعّالة حتى الموافقة.',
 };

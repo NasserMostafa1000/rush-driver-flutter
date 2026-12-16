@@ -6,6 +6,8 @@ class _VehicleForm extends StatelessWidget {
     required this.kind,
     required this.approved,
     required this.onKindChanged,
+    required this.onColorChanged,
+    required this.vehiclePhotoReady,
     required this.model,
     required this.color,
     required this.plate,
@@ -24,6 +26,8 @@ class _VehicleForm extends StatelessWidget {
   final VehicleKind kind;
   final bool approved;
   final ValueChanged<VehicleKind> onKindChanged;
+  final ValueChanged<String> onColorChanged;
+  final bool vehiclePhotoReady;
   final TextEditingController model;
   final TextEditingController color;
   final TextEditingController plate;
@@ -117,9 +121,10 @@ class _VehicleForm extends StatelessWidget {
                 ),
               )
               .toList(),
-          // Vehicle type is fixed after sign-up; only support can change it.
-          onChanged: null,
-          disabledHint: Text(tr(kind.displayModel), style: AppTextStyles.input),
+          // Changing type asks for a plate photo and goes to admin review.
+          onChanged: (v) {
+            if (v != null) onKindChanged(v);
+          },
         ),
         const SizedBox(height: 12),
         AppTextField(
@@ -129,33 +134,43 @@ class _VehicleForm extends StatelessWidget {
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 12),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: AppTextField(
-                controller: color,
-                label: tr('Color'),
-                textInputAction: TextInputAction.next,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: AppTextField(
-                controller: plate,
-                label: tr('Plate'),
-                required: true,
-                readOnly: !plateUnlocked,
-                textInputAction: TextInputAction.done,
-                suffix: IconButton(
-                  icon: const Icon(Icons.edit_outlined, size: 20),
-                  onPressed: onUnlockPlate,
-                ),
-                onTap: plateUnlocked ? null : onUnlockPlate,
-              ),
-            ),
-          ],
+        _ColorPicker(value: color.text, onChanged: onColorChanged),
+        const SizedBox(height: 12),
+        AppTextField(
+          controller: plate,
+          label: tr('Plate'),
+          required: true,
+          readOnly: !plateUnlocked,
+          textInputAction: TextInputAction.done,
+          suffix: IconButton(
+            icon: const Icon(Icons.edit_outlined, size: 20),
+            onPressed: onUnlockPlate,
+          ),
+          onTap: plateUnlocked ? null : onUnlockPlate,
         ),
+        if (vehiclePhotoReady) ...[
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              const Icon(
+                Icons.check_circle_rounded,
+                color: AppColors.primary,
+                size: 18,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  tr('Vehicle photo with plate ready for review'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.primaryDeep,
+                    fontSize: 12,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
         if (plateHint != null) ...[
           const SizedBox(height: 4),
           Text(

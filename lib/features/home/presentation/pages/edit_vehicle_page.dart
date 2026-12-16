@@ -22,6 +22,7 @@ import '../widgets/profile_subpage_header.dart';
 
 part 'edit_vehicle_doc_tile.dart';
 part 'edit_vehicle_form.dart';
+part 'edit_vehicle_color_picker.dart';
 
 /// Figma "Your vehicle" — POST /driver/vehicle.
 class EditVehiclePage extends ConsumerStatefulWidget {
@@ -42,6 +43,8 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
   bool _saving = false;
   bool _hydrated = false;
   File? _document;
+  File? _vehicleImage;
+  VehicleKind? _approvedKind;
   String? _documentUrl;
 
   @override
@@ -66,6 +69,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
     final v = detail.vehicle;
     if (v == null) return;
     _kind = v.transportation;
+    _approvedKind = v.transportation;
     _model.text = v.model ?? '';
     _color.text = v.color ?? '';
     _plate.text = v.plateNumber ?? '';
@@ -94,8 +98,42 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
     );
   }
 
+  Future<void> _changeKind(VehicleKind v) async {
+    if (v == _kind) return;
+    if (v == _approvedKind) {
+      setState(() {
+        _kind = v;
+        _vehicleImage = null;
+      });
+      return;
+    }
+    final photo = await showVehicleSwitchDialog(context, v);
+    if (photo == null || !mounted) return;
+    setState(() {
+      _kind = v;
+      _vehicleImage = photo;
+      _plateUnlocked = true;
+    });
+  }
+
   Future<void> _save() async {
     if (!_formKey.currentState!.validate()) return;
+    final switching = _approvedKind != null && _kind != _approvedKind;
+    if (switching && _vehicleImage == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content:
+              Text(tr('Upload a vehicle photo that shows the plate number')),
+        ),
+      );
+      return;
+    }
+    if (switching && _kind == VehicleKind.car && _document == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tr('Upload the car registration document'))),
+      );
+      return;
+    }
     setState(() => _saving = true);
 
     try {
@@ -105,23 +143,38 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
         model: _model.text.trim(),
         plateNumber: _plate.text.trim(),
         color: _color.text.trim(),
+        vehicleImage: _vehicleImage,
         document: _document,
       );
 
-      ref.read(sharedPreferencesProvider).setString(
-            StorageKeys.driverVehicleKind,
-            _kind.apiCode,
-          );
+      final reviewed =
+          ref.read(driverProfileDetailProvider).valueOrNull?.verified == true;
+      // Approved drivers keep their current vehicle until the admin approves.
+      if (!reviewed) {
+        ref.read(sharedPreferencesProvider).setString(
+              StorageKeys.driverVehicleKind,
+              _kind.apiCode,
+            );
+      }
       ref.invalidate(driverVehicleKindProvider);
       ref.invalidate(driverProfileDetailProvider);
       ref.invalidate(driverProfileCardProvider);
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(tr('Vehicle changes saved'))),
+        SnackBar(
+          content: Text(
+            reviewed
+                ? tr(
+                    'Sent to the admin for review. Your current vehicle stays active until approval.',
+                  )
+                : tr('Vehicle changes saved'),
+          ),
+        ),
       );
       setState(() {
         _document = null;
+        _vehicleImage = null;
         _plateUnlocked = false;
       });
     } on ServerException catch (e) {
@@ -172,7 +225,10 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                           heroAsset: heroAsset,
                           kind: _kind,
                           approved: approved,
-                          onKindChanged: (v) => setState(() => _kind = v),
+                          onKindChanged: _changeKind,
+                          onColorChanged: (c) =>
+                              setState(() => _color.text = c),
+                          vehiclePhotoReady: _vehicleImage != null,
                           model: _model,
                           color: _color,
                           plate: _plate,

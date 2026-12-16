@@ -9,6 +9,8 @@ import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/helpers/image_source_sheet.dart';
 import '../../../../core/helpers/name_helpers.dart';
+import '../../../../core/helpers/uae_banks.dart';
+import '../../../../core/localization/tr.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';

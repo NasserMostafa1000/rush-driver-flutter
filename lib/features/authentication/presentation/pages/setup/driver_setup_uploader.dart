@@ -7,6 +7,7 @@ import '../../../../../core/errors/exceptions.dart';
 import '../../../domain/entities/driver_upload_paths.dart';
 import '../../../domain/entities/vehicle_kind.dart';
 import '../../../domain/repositories/driver_profile_repository.dart';
+import '../../providers/auth_providers.dart';
 import '../../providers/driver_profile_providers.dart';
 
 /// Orchestrates profile / docs / vehicle uploads and merges R2 DB paths.
@@ -20,11 +21,20 @@ class DriverSetupUploader {
 
   Future<DriverUploadPaths> saveStep1({
     required String name,
+    String? email,
     required String city,
     File? profilePhoto,
     required DriverUploadPaths current,
   }) async {
     await _repo.updateProfile(name: name, serviceArea: city);
+    // The account email (shown on the profile) lives on the user record.
+    final auth = await _ref
+        .read(authRepositoryProvider)
+        .updateProfile(name: name, email: email);
+    auth.fold(
+      (f) => throw ServerException(message: f.message),
+      (u) => _ref.read(authControllerProvider.notifier).updateCachedUser(u),
+    );
     if (profilePhoto == null) return current;
     final uploaded = await _repo.uploadDocuments(personalPhoto: profilePhoto);
     return current.merge(uploaded);

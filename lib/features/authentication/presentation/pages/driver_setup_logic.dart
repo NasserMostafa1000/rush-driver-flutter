@@ -166,9 +166,16 @@ abstract class _DriverSetupLogic extends ConsumerState<DriverSetupPage> {
       _toast(context.l10n.fieldRequired);
       return;
     }
+    final email = _email.text.trim();
+    if (email.isNotEmpty &&
+        !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
+      _toast(tr('Enter a valid email'));
+      return;
+    }
     await _run(() async {
       _paths = await _uploader.saveStep1(
         name: _name.text.trim(),
+        email: email.isEmpty ? null : email,
         city: _city,
         profilePhoto: _profilePhoto,
         current: _paths,
@@ -202,6 +209,10 @@ abstract class _DriverSetupLogic extends ConsumerState<DriverSetupPage> {
   Future<void> _finish() async {
     if (_nationalId.text.trim().isEmpty) {
       _toast(context.l10n.setupEnterNationalId);
+      return;
+    }
+    if (!isValidEmiratesId(_nationalId.text)) {
+      _toast(tr('Enter a valid Emirates ID: 15 digits starting with 784.'));
       return;
     }
     if (_uploadingIdDoc) {

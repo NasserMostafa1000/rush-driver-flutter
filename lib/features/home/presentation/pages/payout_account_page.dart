@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/context_extensions.dart';
+import '../../../../core/helpers/uae_banks.dart';
 import '../../../../core/localization/tr.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../authentication/presentation/providers/driver_profile_providers.dart';
@@ -141,20 +142,16 @@ class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
                       validator: (v) {
                         final t = (v ?? '').replaceAll(' ', '');
                         if (t.isEmpty) return context.l10n.fieldRequired;
-                        if (t.length < 15) return tr('Enter a valid IBAN');
+                        if (!isValidIban(t)) {
+                          return tr(
+                            'Enter a valid IBAN (UAE: AE followed by 21 digits)',
+                          );
+                        }
                         return null;
                       },
                     ),
                     const SizedBox(height: 16),
-                    _Field(
-                      label: tr('Bank Name'),
-                      hint: tr('Name'),
-                      icon: Icons.account_balance_outlined,
-                      controller: _bank,
-                      validator: (v) => (v ?? '').trim().isEmpty
-                          ? context.l10n.fieldRequired
-                          : null,
-                    ),
+                    _BankField(controller: _bank),
                   ],
                   const SizedBox(height: 32),
                   SizedBox(
@@ -310,6 +307,161 @@ class _CircleBtn extends StatelessWidget {
           border: Border.all(color: const Color(0xFFE5E7E2)),
         ),
         child: Icon(icon, size: 20, color: AppColors.grey900),
+      ),
+    );
+  }
+}
+
+/// Bank name with live suggestions (logo + name) for UAE banks.
+class _BankField extends StatefulWidget {
+  const _BankField({required this.controller});
+
+  final TextEditingController controller;
+
+  @override
+  State<_BankField> createState() => _BankFieldState();
+}
+
+class _BankFieldState extends State<_BankField> {
+  final _focus = FocusNode();
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const border = OutlineInputBorder(
+      borderRadius: BorderRadius.all(Radius.circular(10)),
+      borderSide: BorderSide(color: Color(0xFFE5E7E2)),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          tr('Bank Name'),
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+            color: Color(0xFF171717),
+          ),
+        ),
+        const SizedBox(height: 5),
+        LayoutBuilder(
+          builder: (context, box) => RawAutocomplete<UaeBank>(
+            textEditingController: widget.controller,
+            focusNode: _focus,
+            displayStringForOption: (b) => b.name,
+            optionsBuilder: (value) {
+              final q = value.text.trim().toLowerCase();
+              if (q.isEmpty) return kUaeBanks.take(6);
+              return kUaeBanks.where(
+                (b) =>
+                    b.name.toLowerCase().contains(q) ||
+                    b.domain.toLowerCase().contains(q),
+              );
+            },
+            fieldViewBuilder: (context, ctrl, focus, onSubmit) {
+              final match = kUaeBanks
+                  .where((b) => b.name == ctrl.text.trim())
+                  .firstOrNull;
+              return TextFormField(
+                controller: ctrl,
+                focusNode: focus,
+                validator: (v) => (v ?? '').trim().isEmpty
+                    ? context.l10n.fieldRequired
+                    : null,
+                style: const TextStyle(fontSize: 14, color: Color(0xFF171717)),
+                decoration: InputDecoration(
+                  hintText: tr('Start typing your bank name'),
+                  hintStyle:
+                      const TextStyle(fontSize: 12, color: Color(0xFF898989)),
+                  prefixIcon: match == null
+                      ? const Icon(
+                          Icons.account_balance_outlined,
+                          size: 20,
+                          color: Color(0xFF6B9608),
+                        )
+                      : Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: _BankLogo(bank: match, size: 22),
+                        ),
+                  filled: true,
+                  fillColor: AppColors.white,
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 15,
+                  ),
+                  border: border,
+                  enabledBorder: border,
+                  focusedBorder: border.copyWith(
+                    borderSide: const BorderSide(color: Color(0xFF6B9608)),
+                  ),
+                ),
+              );
+            },
+            optionsViewBuilder: (context, onSelected, options) => Align(
+              alignment: AlignmentDirectional.topStart,
+              child: Material(
+                elevation: 6,
+                borderRadius: BorderRadius.circular(12),
+                color: AppColors.white,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: 260,
+                    maxWidth: box.maxWidth,
+                  ),
+                  child: ListView(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    shrinkWrap: true,
+                    children: [
+                      for (final b in options)
+                        ListTile(
+                          dense: true,
+                          leading: _BankLogo(bank: b, size: 28),
+                          title: Text(
+                            b.name,
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          onTap: () => onSelected(b),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _BankLogo extends StatelessWidget {
+  const _BankLogo({required this.bank, required this.size});
+
+  final UaeBank bank;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: Image.network(
+        bank.logoUrl,
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => Icon(
+          Icons.account_balance_outlined,
+          size: size * 0.8,
+          color: const Color(0xFF6B9608),
+        ),
       ),
     );
   }
