@@ -21,7 +21,6 @@ class PayoutAccountPage extends ConsumerStatefulWidget {
 
 class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
   final _form = GlobalKey<FormState>();
-  final _holder = TextEditingController();
   final _iban = TextEditingController();
   final _bank = TextEditingController();
   final _ziina = TextEditingController();
@@ -30,7 +29,6 @@ class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
 
   @override
   void dispose() {
-    _holder.dispose();
     _iban.dispose();
     _bank.dispose();
     _ziina.dispose();
@@ -54,7 +52,6 @@ class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
         await repo.updateProfile(ziinaPaymentLink: _ziina.text.trim());
       } else {
         await repo.updateProfile(
-          name: _holder.text.trim().isEmpty ? null : _holder.text.trim(),
           bankName: _bank.text.trim(),
           iban: _iban.text.replaceAll(' ', '').toUpperCase(),
         );
@@ -136,13 +133,6 @@ class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
                       },
                     )
                   else ...[
-                    _Field(
-                      label: tr('Account Holder Name'),
-                      hint: tr('Name'),
-                      icon: Icons.person_outline_rounded,
-                      controller: _holder,
-                    ),
-                    const SizedBox(height: 16),
                     _Field(
                       label: 'IBAN',
                       hint: 'AE** **** **** ****',
