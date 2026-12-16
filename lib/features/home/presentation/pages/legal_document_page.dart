@@ -78,24 +78,32 @@ class LegalDocumentPage extends ConsumerWidget {
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: EdgeInsets.fromLTRB(20, 8, 20, 24 + bottom),
                       children: [
-                        Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: Icon(
-                            doc == 'privacy'
-                                ? Icons.shield_outlined
-                                : Icons.assignment_turned_in_outlined,
-                            size: 64,
-                            color: AppColors.primary.withValues(alpha: 0.85),
-                          ),
-                        ),
-                        Text(
-                          content.title.isEmpty ? chromeTitle : content.title,
-                          style: const TextStyle(
-                            fontSize: 24,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.grey900,
-                            height: 1.2,
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                content.title.isEmpty
+                                    ? chromeTitle
+                                    : content.title,
+                                style: const TextStyle(
+                                  fontSize: 24,
+                                  fontWeight: FontWeight.w700,
+                                  color: AppColors.grey900,
+                                  height: 1.2,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Image.asset(
+                              doc == 'privacy'
+                                  ? 'assets/images/branding/privacy_shield.png'
+                                  : 'assets/images/branding/terms_clipboard.png',
+                              width: 96,
+                              height: 96,
+                              fit: BoxFit.contain,
+                            ),
+                          ],
                         ),
                         if (content.noticeLabel.isNotEmpty) ...[
                           const SizedBox(height: 10),
