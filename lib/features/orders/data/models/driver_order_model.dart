@@ -87,6 +87,11 @@ abstract final class DriverOrderModel {
       paymentMethod: Json.toStringOrNull(json['payment_method']),
       payer: Json.toStringOrNull(json['payer']),
       total: json['total'] == null ? null : Json.toDouble(json['total']),
+      appCommission: json['app_commission'] == null
+          ? null
+          : Json.toDouble(json['app_commission']),
+      rushFee: Json.toDouble(json['rush_fee']),
+      tipAmount: Json.toDouble(json['tip_amount']),
       isRush: json['is_rush'] == true,
       queuePosition: json['queue_position'] == null
           ? null

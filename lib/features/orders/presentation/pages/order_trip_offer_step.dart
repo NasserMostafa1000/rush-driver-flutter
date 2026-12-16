@@ -151,24 +151,7 @@ class _OfferStepState extends State<_OfferStep> {
             color: soft,
             borderRadius: BorderRadius.circular(20),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  tr('Net driver earnings'),
-                  style: const TextStyle(fontSize: 12, color: muted),
-                ),
-              ),
-              Text(
-                o.earning == null ? '—' : Formatters.money(o.earning!),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: ink,
-                ),
-              ),
-            ],
-          ),
+          child: _EarningsBreakdown(order: o),
         ),
         const SizedBox(height: 24),
         Row(
@@ -344,6 +327,97 @@ class _Metric extends StatelessWidget {
             height: 1.4,
           ),
         ),
+      ],
+    );
+  }
+}
+
+/// What the customer paid, what RUSH keeps, and what the driver nets.
+class _EarningsBreakdown extends StatelessWidget {
+  const _EarningsBreakdown({required this.order});
+
+  final DriverOrder order;
+
+  @override
+  Widget build(BuildContext context) {
+    const ink = Color(0xFF183A17);
+    const muted = Color(0xFF71806B);
+    final o = order;
+    final total = o.total;
+    final commission = o.appCommission ?? 0;
+    final net = o.earning ??
+        (total == null
+            ? null
+            : (total - commission - o.rushFee).clamp(0, double.infinity));
+
+    Widget line(String label, String value, {Color color = muted}) => Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: const TextStyle(fontSize: 12, color: muted),
+                ),
+              ),
+              Text(value, style: TextStyle(fontSize: 12, color: color)),
+            ],
+          ),
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (total != null) ...[
+          line(tr('Customer pays'), Formatters.money(total), color: ink),
+          if (commission > 0)
+            line(tr('App commission'), '− ${Formatters.money(commission)}'),
+          if (o.rushFee > 0)
+            line(
+              tr('Rush In Minutes fee'),
+              '− ${Formatters.money(o.rushFee)}',
+            ),
+          const Divider(height: 14, thickness: 1, color: Color(0xFFE3EBDD)),
+        ],
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                tr('Net driver earnings'),
+                style: const TextStyle(fontSize: 12, color: muted),
+              ),
+            ),
+            Text(
+              net == null ? '—' : Formatters.money(net.toDouble()),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
+          ],
+        ),
+        if (o.tipAmount > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              trf('Includes a {t} tip from the customer', {
+                't': Formatters.money(o.tipAmount),
+              }),
+              style: const TextStyle(fontSize: 10, color: muted),
+            ),
+          ),
+        if (o.paymentMethod == 'cash' && commission + o.rushFee > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Text(
+              trf(
+                'Cash order: you keep the cash and {f} is deducted from your wallet.',
+                {'f': Formatters.money(commission + o.rushFee)},
+              ),
+              style: const TextStyle(fontSize: 10, color: muted),
+            ),
+          ),
       ],
     );
   }

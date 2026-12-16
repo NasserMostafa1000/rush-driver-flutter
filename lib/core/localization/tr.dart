@@ -138,6 +138,12 @@ const Map<String, String> _ar = {
   'I’ve arrived at pickup': 'وصلت لمكان الاستلام',
   'I’ve arrived at delivery': 'وصلت لمكان التسليم',
   'Net driver earnings': 'صافي أرباح السائق',
+  'Customer pays': 'المبلغ المدفوع من العميل',
+  'App commission': 'عمولة التطبيق',
+  'Rush In Minutes fee': 'رسوم Rush In Minutes',
+  'Includes a {t} tip from the customer': 'يشمل إكرامية {t} من العميل',
+  'Cash order: you keep the cash and {f} is deducted from your wallet.':
+      'طلب كاش: تحتفظ بالمبلغ نقدًا ويُخصم {f} من محفظتك.',
   'Loyalty Point': 'نقاط الولاء',
   'I agree to the Driver ': 'أوافق على ',
   'Terms & Conditions': 'الشروط والأحكام للسائق',

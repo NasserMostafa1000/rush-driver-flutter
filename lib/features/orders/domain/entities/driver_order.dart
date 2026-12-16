@@ -75,6 +75,9 @@ class DriverOrder extends Equatable {
     this.paymentMethod,
     this.payer,
     this.total,
+    this.appCommission,
+    this.rushFee = 0,
+    this.tipAmount = 0,
     this.isRush = false,
     this.queuePosition,
   });
@@ -114,6 +117,15 @@ class DriverOrder extends Equatable {
   /// sender | receiver.
   final String? payer;
   final double? total;
+
+  /// App commission kept by RUSH on this order.
+  final double? appCommission;
+
+  /// Flat Rush In Minutes fee kept by RUSH (0 for standard).
+  final double rushFee;
+
+  /// Customer tip (part of [total], paid to the driver).
+  final double tipAmount;
 
   bool get paidOnline => paymentMethod == 'card';
   bool get receiverPays => payer == 'receiver';
