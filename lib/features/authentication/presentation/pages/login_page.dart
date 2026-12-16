@@ -242,6 +242,20 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         ),
                       ),
                     ),
+                    Center(
+                      child: TextButton(
+                        onPressed: () =>
+                            context.push(RoutePaths.recoverAccount),
+                        child: Text(
+                          tr('Lost access to your account?'),
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: AppColors.grey700,
+                            decoration: TextDecoration.underline,
+                          ),
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),

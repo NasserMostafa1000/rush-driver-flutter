@@ -282,22 +282,100 @@ const Map<String, String> _ar = {
   'Upload photo': 'رفع صورة',
   'Cancel': 'إلغاء',
   'I arrived and the sender is not there': 'وصلت والمرسل غير موجود',
-  'Call or message the sender from the order screen. Wait a few minutes; if you still cannot reach them, contact support before leaving.': 'اتصل أو راسل المرسل من شاشة الطلب. انتظر بضع دقائق، وإذا لم تتمكن من الوصول إليه تواصل مع الدعم قبل المغادرة.',
+  'Call or message the sender from the order screen. Wait a few minutes; if you still cannot reach them, contact support before leaving.':
+      'اتصل أو راسل المرسل من شاشة الطلب. انتظر بضع دقائق، وإذا لم تتمكن من الوصول إليه تواصل مع الدعم قبل المغادرة.',
   'The receiver is not answering': 'المستلم لا يرد',
-  'The app starts a waiting timer when you arrive. Keep trying to call. When the timer ends you can return the package from the order screen.': 'يبدأ التطبيق عدّاد انتظار عند وصولك. استمر في الاتصال، وعند انتهاء العدّاد يمكنك إرجاع الشحنة من شاشة الطلب.',
+  'The app starts a waiting timer when you arrive. Keep trying to call. When the timer ends you can return the package from the order screen.':
+      'يبدأ التطبيق عدّاد انتظار عند وصولك. استمر في الاتصال، وعند انتهاء العدّاد يمكنك إرجاع الشحنة من شاشة الطلب.',
   'The receiver did not get the OTP code': 'المستلم لم يصله كود التحقق',
-  'Tap "Resend OTP" on the confirm delivery screen. The code is sent by SMS to the receiver phone on the order.': 'اضغط "إعادة إرسال الكود" في شاشة تأكيد التسليم. يُرسل الكود برسالة SMS إلى رقم المستلم المسجّل في الطلب.',
-  'The package is damaged or different from the order': 'الشحنة تالفة أو مختلفة عن الطلب',
-  'Do not pick it up. Take a photo and contact support from this page so we can check it with the customer.': 'لا تستلمها. التقط صورة وتواصل مع الدعم من هذه الصفحة لنراجع الأمر مع العميل.',
+  'Tap "Resend OTP" on the confirm delivery screen. The code is sent by SMS to the receiver phone on the order.':
+      'اضغط "إعادة إرسال الكود" في شاشة تأكيد التسليم. يُرسل الكود برسالة SMS إلى رقم المستلم المسجّل في الطلب.',
+  'The package is damaged or different from the order':
+      'الشحنة تالفة أو مختلفة عن الطلب',
+  'Do not pick it up. Take a photo and contact support from this page so we can check it with the customer.':
+      'لا تستلمها. التقط صورة وتواصل مع الدعم من هذه الصفحة لنراجع الأمر مع العميل.',
   'How do I take the delivery photo?': 'كيف ألتقط صورة التسليم؟',
-  'On the delivery step tap the camera box, take a clear photo of the package at the door, then tap Confirm Delivery.': 'في خطوة التسليم اضغط على مربع الكاميرا، والتقط صورة واضحة للشحنة عند الباب، ثم اضغط تأكيد التسليم.',
+  'On the delivery step tap the camera box, take a clear photo of the package at the door, then tap Confirm Delivery.':
+      'في خطوة التسليم اضغط على مربع الكاميرا، والتقط صورة واضحة للشحنة عند الباب، ثم اضغط تأكيد التسليم.',
   'Enter a valid email': 'أدخل بريدًا إلكترونيًا صحيحًا',
-  'Enter a valid Emirates ID: 15 digits starting with 784.': 'أدخل رقم هوية إماراتية صحيح: 15 رقمًا يبدأ بـ 784.',
-  'Enter a valid IBAN (UAE: AE followed by 21 digits)': 'أدخل رقم آيبان صحيح (الإمارات: AE ثم 21 رقمًا)',
+  'Enter a valid Emirates ID: 15 digits starting with 784.':
+      'أدخل رقم هوية إماراتية صحيح: 15 رقمًا يبدأ بـ 784.',
+  'Enter a valid IBAN (UAE: AE followed by 21 digits)':
+      'أدخل رقم آيبان صحيح (الإمارات: AE ثم 21 رقمًا)',
   'Start typing your bank name': 'ابدأ بكتابة اسم البنك',
-  'Vehicle photo with plate ready for review': 'صورة المركبة باللوحة جاهزة للمراجعة',
-  'Upload a vehicle photo that shows the plate number': 'ارفع صورة للمركبة يظهر فيها رقم اللوحة',
+  'Vehicle photo with plate ready for review':
+      'صورة المركبة باللوحة جاهزة للمراجعة',
+  'Upload a vehicle photo that shows the plate number':
+      'ارفع صورة للمركبة يظهر فيها رقم اللوحة',
   'Upload the car registration document': 'ارفع رخصة السيارة',
   'Sent to the admin for review. Your current vehicle stays active until approval.':
       'تم الإرسال للإدارة للمراجعة. تبقى مركبتك الحالية فعّالة حتى الموافقة.',
+  'Something went wrong. Please try again.': 'حدث خطأ. حاول مرة أخرى.',
+  'Delete account': 'حذف الحساب',
+  'Code sent by SMS': 'تم إرسال الكود برسالة SMS',
+  'Your account was deleted': 'تم حذف حسابك',
+  'Wallet balance': 'رصيد المحفظة',
+  'Pending payouts': 'السحوبات المعلّقة',
+  'Loyalty points': 'نقاط الولاء',
+  'Delivered orders history': 'سجل الطلبات المسلّمة',
+  'Your documents, vehicle and payout accounts':
+      'مستنداتك ومركبتك وحسابات السحب',
+  'Your ratings and earnings history': 'تقييماتك وسجل أرباحك',
+  'Deleting your account is permanent. You will not be able to sign in again with this account, and everything below is lost.':
+      'حذف الحساب نهائي. لن تتمكن من الدخول بهذا الحساب مرة أخرى، وستفقد كل ما يلي.',
+  'What you will lose': 'ما ستفقده',
+  'You cannot delete your account yet:': 'لا يمكنك حذف حسابك الآن:',
+  'Finish or hand over your active orders first': 'أنهِ طلباتك الحالية أولًا',
+  'Settle the amount you owe Rush first': 'سدّد المبلغ المستحق لراش أولًا',
+  'Wait for your pending payout to finish': 'انتظر حتى يكتمل السحب المعلّق',
+  'Why are you leaving? (optional)': 'لماذا تغادر؟ (اختياري)',
+  'Enter your password': 'أدخل كلمة المرور',
+  'We will send a code by SMS to': 'سنرسل كودًا برسالة SMS إلى',
+  'SMS code': 'كود الرسالة',
+  'Send code': 'إرسال الكود',
+  'I understand this cannot be undone': 'أفهم أن هذا لا يمكن التراجع عنه',
+  'Delete my account permanently': 'احذف حسابي نهائيًا',
+  'Keep my account': 'الإبقاء على حسابي',
+  'Lost access to your account?': 'فقدت الوصول إلى حسابك؟',
+  'Recover your account': 'استرجاع الحساب',
+  'We emailed you a 6-digit code': 'أرسلنا لك كودًا من 6 أرقام على البريد',
+  'Lost access to your number?': 'فقدت رقم هاتفك؟',
+  'Enter the phone number your account is registered with.':
+      'أدخل رقم الهاتف المسجّل به حسابك.',
+  'Old phone number': 'رقم الهاتف القديم',
+  'Request under review': 'الطلب قيد المراجعة',
+  'You already have a recovery request waiting for the admin. We will email you the decision.':
+      'لديك طلب استرجاع بانتظار الإدارة. سنرسل لك القرار على البريد.',
+  'How do you want to verify?': 'كيف تريد التحقق؟',
+  'Choose one way to prove the account is yours.':
+      'اختر طريقة لإثبات أن الحساب لك.',
+  'By email': 'عن طريق البريد',
+  'Code to': 'كود إلى',
+  'By emergency phone': 'عن طريق هاتف الطوارئ',
+  'SMS to': 'رسالة إلى',
+  'By Emirates ID and selfie': 'بالهوية الإماراتية وصورة سيلفي',
+  'Photo of your ID and a live photo of your face':
+      'صورة هويتك وصورة حية لوجهك',
+  'Verify by email': 'التحقق بالبريد',
+  'We will send a code to': 'سنرسل كودًا إلى',
+  'Email code': 'كود البريد',
+  'Verify by emergency phone': 'التحقق بهاتف الطوارئ',
+  'Type the full emergency number that ends like':
+      'اكتب رقم الطوارئ كاملًا الذي ينتهي بـ',
+  'Emergency phone number': 'رقم هاتف الطوارئ',
+  'Verify your identity': 'تحقق من هويتك',
+  'The admin compares these with the documents on your account.':
+      'ستقارنها الإدارة بالمستندات المسجّلة في حسابك.',
+  'Front of your Emirates ID': 'وجه الهوية الإماراتية',
+  'Take a live selfie (camera only)': 'التقط صورة سيلفي حية (بالكاميرا فقط)',
+  'Your new phone number': 'رقم هاتفك الجديد',
+  'If the admin approves, your account moves to this number.':
+      'عند موافقة الإدارة، سينتقل حسابك إلى هذا الرقم.',
+  'New phone number': 'رقم الهاتف الجديد',
+  'Email for the decision (optional)': 'بريد لاستلام القرار (اختياري)',
+  'Send request': 'إرسال الطلب',
+  'Request sent': 'تم إرسال الطلب',
+  'The admin will review it and we will email you the decision. After approval, sign in with your new number.':
+      'ستراجعه الإدارة وسنرسل لك القرار على البريد. بعد الموافقة سجّل الدخول برقمك الجديد.',
+  'Back to sign in': 'العودة لتسجيل الدخول',
 };

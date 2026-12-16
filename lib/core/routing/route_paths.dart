@@ -23,6 +23,8 @@ abstract final class RoutePaths {
   static const String loyaltyPoints = '/loyalty-points';
   static const String terms = '/terms';
   static const String privacy = '/privacy';
+  static const String deleteAccount = '/delete-account';
+  static const String recoverAccount = '/recover-account';
   static const String trip = '/trip/:orderId';
 
   static String tripPath(String orderId, {bool fromOffer = false}) =>

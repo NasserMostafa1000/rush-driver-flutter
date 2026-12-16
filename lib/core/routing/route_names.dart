@@ -24,4 +24,6 @@ abstract final class RouteNames {
   static const String loyaltyPoints = 'loyaltyPoints';
   static const String terms = 'terms';
   static const String privacy = 'privacy';
+  static const String deleteAccount = 'deleteAccount';
+  static const String recoverAccount = 'recoverAccount';
 }

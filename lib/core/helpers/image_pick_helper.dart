@@ -23,4 +23,15 @@ abstract final class ImagePickHelper {
     );
     return x == null ? null : File(x.path);
   }
+
+  /// Live selfie: camera only (front lens), never the gallery.
+  static Future<File?> selfie() async {
+    final x = await _picker.pickImage(
+      source: ImageSource.camera,
+      preferredCameraDevice: CameraDevice.front,
+      imageQuality: 85,
+      maxWidth: 1600,
+    );
+    return x == null ? null : File(x.path);
+  }
 }

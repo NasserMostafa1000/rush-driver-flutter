@@ -194,6 +194,14 @@ class ProfilePage extends ConsumerWidget {
                       ),
                     ),
                   ),
+                  const SizedBox(height: 4),
+                  TextButton(
+                    onPressed: () => context.push(RoutePaths.deleteAccount),
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.error,
+                    ),
+                    child: Text(tr('Delete account')),
+                  ),
                   const SizedBox(height: 14),
                   Text(
                     l10n.profileAppVersion('2.4.0'),

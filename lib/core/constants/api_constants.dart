@@ -15,6 +15,11 @@ abstract final class ApiConstants {
   static const String phoneCheck = '/auth/phone/check';
   static const String logout = '/auth/logout';
   static const String me = '/auth/me';
+  static const String accountDeletionSummary = '/auth/account/deletion-summary';
+  static const String accountDelete = '/auth/account/delete';
+  static const String recoveryOptions = '/auth/recovery/options';
+  static const String recoveryEmailCode = '/auth/recovery/email-code';
+  static const String recovery = '/auth/recovery';
   static const String realtime = '/auth/realtime';
   static const String broadcastingAuth = '/auth/broadcasting/auth';
   static const String language = '/auth/language';
@@ -30,6 +35,7 @@ abstract final class ApiConstants {
   static const String driverSubmit = '/driver/submit';
   static const String driverOnline = '/driver/online';
   static const String driverStatus = '/driver/status';
+
   /// Shared auth location endpoint (also used for customer live tracking).
   static const String driverLocation = '/auth/location';
   static const String driverOrders = '/driver/orders';

@@ -1,3 +1,5 @@
+import '../../features/account/presentation/delete_account_page.dart';
+import '../../features/account/presentation/recover_account_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -150,6 +152,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           audience: 'driver',
           doc: 'privacy',
         ),
+      ),
+      GoRoute(
+        path: RoutePaths.deleteAccount,
+        name: RouteNames.deleteAccount,
+        builder: (context, state) => const DeleteAccountPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.recoverAccount,
+        name: RouteNames.recoverAccount,
+        builder: (context, state) => const RecoverAccountPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
