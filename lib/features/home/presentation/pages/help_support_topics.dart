@@ -19,16 +19,14 @@ class _HelpTopics extends StatelessWidget {
             _HelpTile(
               icon: Icons.send_outlined,
               title: tr('Delivery & pickup'),
-              onTap: () => onTicket(
-                issueType: 'delivery',
-                subject: tr('Delivery & pickup help'),
-              ),
+              onTap: () => _showDeliveryHelp(context),
             ),
             const SizedBox(height: 10),
             _HelpTile(
               icon: Icons.account_balance_wallet_outlined,
               title: tr('Earnings & withdrawals'),
-              onTap: () => context.push(RoutePaths.earnings),
+              // Earnings is a bottom-nav tab: switch to it (push rendered blank).
+              onTap: () => context.go(RoutePaths.earnings),
             ),
             const SizedBox(height: 10),
             _HelpTile(
@@ -194,4 +192,101 @@ class _HelpTile extends StatelessWidget {
           const Icon(Icons.chevron_right_rounded, color: AppColors.grey400),
     );
   }
+}
+
+const List<(String, String)> _deliveryFaq = [
+  (
+    'I arrived and the sender is not there',
+    'Call or message the sender from the order screen. Wait a few minutes; if you still cannot reach them, contact support before leaving.',
+  ),
+  (
+    'The receiver is not answering',
+    'The app starts a waiting timer when you arrive. Keep trying to call. When the timer ends you can return the package from the order screen.',
+  ),
+  (
+    'The receiver did not get the OTP code',
+    'Tap "Resend OTP" on the confirm delivery screen. The code is sent by SMS to the receiver phone on the order.',
+  ),
+  (
+    'The package is damaged or different from the order',
+    'Do not pick it up. Take a photo and contact support from this page so we can check it with the customer.',
+  ),
+  (
+    'How do I take the delivery photo?',
+    'On the delivery step tap the camera box, take a clear photo of the package at the door, then tap Confirm Delivery.',
+  ),
+];
+
+void _showDeliveryHelp(BuildContext context) {
+  showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: AppColors.white,
+    shape: const RoundedRectangleBorder(
+      borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+    ),
+    builder: (ctx) => DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.75,
+      maxChildSize: 0.92,
+      builder: (ctx, scroll) => ListView(
+        controller: scroll,
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+        children: [
+          Center(
+            child: Container(
+              width: 40,
+              height: 4,
+              decoration: BoxDecoration(
+                color: AppColors.grey300,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            tr('Delivery & pickup'),
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w700,
+              color: AppColors.primaryDeep,
+            ),
+          ),
+          const SizedBox(height: 12),
+          for (final (q, a) in _deliveryFaq)
+            Container(
+              margin: const EdgeInsets.only(bottom: 10),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: AppColors.grey200),
+              ),
+              child: Theme(
+                data: Theme.of(ctx).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  title: Text(
+                    tr(q),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                      color: AppColors.black,
+                    ),
+                  ),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      tr(a),
+                      style: const TextStyle(
+                        color: AppColors.grey600,
+                        height: 1.4,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    ),
+  );
 }
