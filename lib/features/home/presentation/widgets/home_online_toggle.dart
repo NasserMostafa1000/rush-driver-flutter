@@ -40,41 +40,60 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
     final online = ref.watch(onlineStatusProvider) && !onOrder;
 
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+      height: 44,
+      margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.grey200),
-        boxShadow: [
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFFE5E7E2)),
+        boxShadow: const [
           BoxShadow(
-            color: AppColors.black.withValues(alpha: 0.04),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Color(0x0A244700),
+            blurRadius: 8,
+            offset: Offset(0, 4),
           ),
         ],
       ),
       child: Row(
         children: [
-          Container(
-            width: 10,
-            height: 10,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: online ? AppColors.success : AppColors.grey400,
-            ),
-          ),
-          const SizedBox(width: 10),
           Expanded(
             child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  online ? l10n.homeYoureOnline : l10n.homeYoureOffline,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 15,
-                    color: AppColors.grey900,
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  decoration: BoxDecoration(
+                    color: online
+                        ? const Color(0xFFEAF5D8)
+                        : const Color(0xFFF1F2EF),
+                    borderRadius: BorderRadius.circular(100),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 8,
+                        height: 8,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: online
+                              ? const Color(0xFF65A30D)
+                              : AppColors.grey400,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        online ? l10n.homeYoureOnline : l10n.homeYoureOffline,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                          height: 1.2,
+                          color: Color(0xFF183A17),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 2),
@@ -84,10 +103,11 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
                           ? l10n.homeNearbyOffers(offerCount)
                           : l10n.homeOnlineHint)
                       : (onOrder ? l10n.homeBusyHint : l10n.homeOfflineHint),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.grey500,
-                    fontWeight: FontWeight.w500,
+                    fontSize: 10,
+                    color: Color(0xFF71806B),
                   ),
                 ),
               ],

@@ -18,7 +18,7 @@ class HomeQueueCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final all = [current, ...queued];
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
       decoration: BoxDecoration(
         color: AppColors.white,

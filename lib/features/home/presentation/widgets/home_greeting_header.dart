@@ -33,70 +33,68 @@ class HomeGreetingHeader extends ConsumerWidget {
         : AssetPaths.homeVehicleCar;
 
     return Container(
-      width: double.infinity,
-      clipBehavior: Clip.none,
-      padding: const EdgeInsets.fromLTRB(16, 8, 4, 0),
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            AppColors.primarySoft,
-            AppColors.primarySoft,
-            AppColors.white,
-          ],
-          stops: [0.0, 0.72, 1.0],
-        ),
+      height: 104,
+      margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 9),
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF0F6E7),
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0A244700),
+            blurRadius: 16,
+            offset: Offset(0, 4),
+          ),
+        ],
       ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 22, left: 4),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    l10n.homeLetsGetMoving,
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.1,
-                      color: AppColors.primaryDeep.withValues(alpha: 0.75),
-                    ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeLetsGetMoving,
+                  style: const TextStyle(
+                    fontSize: 9,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 1,
+                    color: Color(0xFF65A30D),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.homeGreeting(_period(context), name),
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w900,
-                      height: 1.15,
-                      color: AppColors.primaryDeep,
-                    ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.homeGreeting(_period(context), name),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                    color: Color(0xFF183A17),
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    l10n.homeGreetingHint,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      height: 1.35,
-                      color: AppColors.grey500,
-                      fontWeight: FontWeight.w500,
-                    ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l10n.homeGreetingHint,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: Color(0xFF71806B),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
           SizedBox(
-            width: 200,
-            height: 156,
+            width: 123,
+            height: 90,
             child: Image.asset(
               asset,
               fit: BoxFit.contain,
-              alignment: Alignment.bottomCenter,
               filterQuality: FilterQuality.high,
               isAntiAlias: true,
               gaplessPlayback: true,
@@ -104,7 +102,7 @@ class HomeGreetingHeader extends ConsumerWidget {
                 kind == VehicleKind.motorcycle
                     ? Icons.two_wheeler_rounded
                     : Icons.directions_car_filled_rounded,
-                size: 88,
+                size: 56,
                 color: AppColors.primary,
               ),
             ),

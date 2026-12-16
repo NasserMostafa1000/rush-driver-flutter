@@ -20,7 +20,7 @@ class HomeBottomNav extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final l10n = context.l10nFor(locale);
     final items = [
-      (Icons.home_rounded, l10n.navHome),
+      (Icons.home_outlined, l10n.navHome),
       (Icons.assignment_outlined, l10n.navOrders),
       (Icons.account_balance_wallet_outlined, l10n.navEarnings),
       (Icons.person_outline_rounded, l10n.navProfile),
@@ -29,14 +29,23 @@ class HomeBottomNav extends ConsumerWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-        child: Material(
-          color: AppColors.white,
-          elevation: 10,
-          shadowColor: AppColors.black.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(28),
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+        child: Container(
+          height: 65,
+          decoration: BoxDecoration(
+            color: AppColors.white,
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(color: const Color(0xFFE3EBDD)),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x0A244700),
+                blurRadius: 16,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            padding: const EdgeInsets.all(5),
             child: Row(
               children: [
                 for (var i = 0; i < items.length; i++)
@@ -74,29 +83,33 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(100),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 8),
+        margin: const EdgeInsets.symmetric(horizontal: 1.5),
+        alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: selected ? AppColors.primarySoft : Colors.transparent,
-          borderRadius: BorderRadius.circular(20),
+          color: selected ? const Color(0xFFF0F6E7) : Colors.transparent,
+          borderRadius: BorderRadius.circular(100),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
               icon,
-              size: 22,
-              color: selected ? AppColors.primaryDeep : AppColors.grey500,
+              size: 20,
+              color:
+                  selected ? const Color(0xFF245501) : const Color(0xFF71806B),
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: TextStyle(
-                fontSize: 11,
-                fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
-                color: selected ? AppColors.primaryDeep : AppColors.grey500,
+                fontSize: 9,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected
+                    ? const Color(0xFF245501)
+                    : const Color(0xFF71806B),
               ),
             ),
           ],

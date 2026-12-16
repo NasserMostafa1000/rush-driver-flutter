@@ -30,7 +30,7 @@ class HomePage extends ConsumerWidget {
     ref.watch(driverLocationHeartbeatProvider);
 
     return ColoredBox(
-      color: AppColors.white,
+      color: const Color(0xFFF8FBF6),
       child: RefreshIndicator(
         onRefresh: () => ref.read(homeOrdersProvider.notifier).refresh(),
         child: CustomScrollView(
@@ -38,7 +38,6 @@ class HomePage extends ConsumerWidget {
           slivers: [
             const SliverToBoxAdapter(child: HomeTopBar()),
             const SliverToBoxAdapter(child: HomeGreetingHeader()),
-            const SliverToBoxAdapter(child: SizedBox(height: 4)),
             const SliverToBoxAdapter(child: HomeOnlineToggle()),
             const SliverToBoxAdapter(child: HomeMapPreview()),
             if (orders.active != null)
