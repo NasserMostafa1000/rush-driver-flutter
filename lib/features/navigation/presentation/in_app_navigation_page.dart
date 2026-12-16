@@ -10,6 +10,7 @@ import '../../../core/localization/tr.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/map_marker_icons.dart';
 import '../data/routes_service.dart';
+import 'navigation_format.dart';
 
 /// Turn-by-turn navigation inside Rush (no external Google Maps).
 ///
@@ -114,7 +115,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
     final route = _route;
     if (route == null) {
       if (!_routing) _reroute(me);
-    } else if (_distanceToRoute(me, route) > _offRouteMeters &&
+    } else if (NavigationFormat.distanceToRoute(me, route) > _offRouteMeters &&
         DateTime.now().difference(_lastReroute).inSeconds > 10) {
       _reroute(me);
     }
@@ -150,37 +151,11 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
     if (i != _step) setState(() => _step = i);
   }
 
-  double _distanceToRoute(LatLng me, DrivingRoute route) {
-    var best = double.infinity;
-    for (final p in route.points) {
-      final d = _distance(me, p);
-      if (d < best) best = d;
-    }
-    return best;
-  }
-
   /// Meters left along the route line from the closest point to the end.
   double _remainingMeters() {
     final me = _me;
-    final route = _route;
     if (me == null) return 0;
-    if (route == null || route.points.isEmpty) {
-      return _distance(me, widget.destination);
-    }
-    var nearest = 0;
-    var best = double.infinity;
-    for (var i = 0; i < route.points.length; i++) {
-      final d = _distance(me, route.points[i]);
-      if (d < best) {
-        best = d;
-        nearest = i;
-      }
-    }
-    var sum = best;
-    for (var i = nearest; i < route.points.length - 1; i++) {
-      sum += _distance(route.points[i], route.points[i + 1]);
-    }
-    return sum;
+    return NavigationFormat.remainingMeters(me, _route, widget.destination);
   }
 
   Future<void> _moveCamera() async {
@@ -221,27 +196,6 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
         60,
       ),
     );
-  }
-
-  static String _km(double meters) => meters >= 1000
-      ? '${(meters / 1000).toStringAsFixed(1)} ${tr('km')}'
-      : '${(meters / 10).round() * 10} ${tr('m')}';
-
-  static IconData _maneuverIcon(String m) {
-    if (m.contains('UTURN')) return Icons.u_turn_left_rounded;
-    if (m.contains('ROUNDABOUT')) return Icons.roundabout_right_rounded;
-    if (m.contains('RAMP') || m.contains('FORK') || m.contains('MERGE')) {
-      return m.contains('LEFT')
-          ? Icons.fork_left_rounded
-          : Icons.fork_right_rounded;
-    }
-    if (m.contains('SLIGHT_LEFT')) return Icons.turn_slight_left_rounded;
-    if (m.contains('SLIGHT_RIGHT')) return Icons.turn_slight_right_rounded;
-    if (m.contains('SHARP_LEFT')) return Icons.turn_sharp_left_rounded;
-    if (m.contains('SHARP_RIGHT')) return Icons.turn_sharp_right_rounded;
-    if (m.contains('LEFT')) return Icons.turn_left_rounded;
-    if (m.contains('RIGHT')) return Icons.turn_right_rounded;
-    return Icons.straight_rounded;
   }
 
   @override
@@ -373,7 +327,9 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                             Icon(
                               banner == null
                                   ? Icons.navigation_rounded
-                                  : _maneuverIcon(banner.maneuver),
+                                  : NavigationFormat.maneuverIcon(
+                                      banner.maneuver,
+                                    ),
                               color: Colors.white,
                               size: 40,
                             ),
@@ -385,7 +341,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                                 children: [
                                   if (toBanner != null)
                                     Text(
-                                      _km(toBanner),
+                                      NavigationFormat.km(toBanner),
                                       style: const TextStyle(
                                         color: Colors.white,
                                         fontSize: 22,
@@ -479,7 +435,7 @@ class _InAppNavigationPageState extends State<InAppNavigationPage> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            me == null ? '' : _km(remaining),
+                            me == null ? '' : NavigationFormat.km(remaining),
                             style: const TextStyle(
                               fontSize: 16,
                               color: AppColors.grey600,
