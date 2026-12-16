@@ -19,11 +19,11 @@ class OrdersCompletedSummary extends StatelessWidget {
     final earn = today.fold<double>(0, (s, o) => s + (o.earning ?? 0));
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+      margin: const EdgeInsets.fromLTRB(20, 12, 20, 4),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
       ),
       child: Row(
         children: [

@@ -16,7 +16,7 @@ class OrdersCancelledCard extends StatelessWidget {
             '${time.minute.toString().padLeft(2, '0')}';
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+      margin: const EdgeInsets.fromLTRB(20, 6, 20, 6),
       padding: const EdgeInsets.all(14),
       decoration: _cardDeco(),
       child: Column(

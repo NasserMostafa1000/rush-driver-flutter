@@ -117,7 +117,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
           ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 100),
+            padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
             child: Text(
               l10n.ordersTimesUaeNote,
               textAlign: TextAlign.center,
@@ -152,7 +152,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
           ),
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 100),
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 100),
             child: Text(
               l10n.ordersCancellationHelp,
               textAlign: TextAlign.center,
@@ -217,7 +217,7 @@ class _OrdersPageState extends ConsumerState<OrdersPage> {
 
   Widget _sectionHeader(String left, String right) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
       child: Row(
         children: [
           Text(

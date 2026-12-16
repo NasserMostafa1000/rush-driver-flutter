@@ -20,11 +20,11 @@ class OrdersScopeTabs extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10nFor(ref.watch(localeProvider));
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: AppColors.grey100,
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(100),
       ),
       child: Row(
         children: [
@@ -61,18 +61,19 @@ class _Tab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: selected ? AppColors.white : Colors.transparent,
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(100),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
+        borderRadius: BorderRadius.circular(100),
+        child: Container(
+          height: 35,
+          alignment: Alignment.center,
           child: Text(
             label,
             textAlign: TextAlign.center,
             style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 13,
+              fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+              fontSize: 11,
               color: selected ? AppColors.primaryDeep : AppColors.grey500,
             ),
           ),

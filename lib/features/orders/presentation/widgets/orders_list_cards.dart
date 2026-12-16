@@ -44,7 +44,7 @@ class OrdersActiveCard extends StatelessWidget {
             : l10n.ordersToCustomer;
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      margin: const EdgeInsets.fromLTRB(20, 8, 20, 8),
       padding: const EdgeInsets.all(14),
       decoration: _cardDeco(),
       child: Column(

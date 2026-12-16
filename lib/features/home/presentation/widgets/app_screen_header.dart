@@ -28,15 +28,15 @@ class AppScreenHeader extends StatelessWidget {
   final VoidCallback? onSupport;
   final VoidCallback? onNotifications;
 
-  static const EdgeInsets padding = EdgeInsets.fromLTRB(16, 8, 16, 4);
+  static const EdgeInsets padding = EdgeInsets.fromLTRB(20, 8, 20, 4);
   static const double height = 44;
 
   @override
   Widget build(BuildContext context) {
     final titleStyle = TextStyle(
-      fontWeight: FontWeight.w900,
-      fontSize: largeTitle ? 28 : 20,
-      color: AppColors.primaryDeep,
+      fontWeight: FontWeight.w700,
+      fontSize: largeTitle ? 23 : 20,
+      color: AppColors.grey900,
       height: largeTitle ? 1.1 : null,
     );
 
