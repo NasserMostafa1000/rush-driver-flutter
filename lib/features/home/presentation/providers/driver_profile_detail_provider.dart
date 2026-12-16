@@ -41,6 +41,9 @@ class DriverProfileDetail {
     this.bankName,
     this.iban,
     this.ziinaPaymentLink,
+    this.verificationNote,
+    this.requestedFields = const [],
+    this.hasPendingChanges = false,
   });
 
   final bool verified;
@@ -56,6 +59,15 @@ class DriverProfileDetail {
   final String? bankName;
   final String? iban;
   final String? ziinaPaymentLink;
+
+  /// Admin message (rejection or change request).
+  final String? verificationNote;
+
+  /// Fields the admin asked to fix (status changes_requested).
+  final List<String> requestedFields;
+
+  /// Edits waiting for admin approval (old data still active).
+  final bool hasPendingChanges;
 }
 
 /// Full driver profile for Edit Profile / Edit Vehicle (smart-cached ~60s).
@@ -101,6 +113,12 @@ final driverProfileDetailProvider =
     bankName: Json.toStringOrNull(driver['bank_name']),
     iban: Json.toStringOrNull(driver['iban']),
     ziinaPaymentLink: Json.toStringOrNull(driver['ziina_payment_link']),
+    verificationNote: Json.toStringOrNull(driver['verification_note']),
+    requestedFields: [
+      for (final f in (driver['requested_fields'] as List?) ?? const [])
+        f.toString(),
+    ],
+    hasPendingChanges: driver['has_pending_changes'] == true,
     vehicle: vehicle.isEmpty
         ? null
         : DriverVehicleDetail(

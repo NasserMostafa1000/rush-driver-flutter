@@ -16,6 +16,7 @@ import '../widgets/home_offer_card.dart';
 import '../widgets/home_online_toggle.dart';
 import '../widgets/home_queue_card.dart';
 import '../widgets/home_top_bar.dart';
+import '../widgets/home_verification_banner.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -38,6 +39,7 @@ class HomePage extends ConsumerWidget {
           slivers: [
             const SliverToBoxAdapter(child: HomeTopBar()),
             const SliverToBoxAdapter(child: HomeGreetingHeader()),
+            const SliverToBoxAdapter(child: HomeVerificationBanner()),
             const SliverToBoxAdapter(child: HomeOnlineToggle()),
             const SliverToBoxAdapter(child: HomeMapPreview()),
             if (orders.active != null)
