@@ -15,6 +15,8 @@ abstract final class AssetPaths {
   static const String homeVehicleMotorcycle =
       '$_branding/home_vehicle_motorcycle.png';
   static const String loyaltyHero = '$_branding/loyalty_hero.png';
+  static const String loyaltyGiftCoins = '$_branding/loyalty_gift_coins.png';
+  static const String loyaltyInvite = '$_branding/loyalty_invite.png';
 
   static const String _auth = '$icons/auth';
   static const String iconGoogle = '$_auth/google.png';

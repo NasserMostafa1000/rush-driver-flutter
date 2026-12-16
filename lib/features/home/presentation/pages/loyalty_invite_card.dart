@@ -57,10 +57,11 @@ class _InviteCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              const Icon(
-                Icons.mail_outline_rounded,
-                color: AppColors.primary,
-                size: 42,
+              Image.asset(
+                AssetPaths.loyaltyInvite,
+                width: 73,
+                height: 73,
+                fit: BoxFit.contain,
               ),
             ],
           ),

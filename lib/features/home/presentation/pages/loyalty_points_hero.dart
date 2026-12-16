@@ -11,64 +11,81 @@ class _PointsHero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 18, 8, 14),
-      decoration: BoxDecoration(
-        gradient: AppColors.brandGradient,
-        borderRadius: BorderRadius.circular(22),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  pointsLabel,
-                  style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.9),
-                    fontWeight: FontWeight.w700,
-                    fontSize: 13,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Flexible(
-                      child: Text(
-                        pointsValue,
-                        style: const TextStyle(
-                          color: AppColors.white,
-                          fontSize: 26,
-                          fontWeight: FontWeight.w700,
-                          height: 1.1,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    const Icon(
-                      Icons.monetization_on_rounded,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        height: 100,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Positioned.fill(
+              child: Image.asset(
+                'assets/images/branding/loyalty_hero_bg.png',
+                fit: BoxFit.cover,
+              ),
+            ),
+            PositionedDirectional(
+              end: 8,
+              bottom: 0,
+              width: 140,
+              height: 100,
+              child: Image.asset(
+                'assets/images/branding/loyalty_trophy.png',
+                fit: BoxFit.contain,
+                alignment: Alignment.bottomCenter,
+              ),
+            ),
+            PositionedDirectional(
+              start: 23,
+              top: 0,
+              bottom: 0,
+              end: 150,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.only(top: 24),
+                    child: Icon(
+                      Icons.toll_rounded,
                       color: Color(0xFFF5D76E),
-                      size: 26,
+                      size: 24,
                     ),
-                  ],
-                ),
-              ],
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          pointsLabel,
+                          style: const TextStyle(
+                            color: AppColors.white,
+                            fontWeight: FontWeight.w500,
+                            fontSize: 16,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            pointsValue,
+                            style: const TextStyle(
+                              color: AppColors.white,
+                              fontSize: 24,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Image.asset(
-            AssetPaths.loyaltyHero,
-            height: 96,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.high,
-            errorBuilder: (_, __, ___) => const Icon(
-              Icons.emoji_events_rounded,
-              color: AppColors.white,
-              size: 72,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -101,19 +118,17 @@ class _LevelCard extends StatelessWidget {
           ),
           child: Row(
             children: [
+              Image.asset(
+                'assets/images/branding/loyalty_gold_badge.png',
+                width: 60,
+                height: 60,
+                fit: BoxFit.contain,
+              ),
               Container(
-                width: 44,
-                height: 44,
-                alignment: Alignment.center,
-                decoration: const BoxDecoration(
-                  color: AppColors.primarySoft,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.military_tech_rounded,
-                  color: Color(0xFFE0A800),
-                  size: 26,
-                ),
+                width: 1,
+                height: 60,
+                margin: const EdgeInsets.symmetric(horizontal: 10),
+                color: const Color(0xFFEAEDEA),
               ),
               const SizedBox(width: 12),
               Expanded(

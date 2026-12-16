@@ -73,7 +73,7 @@ class _RewardCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Image.asset(
-                AssetPaths.loyaltyHero,
+                AssetPaths.loyaltyGiftCoins,
                 height: 72,
                 fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => const Icon(
