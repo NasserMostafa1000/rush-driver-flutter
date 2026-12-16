@@ -86,14 +86,14 @@ class ProfilePage extends ConsumerWidget {
                             l10n.profileAddVehicleDetails,
                         onTap: () => context.push(RoutePaths.editVehicle),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.edit_outlined,
                         title: l10n.profileEditProfile,
                         subtitle: l10n.profileEditProfileSubtitle,
                         onTap: () => context.push(RoutePaths.editProfile),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.tune_rounded,
                         title: l10n.profileEditVehicle,
@@ -113,20 +113,20 @@ class ProfilePage extends ConsumerWidget {
                             : null,
                         onTap: () => context.push(RoutePaths.documents),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.stars_rounded,
                         title: l10n.loyaltyPointTitle,
                         subtitle: l10n.loyaltyProfileSubtitle,
                         onTap: () => context.push(RoutePaths.loyaltyPoints),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.star_outline_rounded,
                         title: l10n.profileRatingsFeedback,
                         onTap: () => context.push(RoutePaths.ratingsFeedback),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.notifications_none_rounded,
                         title: l10n.profileNotifications,
@@ -137,7 +137,7 @@ class ProfilePage extends ConsumerWidget {
                             : null,
                         onTap: () => context.push(RoutePaths.notifications),
                       ),
-                      const Divider(height: 1, color: AppColors.grey200),
+                      const SizedBox(height: 10),
                       _NavTile(
                         icon: Icons.headset_mic_outlined,
                         title: l10n.profileHelpSupport,
@@ -158,23 +158,25 @@ class ProfilePage extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 18),
+                  const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: () async {
                       await ref.read(authControllerProvider.notifier).signOut();
                       if (!context.mounted) return;
                       context.go(RoutePaths.login);
                     },
-                    icon: const Icon(Icons.logout_rounded),
+                    icon: const Icon(Icons.logout_rounded, size: 18),
                     label: Text(l10n.logout),
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primaryDeep,
-                      side: const BorderSide(color: AppColors.grey300),
-                      minimumSize: const Size.fromHeight(52),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(28),
+                      backgroundColor: AppColors.white,
+                      foregroundColor: AppColors.grey900,
+                      side: const BorderSide(color: AppColors.grey200),
+                      minimumSize: const Size.fromHeight(50),
+                      shape: const StadiumBorder(),
+                      textStyle: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
                       ),
-                      textStyle: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
                   const SizedBox(height: 14),
@@ -182,9 +184,8 @@ class ProfilePage extends ConsumerWidget {
                     l10n.profileAppVersion('2.4.0'),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
-                      fontSize: 12,
+                      fontSize: 10,
                       color: AppColors.grey500,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],

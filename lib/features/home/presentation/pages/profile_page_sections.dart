@@ -29,8 +29,8 @@ class _ProfilePhoto extends StatelessWidget {
               errorBuilder: (_, __, ___) => Text(
                 initials,
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 24,
                   color: AppColors.primaryDeep,
                 ),
               ),
@@ -38,8 +38,8 @@ class _ProfilePhoto extends StatelessWidget {
           : Text(
               initials,
               style: const TextStyle(
-                fontWeight: FontWeight.w900,
-                fontSize: 22,
+                fontWeight: FontWeight.w700,
+                fontSize: 24,
                 color: AppColors.primaryDeep,
               ),
             ),
@@ -90,8 +90,8 @@ class _ProfileHero extends StatelessWidget {
                     Text(
                       name,
                       style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        fontSize: 21,
                         color: AppColors.primaryDeep,
                       ),
                     ),
@@ -109,7 +109,7 @@ class _ProfileHero extends StatelessWidget {
                         textDirection: TextDirection.ltr,
                         style: const TextStyle(
                           color: AppColors.grey500,
-                          fontSize: 13,
+                          fontSize: 12,
                         ),
                       ),
                     if (verified) ...[
@@ -143,7 +143,7 @@ class _ProfileHero extends StatelessWidget {
                     : '★ ${rating!.toStringAsFixed(1)}'
                         '${ratingsCountLabel == null ? '' : ' · $ratingsCountLabel'}',
                 style: const TextStyle(
-                  fontWeight: FontWeight.w900,
+                  fontWeight: FontWeight.w500,
                   color: AppColors.primaryDeep,
                 ),
               ),
@@ -189,8 +189,8 @@ class _NavTile extends StatelessWidget {
       onTap: onTap,
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
       leading: Container(
-        width: 40,
-        height: 40,
+        width: 38,
+        height: 38,
         decoration: BoxDecoration(
           color: AppColors.primarySoft,
           borderRadius: BorderRadius.circular(12),
@@ -200,8 +200,8 @@ class _NavTile extends StatelessWidget {
       title: Text(
         title,
         style: const TextStyle(
-          fontWeight: FontWeight.w800,
-          fontSize: 15,
+          fontWeight: FontWeight.w700,
+          fontSize: 13,
           color: AppColors.black,
         ),
       ),
@@ -209,7 +209,7 @@ class _NavTile extends StatelessWidget {
           ? null
           : Text(
               subtitle!,
-              style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+              style: const TextStyle(color: AppColors.grey500, fontSize: 11),
             ),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -245,8 +245,8 @@ class _MiniBadge extends StatelessWidget {
           Text(
             label,
             style: const TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 11,
+              fontWeight: FontWeight.w400,
+              fontSize: 10,
               color: AppColors.primaryDeep,
             ),
           ),
