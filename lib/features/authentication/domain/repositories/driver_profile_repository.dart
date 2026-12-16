@@ -10,6 +10,9 @@ abstract class DriverProfileRepository {
     String? serviceArea,
     String? emergencyContactName,
     String? emergencyContactPhone,
+    String? bankName,
+    String? iban,
+    String? ziinaPaymentLink,
   });
 
   /// POST /driver/documents — multipart → Cloudflare R2; returns DB object keys.

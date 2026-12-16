@@ -17,6 +17,8 @@ abstract final class RoutePaths {
   static const String notifications = '/notifications';
   static const String ratingsFeedback = '/ratings-feedback';
   static const String helpSupport = '/help-support';
+  static const String addBankAccount = '/payout/bank';
+  static const String addZiinaAccount = '/payout/ziina';
   static const String loyaltyPoints = '/loyalty-points';
   static const String terms = '/terms';
   static const String privacy = '/privacy';

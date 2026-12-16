@@ -14,6 +14,8 @@ abstract final class RouteNames {
   static const String profile = 'profile';
   static const String editProfile = 'editProfile';
   static const String editVehicle = 'editVehicle';
+  static const String addBankAccount = 'addBankAccount';
+  static const String addZiinaAccount = 'addZiinaAccount';
   static const String documents = 'documents';
   static const String notifications = 'notifications';
   static const String ratingsFeedback = 'ratingsFeedback';

@@ -16,6 +16,9 @@ class DriverProfileRepositoryImpl implements DriverProfileRepository {
     String? serviceArea,
     String? emergencyContactName,
     String? emergencyContactPhone,
+    String? bankName,
+    String? iban,
+    String? ziinaPaymentLink,
   }) {
     final body = <String, dynamic>{
       if (name != null && name.isNotEmpty) 'name': name,
@@ -27,6 +30,9 @@ class DriverProfileRepositoryImpl implements DriverProfileRepository {
         'emergency_contact_name': emergencyContactName,
       if (emergencyContactPhone != null)
         'emergency_contact_phone': emergencyContactPhone,
+      if (bankName != null) 'bank_name': bankName,
+      if (iban != null) 'iban': iban,
+      if (ziinaPaymentLink != null) 'ziina_payment_link': ziinaPaymentLink,
     };
     return _remote.updateProfile(body);
   }

@@ -15,6 +15,7 @@ import '../providers/driver_profile_detail_provider.dart';
 import '../providers/home_providers.dart';
 import '../providers/notifications_provider.dart';
 import '../widgets/app_screen_header.dart';
+import 'payout_methods_card.dart';
 
 part 'profile_page_sections.dart';
 
@@ -102,6 +103,9 @@ class ProfilePage extends ConsumerWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 16),
+                  const PayoutMethodsCard(),
+                  const SizedBox(height: 4),
                   const SizedBox(height: 12),
                   _SectionCard(
                     children: [

@@ -16,6 +16,7 @@ import '../../features/home/presentation/pages/home_shell_page.dart';
 import '../../features/home/presentation/pages/legal_document_page.dart';
 import '../../features/home/presentation/pages/loyalty_points_page.dart';
 import '../../features/home/presentation/pages/notifications_page.dart';
+import '../../features/home/presentation/pages/payout_account_page.dart';
 import '../../features/home/presentation/pages/profile_page.dart';
 import '../../features/home/presentation/pages/ratings_feedback_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
@@ -87,6 +88,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.editProfile,
         name: RouteNames.editProfile,
         builder: (context, state) => const EditProfilePage(),
+      ),
+      GoRoute(
+        path: RoutePaths.addBankAccount,
+        name: RouteNames.addBankAccount,
+        builder: (context, state) => const PayoutAccountPage(ziina: false),
+      ),
+      GoRoute(
+        path: RoutePaths.addZiinaAccount,
+        name: RouteNames.addZiinaAccount,
+        builder: (context, state) => const PayoutAccountPage(ziina: true),
       ),
       GoRoute(
         path: RoutePaths.editVehicle,

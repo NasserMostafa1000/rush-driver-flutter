@@ -12,6 +12,9 @@ class MockDriverProfileRepository implements DriverProfileRepository {
     String? serviceArea,
     String? emergencyContactName,
     String? emergencyContactPhone,
+    String? bankName,
+    String? iban,
+    String? ziinaPaymentLink,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
   }

@@ -38,6 +38,9 @@ class DriverProfileDetail {
     this.emergencyContactPhone,
     this.serviceArea,
     this.vehicle,
+    this.bankName,
+    this.iban,
+    this.ziinaPaymentLink,
   });
 
   final bool verified;
@@ -50,6 +53,9 @@ class DriverProfileDetail {
   final String? emergencyContactPhone;
   final String? serviceArea;
   final DriverVehicleDetail? vehicle;
+  final String? bankName;
+  final String? iban;
+  final String? ziinaPaymentLink;
 }
 
 /// Full driver profile for Edit Profile / Edit Vehicle (smart-cached ~60s).
@@ -92,6 +98,9 @@ final driverProfileDetailProvider =
     emergencyContactPhone:
         Json.toStringOrNull(driver['emergency_contact_phone']),
     serviceArea: Json.toStringOrNull(driver['service_area']),
+    bankName: Json.toStringOrNull(driver['bank_name']),
+    iban: Json.toStringOrNull(driver['iban']),
+    ziinaPaymentLink: Json.toStringOrNull(driver['ziina_payment_link']),
     vehicle: vehicle.isEmpty
         ? null
         : DriverVehicleDetail(
