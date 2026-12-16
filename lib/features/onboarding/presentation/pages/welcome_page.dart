@@ -11,9 +11,7 @@ import '../../../../core/theme/app_colors.dart';
 class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
 
-  static const _headlineGreen = Color(0xFF2F4A08);
-  static const _bodyGrey = Color(0xFF3A3A3A);
-  static const _featureTile = Color(0xFFEAF3D4);
+  static const _headlineGreen = Color(0xFF083D20);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -69,7 +67,7 @@ class WelcomePage extends ConsumerWidget {
                           style: const TextStyle(
                             color: _headlineGreen,
                             fontWeight: FontWeight.w700,
-                            fontSize: 28,
+                            fontSize: 39.5,
                             height: 1.2,
                           ),
                           children: isRtl
@@ -79,9 +77,8 @@ class WelcomePage extends ConsumerWidget {
                                   TextSpan(
                                     text: l10n.welcomeBrand,
                                     style: const TextStyle(
-                                      color: AppColors.primary,
+                                      color: Color(0xFF55B500),
                                       fontWeight: FontWeight.w700,
-                                      fontStyle: FontStyle.italic,
                                     ),
                                   ),
                                 ]
@@ -90,9 +87,8 @@ class WelcomePage extends ConsumerWidget {
                                   TextSpan(
                                     text: l10n.welcomeBrand,
                                     style: const TextStyle(
-                                      color: AppColors.primary,
+                                      color: Color(0xFF55B500),
                                       fontWeight: FontWeight.w700,
-                                      fontStyle: FontStyle.italic,
                                     ),
                                   ),
                                   TextSpan(text: ' ${l10n.welcomeCaptain}'),
@@ -105,10 +101,9 @@ class WelcomePage extends ConsumerWidget {
                         l10n.welcomeBody,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: _bodyGrey,
-                          fontSize: 15,
-                          height: 1.45,
-                          fontWeight: FontWeight.w500,
+                          color: Color(0xFF1F223A),
+                          fontSize: 16.2,
+                          height: 1.27,
                         ),
                       ),
                       const SizedBox(height: 18),
@@ -139,7 +134,7 @@ class WelcomePage extends ConsumerWidget {
                       const Spacer(),
                       SizedBox(
                         width: double.infinity,
-                        height: 56,
+                        height: 54,
                         child: ElevatedButton(
                           onPressed: () => context.go(RoutePaths.onboarding),
                           style: ElevatedButton.styleFrom(
@@ -147,11 +142,11 @@ class WelcomePage extends ConsumerWidget {
                             foregroundColor: AppColors.white,
                             elevation: 0,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(28),
+                              borderRadius: BorderRadius.circular(27),
                             ),
                             textStyle: const TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 17,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 19,
                             ),
                           ),
                           child: Text(l10n.getStarted),
@@ -161,10 +156,10 @@ class WelcomePage extends ConsumerWidget {
                       TextButton(
                         onPressed: () => context.go(RoutePaths.login),
                         style: TextButton.styleFrom(
-                          foregroundColor: _headlineGreen,
+                          foregroundColor: const Color(0xFF174D0A),
                           textStyle: const TextStyle(
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15,
+                            fontWeight: FontWeight.w400,
+                            fontSize: 15.3,
                           ),
                         ),
                         child: Text(l10n.alreadyHaveAccount),
@@ -190,15 +185,21 @@ class _FeatureTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+      height: 88,
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
       decoration: BoxDecoration(
-        color: WelcomePage._featureTile,
-        borderRadius: BorderRadius.circular(14),
+        gradient: const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFFAFCF6), Color(0xFFF0F8E8)],
+        ),
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(color: const Color(0xFFE1EED4), width: 0.45),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: AppColors.primaryDark, size: 26),
+          Icon(icon, color: const Color(0xFF65A30D), size: 32),
           const SizedBox(height: 8),
           Text(
             label,
@@ -206,10 +207,9 @@ class _FeatureTile extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
-              color: WelcomePage._headlineGreen,
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              height: 1.2,
+              color: Color(0xFF101010),
+              fontSize: 12.7,
+              height: 1.19,
             ),
           ),
         ],
