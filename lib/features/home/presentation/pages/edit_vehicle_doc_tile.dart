@@ -22,8 +22,8 @@ class _DocTile extends StatelessWidget {
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
       leading: Container(
-        width: 40,
-        height: 40,
+        width: 38,
+        height: 38,
         decoration: BoxDecoration(
           color: AppColors.primarySoft,
           borderRadius: BorderRadius.circular(12),
@@ -32,14 +32,14 @@ class _DocTile extends StatelessWidget {
       ),
       title: Text(
         title,
-        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+        style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
       ),
       subtitle: Wrap(
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
             subtitle,
-            style: const TextStyle(color: AppColors.grey500, fontSize: 12),
+            style: const TextStyle(color: AppColors.grey500, fontSize: 11),
           ),
           if (onView != null) ...[
             const Text(' · ', style: TextStyle(color: AppColors.grey400)),
@@ -80,7 +80,7 @@ class _DocTile extends StatelessWidget {
                 tr('Verified'),
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
-                  fontSize: 11,
+                  fontSize: 10,
                   color: AppColors.primaryDeep,
                 ),
               ),

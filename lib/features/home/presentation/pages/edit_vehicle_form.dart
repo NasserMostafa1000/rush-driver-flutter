@@ -42,7 +42,7 @@ class _VehicleForm extends StatelessWidget {
     return Column(
       children: [
         Container(
-          padding: const EdgeInsets.all(14),
+          padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.primarySoft,
             borderRadius: BorderRadius.circular(20),
@@ -64,7 +64,7 @@ class _VehicleForm extends StatelessWidget {
                       tr(kind.displayModel),
                       style: const TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: 22,
+                        fontSize: 20,
                         color: AppColors.primaryDeep,
                       ),
                     ),
@@ -84,12 +84,12 @@ class _VehicleForm extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
         Text(
           tr('Vehicle type'),
           style: const TextStyle(
             fontWeight: FontWeight.w700,
-            fontSize: 13,
+            fontSize: 11,
             color: AppColors.primaryDeep,
           ),
         ),
@@ -121,14 +121,14 @@ class _VehicleForm extends StatelessWidget {
           onChanged: null,
           disabledHint: Text(tr(kind.displayModel), style: AppTextStyles.input),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         AppTextField(
           controller: model,
           label: tr('Make & model'),
           required: true,
           textInputAction: TextInputAction.next,
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -162,7 +162,7 @@ class _VehicleForm extends StatelessWidget {
             plateHint!,
             style: const TextStyle(
               color: AppColors.grey500,
-              fontSize: 12,
+              fontSize: 10,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -183,7 +183,7 @@ class _VehicleForm extends StatelessWidget {
             onReplace: onReplaceDocument,
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
@@ -216,7 +216,7 @@ class _VehicleForm extends StatelessWidget {
             foregroundColor: AppColors.white,
             minimumSize: const Size.fromHeight(54),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(100),
             ),
             textStyle: const TextStyle(
               fontWeight: FontWeight.w700,

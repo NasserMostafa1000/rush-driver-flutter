@@ -46,97 +46,110 @@ class RatingsFeedbackPage extends ConsumerWidget {
                       padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
                         Container(
-                          padding: const EdgeInsets.all(18),
+                          padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
                             color: AppColors.white,
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(color: AppColors.grey200),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x0A244700),
+                                blurRadius: 16,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
                           ),
-                          child: Column(
+                          child: Row(
                             children: [
-                              Text(
-                                data.average == null
-                                    ? '—'
-                                    : data.average!.toStringAsFixed(1),
-                                style: const TextStyle(
-                                  fontSize: 48,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primaryDeep,
+                              SizedBox(
+                                width: 100,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      data.average == null
+                                          ? '—'
+                                          : data.average!.toStringAsFixed(1),
+                                      style: const TextStyle(
+                                        fontSize: 49,
+                                        height: 1.2,
+                                        fontWeight: FontWeight.w700,
+                                        color: AppColors.grey900,
+                                      ),
+                                    ),
+                                    Row(
+                                      children: List.generate(5, (i) {
+                                        final filled = data.average != null &&
+                                            i < data.average!.round();
+                                        return Icon(
+                                          filled
+                                              ? Icons.star_rounded
+                                              : Icons.star_outline_rounded,
+                                          color: const Color(0xFF65A30D),
+                                          size: 16,
+                                        );
+                                      }),
+                                    ),
+                                    const SizedBox(height: 3),
+                                    Text(
+                                      '${data.count} rating${data.count == 1 ? "" : "s"}',
+                                      style: const TextStyle(
+                                        fontSize: 10,
+                                        color: AppColors.grey500,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: List.generate(5, (i) {
-                                  final filled = data.average != null &&
-                                      i < data.average!.round();
-                                  return Icon(
-                                    filled
-                                        ? Icons.star_rounded
-                                        : Icons.star_outline_rounded,
-                                    color: AppColors.primary,
-                                    size: 22,
-                                  );
-                                }),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                '${data.count} rating${data.count == 1 ? '' : 's'}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.grey600,
+                              const SizedBox(width: 20),
+                              Expanded(
+                                child: Column(
+                                  children: data.distribution.map((b) {
+                                    final w = b.count / maxBucket;
+                                    return Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        vertical: 4,
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          Text(
+                                            '${b.stars}',
+                                            style: const TextStyle(
+                                              fontSize: 10,
+                                              color: AppColors.grey500,
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          Expanded(
+                                            child: ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
+                                              child: LinearProgressIndicator(
+                                                value: w,
+                                                minHeight: 6,
+                                                backgroundColor:
+                                                    AppColors.primarySoft,
+                                                color: const Color(0xFF65A30D),
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 6),
+                                          SizedBox(
+                                            width: 23,
+                                            child: Text(
+                                              '${b.count}',
+                                              style: const TextStyle(
+                                                fontSize: 9,
+                                                color: AppColors.grey500,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  }).toList(),
                                 ),
                               ),
-                              const SizedBox(height: 16),
-                              ...data.distribution.map((b) {
-                                final w = b.count / maxBucket;
-                                return Padding(
-                                  padding: const EdgeInsets.only(bottom: 6),
-                                  child: Row(
-                                    children: [
-                                      SizedBox(
-                                        width: 18,
-                                        child: Text(
-                                          '${b.stars}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                      ),
-                                      const Icon(
-                                        Icons.star_rounded,
-                                        size: 14,
-                                        color: AppColors.primary,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(6),
-                                          child: LinearProgressIndicator(
-                                            value: w,
-                                            minHeight: 8,
-                                            backgroundColor:
-                                                AppColors.primarySoft,
-                                            color: AppColors.primary,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      SizedBox(
-                                        width: 28,
-                                        child: Text(
-                                          '${b.count}',
-                                          textAlign: TextAlign.end,
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w700,
-                                            color: AppColors.grey600,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              }),
                             ],
                           ),
                         ),
@@ -146,7 +159,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                             tr('What customers appreciate'),
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
-                              fontSize: 16,
+                              fontSize: 13,
                               color: AppColors.primaryDeep,
                             ),
                           ),
@@ -182,7 +195,7 @@ class RatingsFeedbackPage extends ConsumerWidget {
                           tr('Recent feedback'),
                           style: const TextStyle(
                             fontWeight: FontWeight.w700,
-                            fontSize: 16,
+                            fontSize: 13,
                             color: AppColors.primaryDeep,
                           ),
                         ),

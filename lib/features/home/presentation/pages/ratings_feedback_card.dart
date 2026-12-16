@@ -6,16 +6,21 @@ class _FeedbackCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final when = item.createdAt == null
-        ? ''
-        : _relativeDay(item.createdAt!);
+    final when = item.createdAt == null ? '' : _relativeDay(item.createdAt!);
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         border: Border.all(color: AppColors.grey200),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x0A244700),
+            blurRadius: 16,
+            offset: Offset(0, 4),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
