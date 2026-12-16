@@ -67,6 +67,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/branding/
+    - assets/images/splash/
     - assets/icons/
     - assets/icons/auth/
     - assets/icons/services/
