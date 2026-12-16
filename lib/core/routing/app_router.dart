@@ -1,9 +1,9 @@
-import '../../features/account/presentation/delete_account_page.dart';
-import '../../features/account/presentation/recover_account_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/account/presentation/delete_account_page.dart';
+import '../../features/account/presentation/recover_account_page.dart';
 import '../../features/authentication/presentation/pages/driver_setup_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/authentication/presentation/pages/otp_page.dart';

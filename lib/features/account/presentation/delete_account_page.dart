@@ -153,8 +153,11 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
             padding: const EdgeInsets.symmetric(vertical: 4),
             child: Row(
               children: [
-                const Icon(Icons.close_rounded,
-                    size: 18, color: AppColors.error),
+                const Icon(
+                  Icons.close_rounded,
+                  size: 18,
+                  color: AppColors.error,
+                ),
                 const SizedBox(width: 8),
                 Expanded(child: Text(l)),
               ],
@@ -176,14 +179,16 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 for (final b in blockers)
-                  Text('• ${tr(switch (b) {
-                    'open_orders' =>
-                      'Finish or hand over your active orders first',
-                    'wallet_debt' => 'Settle the amount you owe Rush first',
-                    'pending_payout' =>
-                      'Wait for your pending payout to finish',
-                    _ => b,
-                  })}'),
+                  Text('• ${tr(
+                    switch (b) {
+                      'open_orders' =>
+                        'Finish or hand over your active orders first',
+                      'wallet_debt' => 'Settle the amount you owe Rush first',
+                      'pending_payout' =>
+                        'Wait for your pending payout to finish',
+                      _ => b,
+                    },
+                  )}'),
               ],
             ),
           ),
@@ -203,7 +208,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
             onChanged: (_) => setState(() {}),
           )
         else ...[
-          Text(tr('We will send a code by SMS to') + ' $phone'),
+          Text('${tr('We will send a code by SMS to')} $phone'),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -243,7 +248,9 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
                   width: 20,
                   height: 20,
                   child: CircularProgressIndicator(
-                      strokeWidth: 2, color: Colors.white),
+                    strokeWidth: 2,
+                    color: Colors.white,
+                  ),
                 )
               : Text(tr('Delete my account permanently')),
         ),

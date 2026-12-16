@@ -180,9 +180,10 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
   Widget _title(String t, String sub) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t,
-              style:
-                  const TextStyle(fontSize: 22, fontWeight: FontWeight.w700)),
+          Text(
+            t,
+            style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 6),
           Text(sub, style: const TextStyle(color: AppColors.grey600)),
           const SizedBox(height: 18),
@@ -250,13 +251,18 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title,
-                            style:
-                                const TextStyle(fontWeight: FontWeight.w700)),
+                        Text(
+                          title,
+                          style: const TextStyle(fontWeight: FontWeight.w700),
+                        ),
                         const SizedBox(height: 2),
-                        Text(sub,
-                            style: const TextStyle(
-                                fontSize: 12, color: AppColors.grey600)),
+                        Text(
+                          sub,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: AppColors.grey600,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -272,16 +278,25 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
         tr('Choose one way to prove the account is yours.'),
       ),
       if (o['email'] != null)
-        card('email', Icons.mail_outline_rounded, tr('By email'),
-            '${tr('Code to')} ${o['email']}'),
+        card(
+          'email',
+          Icons.mail_outline_rounded,
+          tr('By email'),
+          '${tr('Code to')} ${o['email']}',
+        ),
       if (o['emergency_phone'] != null)
         card(
-            'emergency_phone',
-            Icons.phone_in_talk_outlined,
-            tr('By emergency phone'),
-            '${tr('SMS to')} ${o['emergency_phone']}'),
-      card('identity', Icons.badge_outlined, tr('By Emirates ID and selfie'),
-          tr('Photo of your ID and a live photo of your face')),
+          'emergency_phone',
+          Icons.phone_in_talk_outlined,
+          tr('By emergency phone'),
+          '${tr('SMS to')} ${o['emergency_phone']}',
+        ),
+      card(
+        'identity',
+        Icons.badge_outlined,
+        tr('By Emirates ID and selfie'),
+        tr('Photo of your ID and a live photo of your face'),
+      ),
     ];
   }
 
@@ -289,13 +304,16 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
     switch (_method) {
       case 'email':
         return [
-          _title(tr('Verify by email'),
-              '${tr('We will send a code to')} ${_options?['email']}'),
+          _title(
+            tr('Verify by email'),
+            '${tr('We will send a code to')} ${_options?['email']}',
+          ),
           if (!_emailSent)
             PrimaryPillButton(
-                label: tr('Send code'),
-                loading: _busy,
-                onPressed: _sendEmailCode)
+              label: tr('Send code'),
+              loading: _busy,
+              onPressed: _sendEmailCode,
+            )
           else ...[
             AppTextField(
               controller: _emailCode,
