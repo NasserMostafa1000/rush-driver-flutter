@@ -2,57 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/cache/smart_cache.dart';
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/locale_provider.dart';
-import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
-import '../../../../core/utils/json_utils.dart';
+import '../../data/repositories/notifications_repository.dart';
+import '../../domain/entities/app_notification_item.dart';
 
-class AppNotificationItem {
-  const AppNotificationItem({
-    required this.id,
-    required this.title,
-    required this.body,
-    required this.isRead,
-    this.category,
-    this.route,
-    this.createdAt,
-  });
-
-  final String id;
-  final String title;
-  final String body;
-  final bool isRead;
-  final String? category;
-  final String? route;
-  final DateTime? createdAt;
-}
-
-class NotificationsInbox {
-  const NotificationsInbox({
-    required this.items,
-    required this.unreadCount,
-  });
-
-  final List<AppNotificationItem> items;
-  final int unreadCount;
-}
-
-String _localizedField(
-  Map<String, dynamic> json,
-  String languageCode,
-  String enKey,
-  String arKey,
-  String fallbackKey,
-) {
-  // API already returns preferred-language `title`/`body`.
-  final preferredLocale = (json[fallbackKey] ?? '').toString().trim();
-  if (preferredLocale.isNotEmpty) return preferredLocale;
-  final preferred = languageCode == 'ar' ? arKey : enKey;
-  final preferredValue = (json[preferred] ?? '').toString().trim();
-  if (preferredValue.isNotEmpty) return preferredValue;
-  return '';
-}
+export '../../domain/entities/app_notification_item.dart';
 
 final notificationsProvider =
     FutureProvider.autoDispose<NotificationsInbox>((ref) async {
@@ -99,47 +53,19 @@ final notificationsProvider =
     );
   }
 
-  final dio = ref.watch(dioProvider);
-  final res = await dio.get<Map<String, dynamic>>(ApiConstants.notifications);
-  final data = ApiResponse.requireOk(res);
-  final list = Json.asList(data['notifications']);
-  final items = list.map((raw) {
-    final m = Json.asMap(raw);
-    return AppNotificationItem(
-      id: (m['id'] ?? '').toString(),
-      title: _localizedField(m, languageCode, 'title_en', 'title_ar', 'title'),
-      body: _localizedField(m, languageCode, 'body_en', 'body_ar', 'body'),
-      isRead: m['is_read'] == true,
-      category: Json.toStringOrNull(m['category']),
-      route: Json.toStringOrNull(m['route']),
-      createdAt: DateTime.tryParse((m['created_at'] ?? '').toString())?.toLocal(),
-    );
-  }).toList();
-
-  return NotificationsInbox(
-    items: items,
-    unreadCount: Json.toInt(data['unread_count'] ?? 0),
-  );
+  return ref.watch(notificationsRepositoryProvider).inbox(languageCode);
 });
 
 Future<void> markAllNotificationsRead(WidgetRef ref) async {
   if (!EnvConfig.useMock) {
-    final dio = ref.read(dioProvider);
-    final res = await dio.post<Map<String, dynamic>>(
-      ApiConstants.notificationsReadAll,
-    );
-    ApiResponse.requireOk(res);
+    await ref.read(notificationsRepositoryProvider).markAllRead();
   }
   ref.invalidate(notificationsProvider);
 }
 
 Future<void> markNotificationRead(WidgetRef ref, String id) async {
   if (!EnvConfig.useMock) {
-    final dio = ref.read(dioProvider);
-    final res = await dio.post<Map<String, dynamic>>(
-      ApiConstants.notificationRead(id),
-    );
-    ApiResponse.requireOk(res);
+    await ref.read(notificationsRepositoryProvider).markRead(id);
   }
   ref.invalidate(notificationsProvider);
 }

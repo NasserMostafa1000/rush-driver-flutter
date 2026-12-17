@@ -2,59 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/cache/smart_cache.dart';
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/tr.dart';
-import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
-import '../../../../core/utils/json_utils.dart';
+import '../../data/repositories/profile_repository.dart';
+import '../../domain/entities/driver_ratings_feedback.dart';
 
-class RatingBucket {
-  const RatingBucket({required this.stars, required this.count});
-  final int stars;
-  final int count;
-}
-
-class AppreciationTag {
-  const AppreciationTag({required this.label, required this.count});
-  final String label;
-  final int count;
-}
-
-class RatingFeedbackItem {
-  const RatingFeedbackItem({
-    required this.orderId,
-    required this.customerName,
-    required this.rating,
-    this.comment,
-    this.createdAt,
-    this.verifiedDelivery = true,
-  });
-
-  final String orderId;
-  final String customerName;
-  final int rating;
-  final String? comment;
-  final DateTime? createdAt;
-  final bool verifiedDelivery;
-}
-
-class DriverRatingsFeedback {
-  DriverRatingsFeedback({
-    this.average,
-    required this.count,
-    required this.distribution,
-    required this.appreciation,
-    required this.recent,
-    this.tip,
-  });
-
-  final double? average;
-  final int count;
-  final List<RatingBucket> distribution;
-  final List<AppreciationTag> appreciation;
-  final List<RatingFeedbackItem> recent;
-  final String? tip;
-}
+export '../../domain/entities/driver_ratings_feedback.dart';
 
 final ratingsFeedbackProvider =
     FutureProvider.autoDispose<DriverRatingsFeedback>((ref) async {
@@ -98,40 +50,5 @@ final ratingsFeedbackProvider =
     );
   }
 
-  final dio = ref.watch(dioProvider);
-  final res = await dio.get<Map<String, dynamic>>(ApiConstants.driverRatings);
-  final data = ApiResponse.requireOk(res);
-  final ratings = Json.asMap(data['ratings'] ?? data);
-
-  return DriverRatingsFeedback(
-    average: ratings['average'] == null ? null : Json.toDouble(ratings['average']),
-    count: Json.toInt(ratings['count'] ?? 0),
-    distribution: Json.asList(ratings['distribution']).map((raw) {
-      final m = Json.asMap(raw);
-      return RatingBucket(
-        stars: Json.toInt(m['stars'] ?? 0),
-        count: Json.toInt(m['count'] ?? 0),
-      );
-    }).toList(),
-    appreciation: Json.asList(ratings['appreciation']).map((raw) {
-      final m = Json.asMap(raw);
-      return AppreciationTag(
-        label: (m['label'] ?? '').toString(),
-        count: Json.toInt(m['count'] ?? 0),
-      );
-    }).toList(),
-    recent: Json.asList(ratings['recent']).map((raw) {
-      final m = Json.asMap(raw);
-      return RatingFeedbackItem(
-        orderId: (m['order_id'] ?? '').toString(),
-        customerName: (m['customer_name'] ?? tr('Customer')).toString(),
-        rating: Json.toInt(m['rating'] ?? 0),
-        comment: Json.toStringOrNull(m['comment']),
-        createdAt:
-            DateTime.tryParse((m['created_at'] ?? '').toString())?.toLocal(),
-        verifiedDelivery: m['verified_delivery'] != false,
-      );
-    }).toList(),
-    tip: Json.toStringOrNull(ratings['tip']),
-  );
+  return ref.watch(profileRepositoryProvider).ratingsFeedback();
 });
