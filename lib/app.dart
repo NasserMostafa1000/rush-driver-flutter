@@ -7,7 +7,9 @@ import 'core/config/app_config.dart';
 import 'core/localization/generated/app_localizations.dart';
 import 'core/localization/locale_provider.dart';
 import 'core/localization/tr.dart';
+import 'core/network/session_expiry.dart';
 import 'core/routing/app_router.dart';
+import 'core/routing/route_paths.dart';
 import 'core/services/push_notification_service.dart';
 import 'core/theme/app_theme.dart';
 import 'features/authentication/presentation/providers/auth_providers.dart';
@@ -25,6 +27,7 @@ class _RushDriverAppState extends ConsumerState<RushDriverApp> {
   @override
   void initState() {
     super.initState();
+    ref.read(sessionExpiryProvider).onExpired = _onSessionExpired;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       final push = ref.read(pushNotificationServiceProvider);
       await push.start();
@@ -32,6 +35,29 @@ class _RushDriverAppState extends ConsumerState<RushDriverApp> {
         await push.registerCurrentToken();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    ref.read(sessionExpiryProvider).onExpired = null;
+    super.dispose();
+  }
+
+  /// Signs out and returns to sign-in when the API rejects the session.
+  Future<void> _onSessionExpired() async {
+    if (!mounted) return;
+    if (!ref.read(authControllerProvider).isAuthenticated) return;
+    await ref.read(authControllerProvider.notifier).signOut();
+    if (!mounted) return;
+    final router = ref.read(appRouterProvider);
+    final path = router.state.uri.path;
+    if (path == RoutePaths.login ||
+        path == RoutePaths.register ||
+        path == RoutePaths.otp ||
+        path == RoutePaths.splash) {
+      return;
+    }
+    router.go(RoutePaths.login);
   }
 
   @override

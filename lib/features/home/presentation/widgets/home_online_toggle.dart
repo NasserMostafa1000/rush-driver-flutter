@@ -40,7 +40,7 @@ class _HomeOnlineToggleState extends ConsumerState<HomeOnlineToggle> {
     final online = ref.watch(onlineStatusProvider) && !onOrder;
 
     return Container(
-      height: 44,
+      constraints: const BoxConstraints(minHeight: 44),
       margin: const EdgeInsets.fromLTRB(20, 12, 20, 0),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(

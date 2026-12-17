@@ -8,6 +8,7 @@ import 'access_token_provider.dart';
 import 'interceptors/auth_interceptor.dart';
 import 'interceptors/error_interceptor.dart';
 import 'interceptors/logging_interceptor.dart';
+import 'session_expiry.dart';
 
 /// Central Dio HTTP client factory.
 ///
@@ -59,6 +60,19 @@ final dioProvider = Provider<Dio>((ref) {
   final client = DioClient.create(
     tokenProvider: ref.watch(authTokenProvider),
     languageProvider: () => lang,
+  );
+  client.dio.interceptors.add(
+    InterceptorsWrapper(
+      onResponse: (response, handler) {
+        // A signed-in request rejected with 401 means the session ended.
+        if (response.statusCode == 401 &&
+            response.requestOptions.headers
+                .containsKey(ApiConstants.headerAuthorization)) {
+          ref.read(sessionExpiryProvider).notify();
+        }
+        handler.next(response);
+      },
+    ),
   );
   return client.dio;
 });
