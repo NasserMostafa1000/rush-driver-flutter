@@ -378,4 +378,11 @@ const Map<String, String> _ar = {
   'The admin will review it and we will email you the decision. After approval, sign in with your new number.':
       'ستراجعه الإدارة وسنرسل لك القرار على البريد. بعد الموافقة سجّل الدخول برقمك الجديد.',
   'Back to sign in': 'العودة لتسجيل الدخول',
+  'By password': 'بكلمة المرور',
+  'The password you set on your account': 'كلمة المرور التي وضعتها لحسابك',
+  'Verify by password': 'التحقق بكلمة المرور',
+  'Enter the password of your account.': 'أدخل كلمة مرور حسابك.',
+  'Your number was changed': 'تم تغيير رقمك',
+  'Sign in now with your new number.': 'سجّل الدخول الآن برقمك الجديد.',
+  'Password': 'كلمة المرور',
 };

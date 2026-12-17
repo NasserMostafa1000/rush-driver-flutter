@@ -13,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/app_text_field.dart';
 import '../../../shared/widgets/primary_pill_button.dart';
 import 'account_api.dart';
+import 'recovery_widgets.dart';
 
 /// "Lost access to your account?": prove who you are, then ask the admin to
 /// move the account to a new phone number.
@@ -31,6 +32,7 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
 
   final _oldPhone = TextEditingController();
   final _emailCode = TextEditingController();
+  final _password = TextEditingController();
   final _emergencyPhone = TextEditingController();
   final _emergencyCode = TextEditingController();
   final _emiratesId = TextEditingController();
@@ -42,6 +44,7 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
   bool _emailSent = false;
   bool _emergencySent = false;
   bool _newSent = false;
+  bool _movedNow = false;
   String? _emergencyToken;
   File? _idFront;
   File? _selfie;
@@ -51,6 +54,7 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
     for (final c in [
       _oldPhone,
       _emailCode,
+      _password,
       _emergencyPhone,
       _emergencyCode,
       _emiratesId,
@@ -126,6 +130,7 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
           'method': _method,
           if (_contactEmail.text.trim().isNotEmpty)
             'contact_email': _contactEmail.text.trim(),
+          if (_method == 'password') 'password': _password.text,
           if (_method == 'email') 'email_code': _emailCode.text.trim(),
           if (_method == 'emergency_phone') 'emergency_token': _emergencyToken,
           if (_method == 'identity') ...{
@@ -134,7 +139,8 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
             'selfie': await MultipartFile.fromFile(_selfie!.path),
           },
         });
-        await _dio.post<dynamic>(ApiConstants.recovery, data: form);
+        final r = await _dio.post<dynamic>(ApiConstants.recovery, data: form);
+        _movedNow = apiData(r, 'request')['status'] == 'approved';
         setState(() => _step = 4);
       });
 
@@ -220,63 +226,28 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
         ),
       ];
     }
-    Widget card(String id, IconData icon, String title, String sub) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(16),
-            onTap: () => setState(() {
-              _method = id;
-              _step = 2;
-            }),
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: AppColors.grey200),
-              ),
-              child: Row(
-                children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: .1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(icon, color: AppColors.primary),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          title,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 2),
-                        Text(
-                          sub,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.grey600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(Icons.chevron_right_rounded),
-                ],
-              ),
-            ),
-          ),
+    Widget card(String id, IconData icon, String title, String sub) =>
+        RecoveryMethodCard(
+          icon: icon,
+          title: title,
+          subtitle: sub,
+          onTap: () => setState(() {
+            _method = id;
+            _step = 2;
+          }),
         );
     return [
       _title(
         tr('How do you want to verify?'),
         tr('Choose one way to prove the account is yours.'),
       ),
+      if (o['password'] == true)
+        card(
+          'password',
+          Icons.lock_outline_rounded,
+          tr('By password'),
+          tr('The password you set on your account'),
+        ),
       if (o['email'] != null)
         card(
           'email',
@@ -302,6 +273,26 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
 
   List<Widget> _proofStep() {
     switch (_method) {
+      case 'password':
+        return [
+          _title(
+            tr('Verify by password'),
+            tr('Enter the password of your account.'),
+          ),
+          AppTextField(
+            controller: _password,
+            label: tr('Password'),
+            obscureText: true,
+            onChanged: (_) => setState(() {}),
+          ),
+          const SizedBox(height: 20),
+          PrimaryPillButton(
+            label: tr('Continue'),
+            onPressed: _password.text.isNotEmpty
+                ? () => setState(() => _step = 3)
+                : null,
+          ),
+        ];
       case 'email':
         return [
           _title(
@@ -377,21 +368,21 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
             onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 14),
-          _photo(
-            tr('Front of your Emirates ID'),
-            _idFront,
-            Icons.badge_outlined,
-            () async {
+          RecoveryPhotoBox(
+            label: tr('Front of your Emirates ID'),
+            file: _idFront,
+            icon: Icons.badge_outlined,
+            onTap: () async {
               final f = await ImagePickHelper.fromCamera();
               if (f != null) setState(() => _idFront = f);
             },
           ),
           const SizedBox(height: 12),
-          _photo(
-            tr('Take a live selfie (camera only)'),
-            _selfie,
-            Icons.face_retouching_natural_outlined,
-            () async {
+          RecoveryPhotoBox(
+            label: tr('Take a live selfie (camera only)'),
+            file: _selfie,
+            icon: Icons.face_retouching_natural_outlined,
+            onTap: () async {
               final f = await ImagePickHelper.selfie();
               if (f != null) setState(() => _selfie = f);
             },
@@ -406,31 +397,6 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
         ];
     }
   }
-
-  Widget _photo(String label, File? file, IconData icon, VoidCallback onTap) =>
-      InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          height: 120,
-          decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: .05),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: AppColors.primary.withValues(alpha: .3)),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: file != null
-              ? Image.file(file, fit: BoxFit.cover, width: double.infinity)
-              : Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(icon, color: AppColors.primary, size: 32),
-                    const SizedBox(height: 6),
-                    Text(label),
-                  ],
-                ),
-        ),
-      );
 
   List<Widget> _newPhoneStep() => [
         _title(
@@ -471,13 +437,17 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
         const Icon(Icons.verified_rounded, color: AppColors.primary, size: 72),
         const SizedBox(height: 12),
         Text(
-          tr('Request sent'),
+          _movedNow ? tr('Your number was changed') : tr('Request sent'),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 8),
         Text(
-          tr('The admin will review it and we will email you the decision. After approval, sign in with your new number.'),
+          _movedNow
+              ? tr('Sign in now with your new number.')
+              : tr(
+                  'The admin will review it and we will email you the decision. After approval, sign in with your new number.',
+                ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 24),
