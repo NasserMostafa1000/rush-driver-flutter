@@ -20,6 +20,7 @@ abstract final class ApiConstants {
   static const String recoveryOptions = '/auth/recovery/options';
   static const String recoveryEmailCode = '/auth/recovery/email-code';
   static const String recovery = '/auth/recovery';
+  static const String recoveryStatus = '/auth/recovery/status';
   static const String realtime = '/auth/realtime';
   static const String broadcastingAuth = '/auth/broadcasting/auth';
   static const String language = '/auth/language';

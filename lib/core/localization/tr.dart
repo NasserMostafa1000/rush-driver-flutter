@@ -385,4 +385,16 @@ const Map<String, String> _ar = {
   'Your number was changed': 'تم تغيير رقمك',
   'Sign in now with your new number.': 'سجّل الدخول الآن برقمك الجديد.',
   'Password': 'كلمة المرور',
+  'Email for the decision': 'بريد لاستلام القرار',
+  'Your account now uses the number': 'حسابك الآن على الرقم',
+  'Request not approved': 'لم تتم الموافقة على الطلب',
+  'The admin could not approve your request.':
+      'لم تتمكن الإدارة من الموافقة على طلبك.',
+  'Your request is under review': 'طلبك قيد المراجعة',
+  'The admin is checking your ID and selfie. This can take up to one day. Keep this screen; it updates by itself.':
+      'تراجع الإدارة هويتك وصورة السيلفي. قد يستغرق ذلك حتى يوم واحد. هذه الشاشة تتحدث تلقائيًا.',
+  'New number': 'الرقم الجديد',
+  'Check now': 'تحقق الآن',
+  'Go to sign in': 'الذهاب لتسجيل الدخول',
+  'Send a new request': 'إرسال طلب جديد',
 };

@@ -26,4 +26,5 @@ abstract final class RouteNames {
   static const String privacy = 'privacy';
   static const String deleteAccount = 'deleteAccount';
   static const String recoverAccount = 'recoverAccount';
+  static const String recoveryPending = 'recoveryPending';
 }

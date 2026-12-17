@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
+import '../../../account/presentation/recovery_pending_store.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../providers/onboarding_providers.dart';
 import '../widgets/rush_animated_splash.dart';
@@ -41,7 +42,11 @@ class _SplashPageState extends ConsumerState<SplashPage> {
               StorageKeys.driverSetupCompleted,
             ) ??
         false;
-    if (auth.isAuthenticated) {
+    final waitingRecovery = !auth.isAuthenticated &&
+        PendingRecovery.read(ref.read(sharedPreferencesProvider)) != null;
+    if (waitingRecovery) {
+      context.go(RoutePaths.recoveryPending);
+    } else if (auth.isAuthenticated) {
       context.go(setupDone ? RoutePaths.home : RoutePaths.driverSetup);
     } else if (!onboarded) {
       context.go(RoutePaths.welcome);

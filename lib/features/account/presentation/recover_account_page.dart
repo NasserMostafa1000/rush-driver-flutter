@@ -3,16 +3,20 @@ import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/api_constants.dart';
 import '../../../core/helpers/image_pick_helper.dart';
 import '../../../core/localization/tr.dart';
 import '../../../core/network/dio_client.dart';
+import '../../../core/routing/route_paths.dart';
 import '../../../core/services/phone_code_service.dart';
+import '../../../core/services/storage_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../shared/widgets/app_text_field.dart';
 import '../../../shared/widgets/primary_pill_button.dart';
 import 'account_api.dart';
+import 'recovery_pending_store.dart';
 import 'recovery_widgets.dart';
 
 /// "Lost access to your account?": prove who you are, then ask the admin to
@@ -140,7 +144,18 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
           },
         });
         final r = await _dio.post<dynamic>(ApiConstants.recovery, data: form);
-        _movedNow = apiData(r, 'request')['status'] == 'approved';
+        final req = apiData(r, 'request');
+        _movedNow = req['status'] == 'approved';
+        final statusToken = req['status_token'] as String?;
+        if (!_movedNow && statusToken != null) {
+          await PendingRecovery(
+            id: (req['id'] as num).toInt(),
+            token: statusToken,
+            newPhone: _newPhone.text.trim(),
+          ).save(ref.read(sharedPreferencesProvider));
+          if (mounted) context.go(RoutePaths.recoveryPending);
+          return;
+        }
         setState(() => _step = 4);
       });
 
@@ -420,8 +435,11 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
         const SizedBox(height: 12),
         AppTextField(
           controller: _contactEmail,
-          label: tr('Email for the decision (optional)'),
+          label: _emailRequired
+              ? tr('Email for the decision')
+              : tr('Email for the decision (optional)'),
           keyboardType: TextInputType.emailAddress,
+          onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: 20),
         PrimaryPillButton(
@@ -429,9 +447,17 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
           loading: _busy,
           onPressed: !_newSent
               ? (_newPhone.text.trim().length >= 9 ? _sendNew : null)
-              : (_newCode.text.trim().length >= 6 ? _submit : null),
+              : (_newCode.text.trim().length >= 6 && _emailOk ? _submit : null),
         ),
       ];
+
+  /// ID reviews need an email for the decision when the account has none.
+  bool get _emailRequired =>
+      _method == 'identity' && _options?['email'] == null;
+
+  bool get _emailOk =>
+      !_emailRequired ||
+      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(_contactEmail.text.trim());
 
   List<Widget> _doneStep() => [
         const Icon(Icons.verified_rounded, color: AppColors.primary, size: 72),

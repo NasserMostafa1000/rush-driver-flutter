@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/account/presentation/delete_account_page.dart';
 import '../../features/account/presentation/recover_account_page.dart';
+import '../../features/account/presentation/recovery_pending_page.dart';
 import '../../features/authentication/presentation/pages/driver_setup_page.dart';
 import '../../features/authentication/presentation/pages/login_page.dart';
 import '../../features/authentication/presentation/pages/otp_page.dart';
@@ -162,6 +163,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: RoutePaths.recoverAccount,
         name: RouteNames.recoverAccount,
         builder: (context, state) => const RecoverAccountPage(),
+      ),
+      GoRoute(
+        path: RoutePaths.recoveryPending,
+        name: RouteNames.recoveryPending,
+        builder: (context, state) => const RecoveryPendingPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
