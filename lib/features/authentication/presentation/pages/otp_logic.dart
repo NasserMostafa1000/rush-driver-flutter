@@ -204,9 +204,7 @@ abstract class _OtpLogic extends ConsumerState<OtpPage> {
 
   Future<void> _markSetupIfApproved(SharedPreferences prefs) async {
     try {
-      final res = await ref.read(dioProvider).get<Map<String, dynamic>>(
-            ApiConstants.driverProfile,
-          );
+      final res = await ref.read(driverStatusRemoteProvider).profile();
       final data = res.data;
       final driver = (data?['driver'] as Map<String, dynamic>?) ?? data;
       if (driver == null || driver['verification_status'] != 'approved') {

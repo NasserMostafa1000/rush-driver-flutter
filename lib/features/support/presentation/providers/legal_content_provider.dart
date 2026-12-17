@@ -5,10 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/cache/smart_cache.dart';
-import '../../../../core/constants/api_constants.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/utils/json_utils.dart';
+import '../../data/datasources/support_remote_data_source.dart';
 
 class LegalSection extends Equatable {
   const LegalSection({required this.title, required this.body});
@@ -90,8 +89,7 @@ class LegalDocument extends Equatable {
     final localesRaw = Json.asMap(json['locales']);
     final locales = <String, LegalLocaleContent>{};
     for (final entry in localesRaw.entries) {
-      locales[entry.key] =
-          LegalLocaleContent.fromJson(Json.asMap(entry.value));
+      locales[entry.key] = LegalLocaleContent.fromJson(Json.asMap(entry.value));
     }
     return LegalDocument(
       audience: (json['audience'] ?? '').toString(),
@@ -124,9 +122,8 @@ final legalDocumentProvider =
   final cached = _readCache(prefs, key);
   if (cached != null) return cached;
 
-  final res = await ref.watch(dioProvider).get<Map<String, dynamic>>(
-        ApiConstants.legal(query.audience, query.doc),
-      );
+  final res =
+      await ref.watch(supportRemoteProvider).legal(query.audience, query.doc);
   final body = res.data ?? const <String, dynamic>{};
   final payload = Json.asMap(body['legal'] ?? body);
   final legal = LegalDocument.fromJson(payload);

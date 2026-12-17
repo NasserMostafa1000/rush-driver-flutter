@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
+import '../../../authentication/data/datasources/driver_status_remote_data_source.dart';
 import '../../../profile/presentation/providers/driver_profile_detail_provider.dart';
 
 /// Shows the admin's decision on the driver's details: a change request with
@@ -141,9 +140,7 @@ class HomeVerificationBanner extends ConsumerWidget {
 
   Future<void> _resubmit(BuildContext context, WidgetRef ref) async {
     try {
-      final res = await ref.read(dioProvider).post<Map<String, dynamic>>(
-            ApiConstants.driverSubmit,
-          );
+      final res = await ref.read(driverStatusRemoteProvider).submit();
       ApiResponse.requireOk(res);
       ref.invalidate(driverProfileDetailProvider);
       if (context.mounted) {

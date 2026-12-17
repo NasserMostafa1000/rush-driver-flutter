@@ -6,12 +6,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../../availability/presentation/providers/online_status_provider.dart';
+import '../../data/datasources/realtime_remote_data_source.dart';
 import 'driver_orders_providers.dart';
 
 /// Server pushes new offers over WebSocket. FCM covers the background.
@@ -81,8 +80,7 @@ class _OfferSocket {
     try {
       final user = ref.read(currentUserProvider);
       if (user == null) return;
-      final dio = ref.read(dioProvider);
-      final res = await dio.get<Map<String, dynamic>>(ApiConstants.realtime);
+      final res = await ref.read(realtimeRemoteProvider).config();
       final data = ApiResponse.requireOk(res);
       final cfg = Json.asMap(data['realtime']);
       final key = (cfg['key'] ?? '').toString();
@@ -149,10 +147,8 @@ class _OfferSocket {
 
   Future<String?> _authorize(String socketId, String channel) async {
     try {
-      final res = await ref.read(dioProvider).post<Map<String, dynamic>>(
-        ApiConstants.broadcastingAuth,
-        data: {'socket_id': socketId, 'channel_name': channel},
-      );
+      final res =
+          await ref.read(realtimeRemoteProvider).authorize(socketId, channel);
       final body = res.data ?? const <String, dynamic>{};
       final auth = body['auth']?.toString();
       return (auth == null || auth.isEmpty) ? null : auth;

@@ -1,10 +1,9 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/constants/api_constants.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
+import '../../data/datasources/payments_remote_data_source.dart';
 
 /// Public loyalty settings from `GET /loyalty`.
 class LoyaltySettings extends Equatable {
@@ -53,8 +52,7 @@ class DriverLoyaltyLevel extends Equatable {
   final double progress;
 
   @override
-  List<Object?> get props =>
-      [tier, points, nextTier, pointsToNext, progress];
+  List<Object?> get props => [tier, points, nextTier, pointsToNext, progress];
 
   static const _thresholds = <(DriverLoyaltyTier, int)>[
     (DriverLoyaltyTier.bronze, 0),
@@ -144,9 +142,7 @@ class LoyaltyPointsSnapshot extends Equatable {
 
 final loyaltySettingsProvider = FutureProvider<LoyaltySettings>((ref) async {
   try {
-    final res = await ref
-        .watch(dioProvider)
-        .get<Map<String, dynamic>>(ApiConstants.loyalty);
+    final res = await ref.watch(paymentsRemoteProvider).loyalty();
     final body = res.data ?? const <String, dynamic>{};
     final raw = Json.asMap(body['loyalty']);
     if (raw.isEmpty) return LoyaltySettings.fallback;
@@ -168,8 +164,16 @@ final loyaltyPointsProvider =
   // Catalog is UI-only until a driver redeem endpoint exists.
   // Titles are localized in the page via [id].
   final rewards = <LoyaltyRewardOffer>[
-    const LoyaltyRewardOffer(id: 'aed10', title: 'AED 10 Reward', pointsCost: 1000),
-    const LoyaltyRewardOffer(id: 'aed20', title: 'AED 20 Reward', pointsCost: 2000),
+    const LoyaltyRewardOffer(
+      id: 'aed10',
+      title: 'AED 10 Reward',
+      pointsCost: 1000,
+    ),
+    const LoyaltyRewardOffer(
+      id: 'aed20',
+      title: 'AED 20 Reward',
+      pointsCost: 2000,
+    ),
   ];
 
   // No driver points-ledger API yet — keep empty for live data.

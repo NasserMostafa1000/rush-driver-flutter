@@ -1,21 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/tr.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/services/phone_code_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../../data/account_api.dart';
+import '../../data/datasources/account_remote_data_source.dart';
 
 final _summaryProvider =
     FutureProvider.autoDispose<Map<String, dynamic>>((ref) async {
-  final r = await ref.read(dioProvider).get<dynamic>(
-        ApiConstants.accountDeletionSummary,
-      );
+  final r = await ref.read(accountRemoteProvider).deletionSummary();
   return apiData(r, 'summary');
 });
 
@@ -72,10 +69,7 @@ class _DeleteAccountPageState extends ConsumerState<DeleteAccountPage> {
       } else {
         body['otp_token'] = await _sms.tokenFor(_code.text.trim());
       }
-      await ref.read(dioProvider).post<dynamic>(
-            ApiConstants.accountDelete,
-            data: body,
-          );
+      await ref.read(accountRemoteProvider).deleteAccount(body);
       _toast(tr('Your account was deleted'));
       await ref.read(authControllerProvider.notifier).signOut();
     } catch (e) {

@@ -1,16 +1,14 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
-import '../../../../core/network/dio_client.dart';
+import '../../data/datasources/driver_location_remote_data_source.dart';
 import 'online_status_provider.dart';
 
 /// Sends precise GPS every ~5s while online or on a trip, also when the driver
@@ -33,14 +31,9 @@ final driverLocationHeartbeatProvider = Provider<void>((ref) {
     }
     lastSent = now;
     try {
-      await ref.read(dioProvider).patch<Map<String, dynamic>>(
-            ApiConstants.driverLocation,
-            data: {
-              'latitude': pos.latitude,
-              'longitude': pos.longitude,
-            },
-            options: Options(validateStatus: (s) => s != null && s < 500),
-          );
+      await ref
+          .read(driverLocationRemoteProvider)
+          .send(pos.latitude, pos.longitude);
     } catch (_) {
       // Best-effort; the next position retries.
     }

@@ -5,10 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/helpers/image_pick_helper.dart';
 import '../../../../core/localization/tr.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/phone_code_service.dart';
 import '../../../../core/services/storage_service.dart';
@@ -16,6 +14,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/app_text_field.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
 import '../../data/account_api.dart';
+import '../../data/datasources/account_remote_data_source.dart';
 import '../../data/datasources/recovery_pending_store.dart';
 import '../widgets/recovery_widgets.dart';
 
@@ -85,22 +84,16 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
     }
   }
 
-  Dio get _dio => ref.read(dioProvider);
+  AccountRemoteDataSource get _api => ref.read(accountRemoteProvider);
 
   Future<void> _loadOptions() => _run(() async {
-        final r = await _dio.post<dynamic>(
-          ApiConstants.recoveryOptions,
-          data: {'old_phone': _oldPhone.text.trim()},
-        );
+        final r = await _api.recoveryOptions(_oldPhone.text.trim());
         _options = apiData(r, 'options');
         setState(() => _step = 1);
       });
 
   Future<void> _sendEmailCode() => _run(() async {
-        await _dio.post<dynamic>(
-          ApiConstants.recoveryEmailCode,
-          data: {'old_phone': _oldPhone.text.trim()},
-        );
+        await _api.recoveryEmailCode(_oldPhone.text.trim());
         setState(() => _emailSent = true);
         _toast(tr('We emailed you a 6-digit code'));
       });
@@ -143,7 +136,7 @@ class _RecoverAccountPageState extends ConsumerState<RecoverAccountPage> {
             'selfie': await MultipartFile.fromFile(_selfie!.path),
           },
         });
-        final r = await _dio.post<dynamic>(ApiConstants.recovery, data: form);
+        final r = await _api.submitRecovery(form);
         final req = apiData(r, 'request');
         _movedNow = req['status'] == 'approved';
         final statusToken = req['status_token'] as String?;

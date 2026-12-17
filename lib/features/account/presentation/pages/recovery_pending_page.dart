@@ -4,14 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/tr.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
 import '../../data/account_api.dart';
+import '../../data/datasources/account_remote_data_source.dart';
 import '../../data/datasources/recovery_pending_store.dart';
 
 /// Stays on screen (even after the app is closed and opened again) until the
@@ -59,10 +58,8 @@ class _RecoveryPendingPageState extends ConsumerState<RecoveryPendingPage>
     if (p == null || _checking) return;
     setState(() => _checking = true);
     try {
-      final r = await ref.read(dioProvider).post<dynamic>(
-        ApiConstants.recoveryStatus,
-        data: {'id': p.id, 'status_token': p.token},
-      );
+      final r =
+          await ref.read(accountRemoteProvider).recoveryStatus(p.id, p.token);
       final data = apiData(r, 'request');
       if (!mounted) return;
       setState(() {

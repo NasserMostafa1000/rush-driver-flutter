@@ -8,16 +8,15 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/locale_provider.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/info_banner.dart';
 import '../../../../shared/widgets/primary_pill_button.dart';
+import '../../data/datasources/driver_status_remote_data_source.dart';
 import '../../domain/entities/app_user.dart';
 import '../../domain/entities/vehicle_kind.dart';
 import '../models/otp_args.dart';

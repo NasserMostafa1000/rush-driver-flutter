@@ -4,14 +4,13 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/cache/smart_cache.dart';
 import '../../../../core/config/env_config.dart';
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../profile/presentation/widgets/profile_subpage_header.dart';
+import '../../data/datasources/support_remote_data_source.dart';
 
 part 'help_support_topics.dart';
 
@@ -34,11 +33,7 @@ final helpActiveOrderProvider =
       summary: 'TBS · City Stars → Mariam Hassan',
     );
   }
-  final dio = ref.watch(dioProvider);
-  final res = await dio.get<Map<String, dynamic>>(
-    ApiConstants.driverOrders,
-    queryParameters: {'scope': 'active'},
-  );
+  final res = await ref.watch(supportRemoteProvider).activeOrders();
   final data = ApiResponse.requireOk(res);
   final orders = Json.asList(data['orders']);
   if (orders.isEmpty) return null;
@@ -78,16 +73,12 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
     setState(() => _sending = true);
     try {
       if (!EnvConfig.useMock) {
-        final dio = ref.read(dioProvider);
-        final res = await dio.post<Map<String, dynamic>>(
-          ApiConstants.supportTickets,
-          data: {
-            'issue_type': issueType,
-            'subject': subject,
-            'description': subject,
-            if (orderId != null && orderId.isNotEmpty) 'order_id': orderId,
-          },
-        );
+        final res = await ref.read(supportRemoteProvider).createTicket({
+          'issue_type': issueType,
+          'subject': subject,
+          'description': subject,
+          if (orderId != null && orderId.isNotEmpty) 'order_id': orderId,
+        });
         ApiResponse.requireOk(res);
       }
       if (!mounted) return;
@@ -201,14 +192,16 @@ class _HelpSupportPageState extends ConsumerState<HelpSupportPage> {
                                   : () => _openTicket(
                                         issueType: 'order',
                                         subject: trf(
-                                            'Help with active order {id}',
-                                            {'id': order.id},),
+                                          'Help with active order {id}',
+                                          {'id': order.id},
+                                        ),
                                         orderId: order.id,
                                       ),
                               child: Text(
                                 tr('Get order help →'),
                                 style: const TextStyle(
-                                    fontWeight: FontWeight.w700,),
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                             ),
                           ],

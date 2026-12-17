@@ -3,15 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../core/constants/api_constants.dart';
 import '../../../../core/extensions/context_extensions.dart';
 import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
-import '../../../../core/network/dio_client.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/json_utils.dart';
 import '../../../earnings/domain/entities/driver_earnings.dart';
 import '../../../earnings/presentation/providers/driver_earnings_providers.dart';
+import '../../data/datasources/payments_remote_data_source.dart';
 import '../widgets/payout_methods_card.dart';
 
 class WalletTx {
@@ -37,8 +36,7 @@ class WalletTx {
 /// `GET /driver/wallet` → latest wallet transactions.
 final driverWalletTxProvider =
     FutureProvider.autoDispose<List<WalletTx>>((ref) async {
-  final dio = ref.watch(dioProvider);
-  final res = await dio.get<Map<String, dynamic>>(ApiConstants.driverWallet);
+  final res = await ref.watch(paymentsRemoteProvider).wallet();
   final data = ApiResponse.requireOk(res);
   final list = (data['transactions'] as List?) ?? const [];
   return [
