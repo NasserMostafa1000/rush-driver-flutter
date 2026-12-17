@@ -311,6 +311,10 @@ const Map<String, String> _ar = {
   'Sent to the admin for review. Your current vehicle stays active until approval.':
       'تم الإرسال للإدارة للمراجعة. تبقى مركبتك الحالية فعّالة حتى الموافقة.',
   'Something went wrong. Please try again.': 'حدث خطأ. حاول مرة أخرى.',
+  'No account found for this number.': 'لا يوجد حساب بهذا الرقم.',
+  'Wait a minute before asking for another code.':
+      'انتظر دقيقة قبل طلب رمز جديد.',
+  'No email on this account.': 'لا يوجد بريد إلكتروني على هذا الحساب.',
   'Delete account': 'حذف الحساب',
   'Code sent by SMS': 'تم إرسال الكود برسالة SMS',
   'Your account was deleted': 'تم حذف حسابك',
