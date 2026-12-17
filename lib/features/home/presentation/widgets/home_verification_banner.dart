@@ -7,7 +7,7 @@ import '../../../../core/localization/tr.dart';
 import '../../../../core/network/api_response.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/routing/route_paths.dart';
-import '../providers/driver_profile_detail_provider.dart';
+import '../../../profile/presentation/providers/driver_profile_detail_provider.dart';
 
 /// Shows the admin's decision on the driver's details: a change request with
 /// its reason, a rejection, or edits waiting for approval.

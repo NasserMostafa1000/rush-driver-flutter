@@ -8,7 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../features/home/presentation/providers/notifications_provider.dart';
+import '../../features/notifications/presentation/providers/notifications_provider.dart';
 import '../../features/orders/presentation/providers/driver_orders_providers.dart';
 import '../config/env_config.dart';
 import '../constants/api_constants.dart';

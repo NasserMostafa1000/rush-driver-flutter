@@ -5,7 +5,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../../../shared/widgets/rush_map.dart';
 import '../../../availability/presentation/providers/driver_live_position.dart';
-import '../../../navigation/presentation/driver_street_route.dart';
+import '../../../navigation/presentation/widgets/driver_street_route.dart';
 import '../../../orders/presentation/providers/driver_orders_providers.dart';
 
 /// Live OSM map on home (no Figma fake grid).

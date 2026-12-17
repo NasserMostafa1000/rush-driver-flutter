@@ -7,7 +7,7 @@ import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../home/presentation/widgets/app_screen_header.dart';
+import '../../../../shared/widgets/app_screen_header.dart';
 import '../../domain/entities/driver_order.dart';
 import '../../domain/repositories/driver_orders_repository.dart';
 import '../providers/driver_orders_list_providers.dart';

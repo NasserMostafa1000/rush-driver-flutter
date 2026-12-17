@@ -8,7 +8,7 @@ import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/rush_map.dart';
 import '../../../availability/presentation/providers/driver_live_position.dart';
-import '../../../navigation/presentation/driver_street_route.dart';
+import '../../../navigation/presentation/widgets/driver_street_route.dart';
 import '../../domain/entities/driver_order.dart';
 
 part 'orders_completed_card.dart';

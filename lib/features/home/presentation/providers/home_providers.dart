@@ -6,7 +6,7 @@ import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../authentication/domain/entities/vehicle_kind.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
-import 'notifications_provider.dart';
+import '../../../notifications/presentation/providers/notifications_provider.dart';
 
 final driverVehicleKindProvider = Provider<VehicleKind>((ref) {
   final raw = ref

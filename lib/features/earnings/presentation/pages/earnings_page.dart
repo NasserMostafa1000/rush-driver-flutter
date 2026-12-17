@@ -6,7 +6,7 @@ import '../../../../core/helpers/formatters.dart';
 import '../../../../core/localization/generated/app_localizations.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../home/presentation/widgets/app_screen_header.dart';
+import '../../../../shared/widgets/app_screen_header.dart';
 import '../../domain/entities/driver_earnings.dart';
 import '../providers/driver_earnings_providers.dart';
 import '../widgets/earnings_bar_chart.dart';

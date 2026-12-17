@@ -7,7 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/services/storage_service.dart';
-import '../../../account/presentation/recovery_pending_store.dart';
+import '../../../account/data/datasources/recovery_pending_store.dart';
 import '../../../authentication/presentation/providers/auth_providers.dart';
 import '../providers/onboarding_providers.dart';
 import '../widgets/rush_animated_splash.dart';

@@ -4,8 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/localization/locale_provider.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../shared/widgets/app_screen_header.dart';
 import '../providers/home_providers.dart';
-import 'app_screen_header.dart';
 
 class HomeTopBar extends ConsumerWidget {
   const HomeTopBar({super.key});

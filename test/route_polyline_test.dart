@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:rush_driver/features/navigation/data/routes_service.dart';
+import 'package:rush_driver/features/navigation/data/datasources/routes_service.dart';
 
 void main() {
   test('decodes Google encoded polyline', () {
