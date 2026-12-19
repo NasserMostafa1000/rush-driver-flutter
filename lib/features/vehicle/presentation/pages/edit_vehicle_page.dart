@@ -7,7 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/constants/asset_paths.dart';
 import '../../../../core/constants/storage_keys.dart';
 import '../../../../core/errors/exceptions.dart';
-import '../../../../core/helpers/image_pick_helper.dart';
+import '../../../../core/helpers/image_source_sheet.dart';
 import '../../../../core/localization/tr.dart';
 import '../../../../core/services/storage_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -44,6 +44,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
   bool _hydrated = false;
   File? _document;
   File? _vehicleImage;
+  File? _license;
   VehicleKind? _approvedKind;
   String? _documentUrl;
 
@@ -83,9 +84,21 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
   }
 
   Future<void> _replaceDocument() async {
-    final file = await ImagePickHelper.fromGallery();
+    final file = await showImageSourceSheet(context);
     if (file == null || !mounted) return;
     setState(() => _document = file);
+  }
+
+  Future<void> _pickVehiclePhoto() async {
+    final file = await showImageSourceSheet(context);
+    if (file == null || !mounted) return;
+    setState(() => _vehicleImage = file);
+  }
+
+  Future<void> _pickLicense() async {
+    final file = await showImageSourceSheet(context);
+    if (file == null || !mounted) return;
+    setState(() => _license = file);
   }
 
   Future<void> _viewDocument() async {
@@ -104,6 +117,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
       setState(() {
         _kind = v;
         _vehicleImage = null;
+        _license = null;
       });
       return;
     }
@@ -134,6 +148,12 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
       );
       return;
     }
+    if (switching && _kind == VehicleKind.car && _license == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tr('Upload your car driving license'))),
+      );
+      return;
+    }
     setState(() => _saving = true);
 
     try {
@@ -146,6 +166,9 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
         vehicleImage: _vehicleImage,
         document: _document,
       );
+      if (_license != null) {
+        await repo.uploadDocuments(drivingLicenseFront: _license);
+      }
 
       final reviewed =
           ref.read(driverProfileDetailProvider).valueOrNull?.verified == true;
@@ -175,6 +198,7 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
       setState(() {
         _document = null;
         _vehicleImage = null;
+        _license = null;
         _plateUnlocked = false;
       });
     } on ServerException catch (e) {
@@ -226,9 +250,13 @@ class _EditVehiclePageState extends ConsumerState<EditVehiclePage> {
                           kind: _kind,
                           approved: approved,
                           onKindChanged: _changeKind,
-                          onColorChanged: (c) =>
-                              setState(() => _color.text = c),
                           vehiclePhotoReady: _vehicleImage != null,
+                          onPickVehiclePhoto: _pickVehiclePhoto,
+                          showLicense: _kind == VehicleKind.car &&
+                              _approvedKind != null &&
+                              _approvedKind != VehicleKind.car,
+                          licenseReady: _license != null,
+                          onPickLicense: _pickLicense,
                           model: _model,
                           color: _color,
                           plate: _plate,

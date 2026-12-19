@@ -62,7 +62,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.lightBackground,
       body: SafeArea(
         bottom: false,
         child: Column(

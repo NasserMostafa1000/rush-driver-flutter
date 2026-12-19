@@ -188,7 +188,9 @@ class PushNotificationService {
     final type = (message.data['type'] ?? '').toString();
     if (type != 'new_order_offer' &&
         type != 'driver_approved' &&
-        type != 'driver_assigned') {
+        type != 'driver_assigned' &&
+        type != 'order_assigned_by_admin' &&
+        type != 'order_unassigned') {
       return;
     }
     _ref.read(homeOrdersProvider.notifier).refresh();

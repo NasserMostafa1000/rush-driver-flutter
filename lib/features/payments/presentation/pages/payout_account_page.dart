@@ -79,7 +79,7 @@ class _PayoutAccountPageState extends ConsumerState<PayoutAccountPage> {
     final title =
         widget.ziina ? tr('Add Ziina Account') : tr('Add Bank Account');
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.lightBackground,
       body: Form(
         key: _form,
         child: ListView(

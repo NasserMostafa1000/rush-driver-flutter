@@ -77,11 +77,7 @@ class HomeVerificationBanner extends ConsumerWidget {
             children: [
               Expanded(
                 child: OutlinedButton(
-                  onPressed: () => context.push(
-                    vehicleOnly
-                        ? RoutePaths.editVehicle
-                        : RoutePaths.editProfile,
-                  ),
+                  onPressed: () => context.push(_updateRoute(d.requestedFields, vehicleOnly)),
                   style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
                   child: Text(tr('Update details')),
                 ),
@@ -136,6 +132,23 @@ class HomeVerificationBanner extends ConsumerWidget {
     }
 
     return const SizedBox.shrink();
+  }
+
+  static const _profileFields = {
+    'name',
+    'national_id_number',
+    'emergency_contact',
+    'bank',
+  };
+
+  /// Documents page when files must be redone (or no field was named, as in
+  /// a plain rejection); vehicle or profile page when only those changed.
+  static String _updateRoute(List<String> fields, bool vehicleOnly) {
+    if (vehicleOnly) return RoutePaths.editVehicle;
+    if (fields.isNotEmpty && fields.every(_profileFields.contains)) {
+      return RoutePaths.editProfile;
+    }
+    return RoutePaths.documents;
   }
 
   Future<void> _resubmit(BuildContext context, WidgetRef ref) async {

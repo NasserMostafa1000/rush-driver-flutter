@@ -20,7 +20,7 @@ class WelcomePage extends ConsumerWidget {
     final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.lightBackground,
       body: Column(
         children: [
           Expanded(

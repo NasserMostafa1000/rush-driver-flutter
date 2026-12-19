@@ -23,7 +23,7 @@ final notificationsProvider =
           id: '1',
           title: ar ? 'تم التوصيل' : 'Delivery completed',
           body: ar
-              ? 'تم توصيل #RS-2048 إلى مريم. اتضاف 65 درهم لأرباحك.'
+              ? 'تم توصيل #RS-2048 إلى مريم. وأُضيف 65 درهماً إلى أرباحك.'
               : '#RS-2048 delivered to Mariam. AED 65 added to your earnings.',
           isRead: false,
           category: 'Orders',
@@ -33,7 +33,7 @@ final notificationsProvider =
           id: '2',
           title: ar ? 'السحب قيد المعالجة' : 'Withdrawal is processing',
           body: ar
-              ? 'طلب 500 درهم لسه معلّق. تابعه من الأرباح.'
+              ? 'لا يزال طلب سحب 500 درهم معلّقاً. تابعه من صفحة الأرباح.'
               : 'Your AED 500 request is pending. Track it in Earnings.',
           isRead: false,
           category: 'Earnings',
@@ -41,9 +41,9 @@ final notificationsProvider =
         ),
         AppNotificationItem(
           id: '3',
-          title: ar ? 'حسابك اتوافق عليه' : "You're verified",
+          title: ar ? 'تم اعتماد حسابك' : "You're verified",
           body: ar
-              ? 'مستنداتك اتوافقت. تقدر تروح أونلاين.'
+              ? 'تم اعتماد مستنداتك. يمكنك الآن الاتصال واستقبال الطلبات.'
               : "Your documents are approved. You're ready to go online.",
           isRead: false,
           category: 'Documents',

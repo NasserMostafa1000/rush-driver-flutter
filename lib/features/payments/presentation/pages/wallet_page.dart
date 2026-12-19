@@ -107,7 +107,7 @@ class _WalletPageState extends ConsumerState<WalletPage> {
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFBFDFC),
+      backgroundColor: AppColors.lightBackground,
       body: SafeArea(
         bottom: false,
         child: RefreshIndicator(

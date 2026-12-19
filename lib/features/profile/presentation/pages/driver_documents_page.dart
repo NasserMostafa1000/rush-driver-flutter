@@ -1,17 +1,71 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/errors/exceptions.dart';
+import '../../../../core/helpers/image_source_sheet.dart';
 import '../../../../core/localization/tr.dart';
+import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../authentication/presentation/providers/driver_profile_providers.dart';
+import '../providers/driver_profile_card_provider.dart';
 import '../providers/driver_profile_detail_provider.dart';
 import '../widgets/profile_subpage_header.dart';
 
-/// Read-only list of the documents the driver submitted at sign-up.
-class DriverDocumentsPage extends ConsumerWidget {
+/// Which personal document a card uploads (POST /driver/documents).
+enum _DocSlot { personalPhoto, idFront, idBack, license, vehicle }
+
+/// The driver's documents. Each one can be replaced — needed after a
+/// rejection or when the admin asks for a fix. Vehicle files open the
+/// vehicle page (they are sent together with the vehicle details).
+class DriverDocumentsPage extends ConsumerStatefulWidget {
   const DriverDocumentsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DriverDocumentsPage> createState() =>
+      _DriverDocumentsPageState();
+}
+
+class _DriverDocumentsPageState extends ConsumerState<DriverDocumentsPage> {
+  _DocSlot? _uploading;
+
+  Future<void> _replace(_DocSlot slot) async {
+    if (slot == _DocSlot.vehicle) {
+      await context.push(RoutePaths.editVehicle);
+      ref.invalidate(driverProfileDetailProvider);
+      return;
+    }
+    final file = await showImageSourceSheet(context);
+    if (file == null || !mounted) return;
+    setState(() => _uploading = slot);
+    try {
+      await ref.read(driverProfileRepositoryProvider).uploadDocuments(
+            personalPhoto: slot == _DocSlot.personalPhoto ? file : null,
+            nationalIdFront: slot == _DocSlot.idFront ? file : null,
+            nationalIdBack: slot == _DocSlot.idBack ? file : null,
+            drivingLicenseFront: slot == _DocSlot.license ? file : null,
+          );
+      ref.invalidate(driverProfileDetailProvider);
+      ref.invalidate(driverProfileCardProvider);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(tr('Document updated'))),
+      );
+    } on ServerException catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(tr(e.message))));
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.toString())));
+    } finally {
+      if (mounted) setState(() => _uploading = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final async = ref.watch(driverProfileDetailProvider);
     final bottom = MediaQuery.paddingOf(context).bottom;
 
@@ -29,13 +83,37 @@ class DriverDocumentsPage extends ConsumerWidget {
                 loading: () => const Center(child: CircularProgressIndicator()),
                 error: (e, _) => Center(child: Text('$e')),
                 data: (d) {
-                  final docs = <(String, String?)>[
-                    (tr('Personal photo'), d.personalPhotoUrl),
-                    (tr('National ID (front)'), d.nationalIdFrontUrl),
-                    (tr('National ID (back)'), d.nationalIdBackUrl),
-                    (tr('Driving license'), d.licenseFrontUrl),
-                    (tr('Vehicle registration'), d.vehicle?.documentUrl),
-                    (tr('Vehicle photo'), d.vehicle?.vehicleImageUrl),
+                  final docs = <(String, String?, _DocSlot)>[
+                    (
+                      tr('Personal photo'),
+                      d.personalPhotoUrl,
+                      _DocSlot.personalPhoto,
+                    ),
+                    (
+                      tr('National ID (front)'),
+                      d.nationalIdFrontUrl,
+                      _DocSlot.idFront,
+                    ),
+                    (
+                      tr('National ID (back)'),
+                      d.nationalIdBackUrl,
+                      _DocSlot.idBack,
+                    ),
+                    (
+                      tr('Driving license'),
+                      d.licenseFrontUrl,
+                      _DocSlot.license,
+                    ),
+                    (
+                      tr('Vehicle registration'),
+                      d.vehicle?.documentUrl,
+                      _DocSlot.vehicle,
+                    ),
+                    (
+                      tr('Vehicle photo'),
+                      d.vehicle?.vehicleImageUrl,
+                      _DocSlot.vehicle,
+                    ),
                   ];
                   return RefreshIndicator(
                     onRefresh: () async =>
@@ -43,8 +121,15 @@ class DriverDocumentsPage extends ConsumerWidget {
                     child: ListView(
                       padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
                       children: [
-                        for (final (label, url) in docs)
-                          _DocCard(label: label, url: url),
+                        for (final (label, url, slot) in docs)
+                          _DocCard(
+                            label: label,
+                            url: url,
+                            busy: _uploading == slot,
+                            onReplace: _uploading == null
+                                ? () => _replace(slot)
+                                : null,
+                          ),
                       ],
                     ),
                   );
@@ -59,10 +144,17 @@ class DriverDocumentsPage extends ConsumerWidget {
 }
 
 class _DocCard extends StatelessWidget {
-  const _DocCard({required this.label, required this.url});
+  const _DocCard({
+    required this.label,
+    required this.url,
+    required this.busy,
+    required this.onReplace,
+  });
 
   final String label;
   final String? url;
+  final bool busy;
+  final VoidCallback? onReplace;
 
   @override
   Widget build(BuildContext context) {
@@ -125,8 +217,28 @@ class _DocCard extends StatelessWidget {
               ),
             ),
           ],
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: onReplace,
+              style: OutlinedButton.styleFrom(shape: const StadiumBorder()),
+              icon: busy
+                  ? const SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Icon(
+                      has ? Icons.refresh_rounded : Icons.upload_rounded,
+                      size: 18,
+                    ),
+              label: Text(has ? tr('Replace') : tr('Upload')),
+            ),
+          ),
         ],
       ),
     );
   }
 }
+

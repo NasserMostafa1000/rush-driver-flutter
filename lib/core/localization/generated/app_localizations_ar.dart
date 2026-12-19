@@ -315,7 +315,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navProfile => 'الملف';
 
   @override
-  String get homeLetsGetMoving => 'يلا نتحرك';
+  String get homeLetsGetMoving => 'لننطلق';
 
   @override
   String homeGreeting(String period, String name) {
@@ -323,31 +323,31 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeGreetingHint => 'فرصتلك الجاية قريبة منك.';
+  String get homeGreetingHint => 'فرصتك التالية قريبة منك.';
 
   @override
   String get homeMorning => 'صباح الخير';
 
   @override
-  String get homeAfternoon => 'مساء النور';
+  String get homeAfternoon => 'مساء الخير';
 
   @override
   String get homeEvening => 'مساء الخير';
 
   @override
-  String get homeYoureOnline => 'أنت أونلاين';
+  String get homeYoureOnline => 'أنت متصل';
 
   @override
-  String get homeYoureOffline => 'أنت أوفلاين';
+  String get homeYoureOffline => 'أنت غير متصل';
 
   @override
   String get homeOnlineHint => 'جاهز لاستقبال العروض.';
 
   @override
-  String get homeOfflineHint => 'فعّل الأونلاين عشان توصلك عروض التوصيل.';
+  String get homeOfflineHint => 'فعّل الاتصال لتصلك عروض التوصيل.';
 
   @override
-  String get homeMapPlaceholder => 'مدينة نصر، القاهرة';
+  String get homeMapPlaceholder => 'دبي، الإمارات العربية المتحدة';
 
   @override
   String get homeNewOffer => 'عرض توصيل جديد';
@@ -372,7 +372,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homePickupTime => 'وقت الاستلام';
 
   @override
-  String get homeYoullEarn => 'هتربح';
+  String get homeYoullEarn => 'ستربح';
 
   @override
   String get homeDecline => 'رفض';
@@ -381,10 +381,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeAccept => 'قبول';
 
   @override
-  String get homeNoOffers => 'مفيش عروض دلوقتي';
+  String get homeNoOffers => 'لا توجد عروض حالياً';
 
   @override
-  String get homeNoOffersHint => 'خلّيك أونلاين — العروض الجديدة هتظهر هنا.';
+  String get homeNoOffersHint => 'ابقَ متصلاً — ستظهر العروض الجديدة هنا.';
 
   @override
   String get homeComingSoon => 'قريبًا';
@@ -399,7 +399,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeNotifications => 'الإشعارات';
 
   @override
-  String get homeOnlineBlocked => 'كمّل التحقق وأضف مركبة قبل ما تروح أونلاين.';
+  String get homeOnlineBlocked => 'أكمل التحقق وأضف مركبة قبل الاتصال.';
 
   @override
   String get preferredLanguage => 'اللغة المفضلة';
@@ -475,13 +475,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get earningsRequestWithdrawal => 'طلب سحب';
 
   @override
-  String get earningsNoBalance => 'مفيش رصيد متاح للسحب.';
+  String get earningsNoBalance => 'لا يوجد رصيد متاح للسحب.';
 
   @override
   String get earningsWithdrawRequested => 'تم إرسال طلب السحب.';
 
   @override
-  String get earningsNoData => 'مفيش أرباح في الفترة دي';
+  String get earningsNoData => 'لا توجد أرباح في هذه الفترة';
 
   @override
   String get earningsPeriodToday => 'اليوم';
@@ -563,7 +563,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get loyaltyInviteCopied => 'تم نسخ كود الدعوة';
+  String get loyaltyInviteCopied => 'تم نسخ رمز الدعوة';
 
   @override
   String get loyaltyRedeemTitle => 'استبدل نقاطك';
@@ -586,7 +586,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loyaltyViewAll => 'عرض الكل >';
 
   @override
-  String get loyaltyHistoryEmpty => 'نشاط النقاط هيظهر هنا';
+  String get loyaltyHistoryEmpty => 'سيظهر نشاط النقاط هنا';
 
   @override
   String get comingSoon => 'قريباً';
@@ -678,11 +678,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersFilter => 'تصفية';
 
   @override
-  String get ordersNoCompleted => 'مفيش طلبات مكتملة لسه.';
+  String get ordersNoCompleted => 'لا توجد طلبات مكتملة بعد.';
 
   @override
   String get ordersTimesUaeNote =>
-      'كل الأوقات بتوقيت الإمارات · صافي بعد العمولة';
+      'جميع الأوقات بتوقيت الإمارات · الصافي بعد العمولة';
 
   @override
   String get ordersRecentCancellations => 'إلغاءات حديثة';
@@ -691,13 +691,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersLast30Days => 'آخر 30 يوم';
 
   @override
-  String get ordersNoCancelled => 'مفيش طلبات ملغاة في الفترة دي.';
+  String get ordersNoCancelled => 'لا توجد طلبات ملغاة في هذه الفترة.';
 
   @override
-  String get ordersCancellationHelp => 'محتاج مساعدة في إلغاء؟ تواصل مع الدعم';
+  String get ordersCancellationHelp =>
+      'هل تحتاج مساعدة بشأن إلغاء؟ تواصل مع الدعم';
 
   @override
-  String get ordersNoActive => 'مفيش توصيلة نشطة';
+  String get ordersNoActive => 'لا توجد توصيلات نشطة';
 
   @override
   String ordersActiveCount(int count, String label) {
@@ -711,7 +712,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ordersDeliveryPlural => 'توصيلات';
 
   @override
-  String get ordersNoActiveNow => 'مفيش توصيلة نشطة دلوقتي.';
+  String get ordersNoActiveNow => 'لا توجد توصيلات نشطة حالياً.';
 
   @override
   String ordersTodayLabel(int day, String month) {
@@ -773,7 +774,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ordersOneAtATime =>
-      'توصيلة واحدة في كل مرة. خلّص الطلب قبل قبول طلب جديد.';
+      'توصيلة واحدة في كل مرة. أكمل الطلب الحالي قبل قبول طلب جديد.';
 
   @override
   String get ordersDelivered => 'تم التسليم';
@@ -896,16 +897,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errDriverNotVerified =>
-      'لازم يتوافق على حسابك قبل ما تقدر تروح أونلاين.';
+      'يجب اعتماد حسابك قبل أن تتمكن من الاتصال.';
 
   @override
-  String get errVehicleRequired => 'أضف مركبة قبل ما تروح أونلاين.';
+  String get errVehicleRequired => 'أضف مركبة قبل الاتصال.';
 
   @override
-  String get errLocationRequired => 'الموقع مطلوب عشان تروح أونلاين.';
+  String get errLocationRequired => 'الموقع مطلوب لتتمكن من الاتصال.';
 
   @override
-  String get errDriverOffline => 'روح أونلاين عشان تستقبل وتقبل الطلبات.';
+  String get errDriverOffline => 'فعّل الاتصال لاستقبال الطلبات وقبولها.';
 
   @override
   String get notificationsTitle => 'الإشعارات';
@@ -925,10 +926,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationsEarlier => 'سابقًا';
 
   @override
-  String get notificationsEmpty => 'مفيش إشعارات لحد دلوقتي';
+  String get notificationsEmpty => 'لا توجد إشعارات حتى الآن';
 
   @override
-  String get notificationsUpToDate => 'أنت محدّث. التنبيهات الجديدة هتظهر هنا.';
+  String get notificationsUpToDate =>
+      'أنت على اطلاع بكل جديد. ستظهر التنبيهات الجديدة هنا.';
 
   @override
   String get notifCategoryOrders => 'الطلبات';
@@ -943,10 +945,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifCategoryService => 'تحديث الخدمة';
 
   @override
-  String get homeBusyHint => 'أنت في طلب الآن. هترجع تستقبل طلبات لما تخلّصه.';
+  String get homeBusyHint =>
+      'لديك طلب قيد التنفيذ. ستعود لاستقبال الطلبات بعد إكماله.';
 
   @override
-  String get errDriverBusy => 'خلّص طلبك الحالي الأول.';
+  String get errDriverBusy => 'أكمل طلبك الحالي أولاً.';
 
   @override
   String get errOrderUnavailable => 'الطلب لم يعد متاحاً.';
@@ -970,11 +973,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errDeliveryCodeInvalid =>
-      'كود التسليم غير صحيح. اسأل المستلم مرة أخرى.';
+      'رمز التسليم غير صحيح. اطلبه من المستلم مرة أخرى.';
 
   @override
   String get errDeliveryCodeUnavailable =>
-      'لا يوجد رقم هاتف للمستلم لإرسال الكود.';
+      'لا يوجد رقم هاتف للمستلم لإرسال الرمز.';
 
   @override
   String get errAppUpdateRequired => 'حدّث تطبيق راش درايفر لتأكيد التسليم.';

@@ -146,7 +146,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     final bottom = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.lightBackground,
       body: Column(
         children: [
           AuthScreenHeader(

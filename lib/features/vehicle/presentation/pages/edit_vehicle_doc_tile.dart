@@ -58,9 +58,9 @@ class _DocTile extends StatelessWidget {
           const Text(' · ', style: TextStyle(color: AppColors.grey400)),
           GestureDetector(
             onTap: onReplace,
-            child: const Text(
-              'replace',
-              style: TextStyle(
+            child: Text(
+              tr('Upload'),
+              style: const TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w700,
                 fontSize: 12,

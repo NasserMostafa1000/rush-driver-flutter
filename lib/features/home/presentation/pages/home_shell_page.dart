@@ -21,7 +21,7 @@ class HomeShellPage extends ConsumerWidget {
     ref.watch(languageSyncProvider);
 
     return Scaffold(
-      backgroundColor: AppColors.white,
+      backgroundColor: AppColors.lightBackground,
       body: SafeArea(
         bottom: false,
         child: navigationShell,

@@ -6,8 +6,11 @@ class _VehicleForm extends StatelessWidget {
     required this.kind,
     required this.approved,
     required this.onKindChanged,
-    required this.onColorChanged,
     required this.vehiclePhotoReady,
+    required this.onPickVehiclePhoto,
+    required this.showLicense,
+    required this.licenseReady,
+    required this.onPickLicense,
     required this.model,
     required this.color,
     required this.plate,
@@ -26,8 +29,11 @@ class _VehicleForm extends StatelessWidget {
   final VehicleKind kind;
   final bool approved;
   final ValueChanged<VehicleKind> onKindChanged;
-  final ValueChanged<String> onColorChanged;
   final bool vehiclePhotoReady;
+  final VoidCallback onPickVehiclePhoto;
+  final bool showLicense;
+  final bool licenseReady;
+  final VoidCallback onPickLicense;
   final TextEditingController model;
   final TextEditingController color;
   final TextEditingController plate;
@@ -134,7 +140,12 @@ class _VehicleForm extends StatelessWidget {
           textInputAction: TextInputAction.next,
         ),
         const SizedBox(height: 12),
-        _ColorPicker(value: color.text, onChanged: onColorChanged),
+        AppTextField(
+          controller: color,
+          label: tr('Color'),
+          hint: tr('e.g. White'),
+          textInputAction: TextInputAction.next,
+        ),
         const SizedBox(height: 12),
         AppTextField(
           controller: plate,
@@ -189,13 +200,39 @@ class _VehicleForm extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             border: Border.all(color: AppColors.grey200),
           ),
-          child: _DocTile(
-            icon: Icons.description_outlined,
-            title: tr('Registration'),
-            subtitle: documentSubtitle,
-            verified: documentVerified,
-            onView: onViewDocument,
-            onReplace: onReplaceDocument,
+          child: Column(
+            children: [
+              _DocTile(
+                icon: Icons.photo_camera_outlined,
+                title: tr('Vehicle photo'),
+                subtitle: vehiclePhotoReady
+                    ? tr('New file ready to upload')
+                    : tr('Clear photo showing the plate number'),
+                verified: false,
+                onReplace: onPickVehiclePhoto,
+              ),
+              const Divider(height: 1, color: AppColors.grey200),
+              _DocTile(
+                icon: Icons.description_outlined,
+                title: tr('Registration'),
+                subtitle: documentSubtitle,
+                verified: documentVerified,
+                onView: onViewDocument,
+                onReplace: onReplaceDocument,
+              ),
+              if (showLicense) ...[
+                const Divider(height: 1, color: AppColors.grey200),
+                _DocTile(
+                  icon: Icons.badge_outlined,
+                  title: tr('Car driving license'),
+                  subtitle: licenseReady
+                      ? tr('New file ready to upload')
+                      : tr('Required to drive a car'),
+                  verified: false,
+                  onReplace: onPickLicense,
+                ),
+              ],
+            ],
           ),
         ),
         const SizedBox(height: 12),
