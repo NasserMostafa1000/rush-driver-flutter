@@ -111,21 +111,21 @@ class WelcomePage extends ConsumerWidget {
                         children: [
                           Expanded(
                             child: _FeatureTile(
-                              icon: Icons.calendar_month_rounded,
+                              icon: 'assets/icons/welcome/flexible.png',
                               label: l10n.featureFlexible,
                             ),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: _FeatureTile(
-                              icon: Icons.savings_rounded,
+                              icon: 'assets/icons/welcome/earnings.png',
                               label: l10n.featureEarnings,
                             ),
                           ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: _FeatureTile(
-                              icon: Icons.route_rounded,
+                              icon: 'assets/icons/welcome/nearby.png',
                               label: l10n.featureNearby,
                             ),
                           ),
@@ -179,7 +179,7 @@ class WelcomePage extends ConsumerWidget {
 class _FeatureTile extends StatelessWidget {
   const _FeatureTile({required this.icon, required this.label});
 
-  final IconData icon;
+  final String icon;
   final String label;
 
   @override
@@ -199,7 +199,7 @@ class _FeatureTile extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: const Color(0xFF65A30D), size: 32),
+          Image.asset(icon, width: 36, height: 36, fit: BoxFit.contain),
           const SizedBox(height: 8),
           Text(
             label,

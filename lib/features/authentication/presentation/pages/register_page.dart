@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +24,8 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
   final _name = TextEditingController();
   final _phone = TextEditingController();
+  bool _agreed = false;
+  bool _showAgreeError = false;
 
   @override
   void dispose() {
@@ -32,7 +35,12 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   }
 
   void _continue() {
-    if (!_formKey.currentState!.validate()) return;
+    final valid = _formKey.currentState!.validate();
+    if (!_agreed) {
+      setState(() => _showAgreeError = true);
+      return;
+    }
+    if (!valid) return;
     context.push(
       RoutePaths.otp,
       extra: OtpArgs(
@@ -53,17 +61,47 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
       body: Column(
         children: [
           AuthScreenHeader(
-            title: l10n.createAccount,
-            subtitle: l10n.createAccountSubtitle,
+            logoOnly: true,
+            title: l10n.registerTitle,
+            subtitle: l10n.registerSubtitle,
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(20, 12, 20, 24 + bottom),
               child: Form(
                 key: _formKey,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Container(
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEEF5E6),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Icon(
+                            Icons.pedal_bike_rounded,
+                            size: 16,
+                            color: Color(0xFF245501),
+                          ),
+                          const SizedBox(width: 9),
+                          Expanded(
+                            child: Text(
+                              l10n.registerInfo,
+                              style: const TextStyle(
+                                color: Color(0xFF245501),
+                                fontSize: 12,
+                                height: 1.3,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 24),
                     AppTextField(
                       controller: _name,
                       label: l10n.fullName,
@@ -80,21 +118,34 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
                           : l10n.invalidPhone,
                     ),
                     const SizedBox(height: 28),
+                    _AgreeTerms(
+                      value: _agreed,
+                      showError: _showAgreeError,
+                      onChanged: (v) => setState(() {
+                        _agreed = v;
+                        if (v) _showAgreeError = false;
+                      }),
+                    ),
+                    const SizedBox(height: 22),
                     PrimaryPillButton(
-                      label: l10n.continueLabel,
+                      label: l10n.createAccount,
                       onPressed: _continue,
                     ),
-                    const SizedBox(height: 16),
-                    Center(
-                      child: TextButton(
+                    const SizedBox(height: 12),
+                    SizedBox(
+                      height: 56,
+                      child: OutlinedButton(
                         onPressed: () => context.go(RoutePaths.login),
-                        child: Text(
-                          l10n.alreadyHaveAccount,
-                          style: const TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w700,
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.grey900,
+                          side: const BorderSide(color: Color(0xFFE5E7E2)),
+                          shape: const StadiumBorder(),
+                          textStyle: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
+                        child: Text(l10n.alreadyHaveAccount),
                       ),
                     ),
                   ],
@@ -104,6 +155,95 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Terms + privacy consent, as in the Figma sign-up screen.
+class _AgreeTerms extends StatelessWidget {
+  const _AgreeTerms({
+    required this.value,
+    required this.showError,
+    required this.onChanged,
+  });
+
+  final bool value;
+  final bool showError;
+  final ValueChanged<bool> onChanged;
+
+  static const _muted = Color(0xFF71806B);
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    const link = TextStyle(
+      color: AppColors.primary,
+      decoration: TextDecoration.underline,
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        InkWell(
+          onTap: () => onChanged(!value),
+          borderRadius: BorderRadius.circular(6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 20,
+                height: 20,
+                margin: const EdgeInsetsDirectional.only(end: 10, top: 1),
+                decoration: BoxDecoration(
+                  color: value ? AppColors.primary : AppColors.white,
+                  borderRadius: BorderRadius.circular(5),
+                  border: Border.all(
+                    color: showError ? AppColors.error : AppColors.primary,
+                    width: 1.5,
+                  ),
+                ),
+                child: value
+                    ? const Icon(Icons.check, size: 14, color: AppColors.white)
+                    : null,
+              ),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    style: const TextStyle(
+                      color: _muted,
+                      fontSize: 12,
+                      height: 1.4,
+                    ),
+                    children: [
+                      TextSpan(text: l10n.agreePrefix),
+                      TextSpan(
+                        text: l10n.termsOfService,
+                        style: link,
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => context.push(RoutePaths.terms),
+                      ),
+                      TextSpan(text: l10n.agreeAnd),
+                      TextSpan(
+                        text: l10n.privacyPolicy,
+                        style: link,
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => context.push(RoutePaths.privacy),
+                      ),
+                      TextSpan(text: l10n.agreeSuffix),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (showError) ...[
+          const SizedBox(height: 6),
+          Text(
+            l10n.agreeRequired,
+            style: const TextStyle(color: AppColors.error, fontSize: 12),
+          ),
+        ],
+      ],
     );
   }
 }

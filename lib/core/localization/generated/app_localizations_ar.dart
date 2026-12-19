@@ -981,4 +981,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errAppUpdateRequired => 'حدّث تطبيق راش درايفر لتأكيد التسليم.';
+
+  @override
+  String get registerTitle => 'فصلك القادم يبدأ مع راش.';
+
+  @override
+  String get registerSubtitle => 'وصّل الطلبات في مدينتك، واربح وفق شروطك.';
+
+  @override
+  String get registerInfo =>
+      'أنشئ حسابك، وارفع مستنداتك، ثم يتم التحقق منك لتبدأ التوصيل.';
+
+  @override
+  String get agreePrefix => 'أوافق على ';
+
+  @override
+  String get termsOfService => 'شروط الخدمة';
+
+  @override
+  String get agreeAnd => ' و';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get agreeSuffix => '، بما في ذلك التحقق من أهلية السائق.';
+
+  @override
+  String get agreeRequired => 'يرجى الموافقة على شروط الخدمة وسياسة الخصوصية.';
 }

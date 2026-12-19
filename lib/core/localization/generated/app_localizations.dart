@@ -1885,6 +1885,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Update Rush Driver to confirm deliveries.'**
   String get errAppUpdateRequired;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next chapter starts with RUSH.'**
+  String get registerTitle;
+
+  /// No description provided for @registerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver around your city. Earn on your terms.'**
+  String get registerSubtitle;
+
+  /// No description provided for @registerInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account, add your documents, then get verified to start delivering.'**
+  String get registerInfo;
+
+  /// No description provided for @agreePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the '**
+  String get agreePrefix;
+
+  /// No description provided for @termsOfService.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// No description provided for @agreeAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get agreeAnd;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @agreeSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **', including driver eligibility checks.'**
+  String get agreeSuffix;
+
+  /// No description provided for @agreeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to the Terms of Service and Privacy Policy.'**
+  String get agreeRequired;
 }
 
 class _AppLocalizationsDelegate

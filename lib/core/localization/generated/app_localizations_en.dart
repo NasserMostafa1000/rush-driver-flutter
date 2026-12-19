@@ -991,4 +991,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errAppUpdateRequired =>
       'Update Rush Driver to confirm deliveries.';
+
+  @override
+  String get registerTitle => 'Your next chapter starts with RUSH.';
+
+  @override
+  String get registerSubtitle =>
+      'Deliver around your city. Earn on your terms.';
+
+  @override
+  String get registerInfo =>
+      'Create your account, add your documents, then get verified to start delivering.';
+
+  @override
+  String get agreePrefix => 'I agree to the ';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get agreeAnd => ' and ';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get agreeSuffix => ', including driver eligibility checks.';
+
+  @override
+  String get agreeRequired =>
+      'Please agree to the Terms of Service and Privacy Policy.';
 }

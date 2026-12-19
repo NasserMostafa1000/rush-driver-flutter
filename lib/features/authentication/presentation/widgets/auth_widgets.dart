@@ -13,11 +13,15 @@ class AuthScreenHeader extends StatelessWidget {
     required this.title,
     required this.subtitle,
     this.onBack,
+    this.logoOnly = false,
   });
 
   final String title;
   final String subtitle;
   final VoidCallback? onBack;
+
+  /// Figma auth layout: logo at the start, no back button or eyebrow.
+  final bool logoOnly;
 
   static const headerBg = Color(0xFFF8FBF6);
   static const eyebrow = Color(0xFF6B9608);
@@ -27,6 +31,7 @@ class AuthScreenHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    if (logoOnly) return _logoOnly();
     return Container(
       width: double.infinity,
       color: headerBg,
@@ -122,6 +127,46 @@ class AuthScreenHeader extends StatelessWidget {
       ),
     );
   }
+
+  Widget _logoOnly() => Container(
+        width: double.infinity,
+        color: headerBg,
+        child: SafeArea(
+          bottom: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Image.asset(
+                  AssetPaths.logoWordmark,
+                  width: 124,
+                  height: 29,
+                  fit: BoxFit.contain,
+                  alignment: AlignmentDirectional.centerStart,
+                  filterQuality: FilterQuality.high,
+                ),
+                const SizedBox(height: 32),
+                Text(
+                  title,
+                  style: const TextStyle(
+                    color: headline,
+                    fontSize: 26,
+                    fontWeight: FontWeight.w700,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 7),
+                Text(
+                  subtitle,
+                  style:
+                      const TextStyle(color: muted, fontSize: 13, height: 1.4),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
 }
 
 class SocialButton extends StatelessWidget {

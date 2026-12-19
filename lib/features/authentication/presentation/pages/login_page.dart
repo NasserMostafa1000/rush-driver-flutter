@@ -150,12 +150,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       body: Column(
         children: [
           AuthScreenHeader(
+            logoOnly: true,
             title: l10n.welcomeBack,
             subtitle: l10n.signInSubtitle,
           ),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(24, 22, 24, 24 + bottom),
+              padding: EdgeInsets.fromLTRB(20, 24, 20, 24 + bottom),
               child: Form(
                 key: _formKey,
                 child: Column(

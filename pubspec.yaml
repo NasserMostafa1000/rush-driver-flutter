@@ -73,4 +73,5 @@ flutter:
     - assets/icons/auth/
     - assets/icons/services/
     - assets/icons/order/
+    - assets/icons/welcome/
     - assets/translations/

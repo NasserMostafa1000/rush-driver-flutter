@@ -538,5 +538,14 @@
   "gpsNotificationText": "نشارك موقعك لاستقبال الطلبات وتتبع التوصيل.",
   "errDeliveryCodeInvalid": "رمز التسليم غير صحيح. اطلبه من المستلم مرة أخرى.",
   "errDeliveryCodeUnavailable": "لا يوجد رقم هاتف للمستلم لإرسال الرمز.",
-  "errAppUpdateRequired": "حدّث تطبيق راش درايفر لتأكيد التسليم."
+  "errAppUpdateRequired": "حدّث تطبيق راش درايفر لتأكيد التسليم.",
+  "registerTitle": "فصلك القادم يبدأ مع راش.",
+  "registerSubtitle": "وصّل الطلبات في مدينتك، واربح وفق شروطك.",
+  "registerInfo": "أنشئ حسابك، وارفع مستنداتك، ثم يتم التحقق منك لتبدأ التوصيل.",
+  "agreePrefix": "أوافق على ",
+  "termsOfService": "شروط الخدمة",
+  "agreeAnd": " و",
+  "privacyPolicy": "سياسة الخصوصية",
+  "agreeSuffix": "، بما في ذلك التحقق من أهلية السائق.",
+  "agreeRequired": "يرجى الموافقة على شروط الخدمة وسياسة الخصوصية."
 }

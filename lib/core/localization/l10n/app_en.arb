@@ -538,5 +538,14 @@
   "gpsNotificationText": "Sharing your location for orders and live tracking.",
   "errDeliveryCodeInvalid": "Wrong delivery code. Ask the receiver again.",
   "errDeliveryCodeUnavailable": "This drop-off has no receiver phone for the code.",
-  "errAppUpdateRequired": "Update Rush Driver to confirm deliveries."
+  "errAppUpdateRequired": "Update Rush Driver to confirm deliveries.",
+  "registerTitle": "Your next chapter starts with RUSH.",
+  "registerSubtitle": "Deliver around your city. Earn on your terms.",
+  "registerInfo": "Create your account, add your documents, then get verified to start delivering.",
+  "agreePrefix": "I agree to the ",
+  "termsOfService": "Terms of Service",
+  "agreeAnd": " and ",
+  "privacyPolicy": "Privacy Policy",
+  "agreeSuffix": ", including driver eligibility checks.",
+  "agreeRequired": "Please agree to the Terms of Service and Privacy Policy."
 }
